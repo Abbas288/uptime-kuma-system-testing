@@ -1,0 +1,704 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uptime Kuma Overview</title>
+<style>
+  :root { --text: #1f2937; --muted: #6b7280; --bg: #eef1f5; --card: #ffffff; --line: #d1d5db;
+          --green-soft: #dcfce7; --red-soft: #fee2e2; --orange-soft: #fed7aa; --red-strong: #fca5a5; --yellow-soft: #fef08a; --amber-soft: #fef3c7; --blue-soft: #dbeafe; --violet-soft: #ede9fe; }
+  @media (prefers-color-scheme: dark) {
+    :root { --text: #e5e7eb; --muted: #9ca3af; --bg: #0f172a; --card: #1e293b; --line: #334155;
+            --green-soft: #14532d; --red-soft: #7f1d1d; --orange-soft: #7c2d12; --red-strong: #991b1b; --yellow-soft: #713f12; --amber-soft: #78350f; --blue-soft: #1e3a8a; --violet-soft: #4c1d95; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, "Segoe UI", sans-serif; }
+  main { max-width: 1000px; margin: 0 auto; padding: 20px 16px 60px; }
+  .slide { background: var(--card); border-radius: 12px; padding: 26px 30px; margin: 0 0 22px; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+  .slide h2 { margin: 0 0 4px; font-size: 1.5rem; }
+  .lead { color: var(--muted); margin: 0 0 8px; }
+  .explain { margin: 0 0 16px; max-width: 820px; }
+  .sub-head { margin: 14px 0 8px; font-size: 1.05rem; }
+  .req { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 10px; }
+  .r { border: 1px solid var(--line); border-left: 5px solid #2563eb; border-radius: 8px; padding: 8px 12px; }
+  .r.focus { border-left-color: #16a34a; }
+  .r.nf { border-left-color: #7c3aed; }
+  .r b { margin-right: 4px; }
+  .tag { display: inline-block; font-size: .72rem; padding: 0 7px; border-radius: 10px; margin: 2px 4px 0 0; white-space: nowrap; }
+  .tag.written { background: var(--blue-soft); }
+  .tag.derived { background: var(--amber-soft); }
+  .tag.focus-tag { background: var(--green-soft); }
+  .legend { color: var(--muted); font-size: .85rem; margin: 10px 0 0; }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin: 0 4px -1px 12px; }
+  .risks { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+  .risk { border: 1px solid var(--line); border-left: 6px solid; border-radius: 8px; padding: 10px 14px; }
+  .risk.r-red { border-left-color: #dc2626; } .risk.r-orange { border-left-color: #ea580c; } .risk.r-yellow { border-left-color: #ca8a04; }
+  .risk h3 { margin: 0; font-size: 1.05rem; }
+  .risk .rate { font-size: .85rem; font-weight: 600; margin: 2px 0 6px; }
+  .risk p { margin: 0; }
+  .num { color: var(--muted); font-size: .85rem; letter-spacing: .05em; text-transform: uppercase; }
+  h1 { font-size: 2.2rem; margin: 6px 0 4px; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 18px; }
+  .fact { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; }
+  .fact b { display: block; font-size: 1.2rem; }
+  .fact span { color: var(--muted); font-size: .85rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+  .box { border-radius: 8px; padding: 10px 14px; }
+  .box h3 { margin: 0 0 4px; font-size: 1rem; }
+  .box p, .box ul { margin: 0; }
+  .box ul { padding-left: 18px; }
+  .blue { background: var(--blue-soft); } .green { background: var(--green-soft); } .amber { background: var(--amber-soft); }
+  .violet { background: var(--violet-soft); } .red { background: var(--red-soft); }
+  .src { color: var(--muted); font-size: .8rem; display: block; margin-top: 4px; }
+  .source { color: var(--muted); font-size: .85rem; margin: 14px 0 0; border-top: 1px solid var(--line); padding-top: 8px; }
+  blockquote { margin: 0 0 12px; padding: 6px 14px; border-left: 4px solid var(--line); }
+  ul.plain { margin: 0; padding-left: 20px; }
+  svg { width: 100%; height: auto; display: block; }
+  svg text { fill: var(--text); font: 13px system-ui, "Segoe UI", sans-serif; }
+  svg text[font-weight="bold"] { font-weight: bold; }
+  svg .muted { fill: var(--muted); font-size: 11px; }
+  svg .card { fill: var(--card); stroke: var(--line); }
+  svg .arrow { stroke: var(--muted); stroke-width: 2; fill: none; marker-end: url(#head); }
+  svg .head { fill: var(--muted); }
+  table { width: 100%; border-collapse: collapse; }
+  td, th { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; font-size: .92rem; }
+  th { background: var(--bg); }
+  code { font: .9em Consolas, monospace; }
+  /* View switch */
+  .toolbar { display: flex; justify-content: center; gap: 8px; padding: 14px 16px 0; }
+  .toolbar button { font: inherit; padding: 7px 18px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--text); cursor: pointer; }
+  .toolbar button.on { background: #2563eb; border-color: #2563eb; color: #fff; }
+  [hidden] { display: none !important; }
+
+  /* Slides: one slide in a 16:9 frame, arrows below */
+  #slides { padding: 16px; }
+  .frame { container-type: inline-size; position: relative; width: min(1100px, 100%, calc((100vh - 150px) * 16 / 9));
+           aspect-ratio: 16 / 9; margin: 0 auto; background: var(--card); border: 3px solid #dc2626; border-radius: 10px; overflow: hidden; }
+  .s { display: none; position: absolute; inset: 0; padding: 4.5cqw 6cqw 3.5cqw; flex-direction: column; font-size: 2.2cqw; }
+  .s.active { display: flex; }
+  .s h2 { font-size: 4cqw; margin: 0 0 2.5cqw; }
+  .s h3 { font-size: 2.6cqw; margin: 0 0 1.2cqw; }
+  .s svg { flex: 1; min-height: 0; }
+  .s svg text { font-size: 17px; }
+  .s-title { margin: auto 0; text-align: center; }
+  .s-title h1 { font-size: 7cqw; margin: 0 0 1cqw; }
+  .s .big { font-size: 3cqw; color: var(--muted); margin: 0 0 4cqw; }
+  .s-sub { font-size: 2cqw; font-weight: normal; color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.2cqw; }
+  .chips span { border: 1px solid var(--line); border-radius: 99px; padding: .6cqw 2cqw; font-size: 2.1cqw; }
+  .s-cards { display: grid; gap: 2cqw; flex: 1; align-content: center; }
+  .s-cards.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .s-cards.five { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.4cqw; }
+  .s-cards.five div { padding: 2cqw 1.6cqw; overflow-wrap: anywhere; }
+  .s-cards.five b { font-size: 2.2cqw; }
+  .s-cards div { border-radius: 1.2cqw; padding: 2.4cqw; font-size: 2.1cqw; min-height: 14cqw; }
+  .s-cards b { display: block; font-size: 2.6cqw; margin-bottom: 1cqw; }
+  .s-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 4cqw; flex: 1; align-content: center; }
+  .s-list { list-style: none; margin: 0; padding: 0; }
+  .s-list li { border-left: .7cqw solid #2563eb; padding: .5cqw 1.4cqw; margin: 0 0 1.1cqw; }
+  .s-list li.f { border-left-color: #16a34a; }
+  .s-list li.n { border-left-color: #7c3aed; }
+  .s-list.plain li { border-left-color: var(--line); }
+  .s i.w, .s i.d { font-style: normal; font-size: 1.5cqw; padding: .1cqw .8cqw; border-radius: 1cqw; margin-left: .6cqw; }
+  .s i.w { background: var(--blue-soft); } .s i.d { background: var(--amber-soft); }
+  .score { margin: 0 0 2cqw; }
+  .score b { display: block; font-size: 5cqw; color: #16a34a; line-height: 1.1; }
+  .score span { color: var(--muted); }
+  .s-src { margin: auto 0 0; padding-top: 1.5cqw; color: var(--muted); font-size: 1.4cqw; }
+  .s .arrow2 { stroke: var(--muted); stroke-width: 2; fill: none; marker-end: url(#head2); }
+  .s-stack { display: flex; flex-direction: column; gap: 2.4cqw; flex: 1; min-height: 0; justify-content: center; }
+  .s-stack svg { flex: 0 1 auto; max-height: 26cqw; }
+  .s-stack .s-cards { flex: 0 0 auto; }
+  .s-split { display: grid; grid-template-columns: 1.3fr 1fr; gap: 3cqw; align-items: center; flex: 1; min-height: 0; }
+  .s-split svg { max-height: 34cqw; }
+  .s-bul { margin: 0; padding-left: 1.3em; font-size: 2cqw; line-height: 1.45; }
+  .s-bul li { margin: 0 0 .7cqw; break-inside: avoid; }
+  .s-bul li::marker { color: #dc2626; }
+  .s-bul.two { columns: 2; column-gap: 4cqw; }
+  .s-lead { margin: -1cqw 0 2cqw; color: var(--muted); font-size: 1.9cqw; }
+  .s-points { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.4cqw; margin-top: 3.5cqw; }
+  .s-points span { background: var(--bg); border-radius: 1cqw; padding: .9cqw 1.8cqw; font-size: 1.9cqw; }
+  .takeaway { font-weight: 600; font-size: 2.1cqw; margin: 0 0 1.6cqw; padding: 1cqw 1.4cqw; border-radius: 1cqw; background: var(--red-soft); }
+  .scores { display: flex; gap: 4cqw; margin: 0 0 1.4cqw; }
+  .scores .score { margin: 0; }
+  .progress { position: absolute; top: 0; left: 0; height: .7cqw; width: 0; background: #dc2626; transition: width .3s; z-index: 2; }
+  .s-num { position: absolute; right: 2.6cqw; bottom: 2cqw; font-size: 1.4cqw; color: var(--muted); }
+  .s-shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6cqw; }
+  .s-shots figure, .shots figure { margin: 0; }
+  .s-shots img, .shots img { width: 100%; display: block; border: 1px solid var(--line); border-radius: .8cqw; }
+  .s-shots figcaption { font-size: 1.5cqw; color: var(--muted); margin-top: .5cqw; text-align: center; }
+  .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+  .shots img { border-radius: 6px; }
+  .shots figcaption { font-size: .88rem; color: var(--muted); margin-top: 4px; }
+  .s-req .s-lead { margin-bottom: 1.2cqw; }
+  .s-req h3 { font-size: 2.2cqw; margin-bottom: .6cqw; }
+  .s-req .s-list li { font-size: 1.7cqw; padding: .2cqw 1.1cqw; margin: 0 0 .55cqw; }
+  .s-req .s-cols { align-content: start; }
+  .s-eval .s-bul { font-size: 1.75cqw; }
+  .s-eval .s-cols { align-content: start; }
+  .score b { font-size: 4cqw; white-space: nowrap; }
+  .s-risk .s-split { grid-template-columns: 1.75fr 1fr; gap: 2.4cqw; }
+  .s-risk .s-split svg { max-height: 40cqw; }
+  .s .risk-svg text { font-size: 23px; }
+  .s-risk .s-bul { font-size: 1.75cqw; }
+  .s-risk .takeaway { font-size: 1.85cqw; }
+  .nav { display: flex; justify-content: center; align-items: center; gap: 60px; margin: 18px 0 0; }
+  .nav button { font: 1.4rem system-ui, sans-serif; width: 72px; height: 40px; border: 3px solid #dc2626; background: var(--card); color: #dc2626; border-radius: 6px; cursor: pointer; }
+  .nav button:disabled { opacity: .35; cursor: default; }
+  #counter { color: var(--muted); min-width: 60px; text-align: center; }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <button type="button" id="btn-slides">Slides</button>
+  <button type="button" id="btn-doc" class="on">Documentation</button>
+</div>
+<main id="doc">
+
+<section class="slide">
+  <div class="num">Slide 1 · The project</div>
+  <h1>Uptime Kuma</h1>
+  <p class="lead" style="font-size:1.2rem">"Uptime Kuma is an easy-to-use self-hosted monitoring tool."</p>
+  <p class="explain">Uptime Kuma watches websites and services and tells you when they stop working. "Self-hosted"
+    means you install and run it on your own computer or server, instead of using a hosted service like Uptime Robot.</p>
+  <div class="facts">
+    <div class="fact"><b>2.5.13</b><span>the stable version we test, tagged 2026-12-01</span></div>
+    <div class="fact"><b>2021-06-24</b><span>first commit ("init")</span></div>
+    <div class="fact"><b>1067</b><span>contributors on GitHub (2026-12-08)</span></div>
+    <div class="fact"><b>Node.js + Vue 3</b><span>server in server/server.js, frontend with Vue 3 and Vite</span></div>
+    <div class="fact"><b>MIT</b><span>license</span></div>
+  </div>
+  <p class="source">Sources: README.md (quote, "Learn Vue 3 and vite.js"), package.json (version, license), git log (first commit, tag 2.5.13), the GitHub page (contributors).</p>
+</section>
+
+<section class="slide">
+  <div class="num">Slide 2 · Purpose</div>
+  <h2>Why it was made</h2>
+  <p class="lead">The author's own reasons, word for word from the README section "Motivation".</p>
+  <p class="explain">The first reason is the need: there was no good self-hosted alternative to Uptime Robot. The
+    other reasons are about learning new technology, such as Vue 3, Bootstrap 5, WebSocket and Docker. So the project
+    is both a tool and a learning project.</p>
+  <div class="grid">
+    <div class="box blue">"I was looking for a self-hosted monitoring tool like "Uptime Robot", but it is hard to find a suitable one. One of the closest ones is statping. Unfortunately, it is not stable and no longer maintained."</div>
+    <div class="box green">"Wanted to build a fancy UI."</div>
+    <div class="box amber">"Learn Vue 3 and vite.js." · "Show the power of Bootstrap 5."</div>
+    <div class="box violet">"Try to use WebSocket with SPA instead of a REST API." · "Deploy my first Docker image to Docker Hub."</div>
+  </div>
+  <p class="source">Source: README.md, "Motivation".</p>
+</section>
+
+<section class="slide">
+  <div class="num">Slide 3 · What it does</div>
+  <h2>Features</h2>
+  <p class="lead">The feature list in the README, word for word.</p>
+  <p class="explain">A monitor checks one target again and again. Each check gives one of four statuses: UP, DOWN,
+    PENDING or MAINTENANCE. A failed check first gives PENDING if the monitor has retries left, and DOWN when the
+    retries are used up. A notification is sent when the status changes in an important way, for example from UP to
+    DOWN or from DOWN back to UP.</p>
+  <div class="grid">
+    <div class="box blue"><h3>Monitoring</h3><p>"Monitoring uptime for HTTP(s) / TCP / HTTP(s) Keyword / HTTP(s) Json Query / Websocket / Ping / DNS Record / Push / Steam Game Server / Docker Containers"</p><p>"20-second intervals"</p></div>
+    <div class="box green"><h3>Notifications</h3><p>"Notifications via Telegram, Discord, Gotify, Slack, Pushover, Email (SMTP), and 90+ notification services"</p></div>
+    <div class="box amber"><h3>Status pages</h3><p>"Multiple status pages" · "Map status pages to specific domains"</p></div>
+    <div class="box violet"><h3>Other</h3><p>"Fancy, Reactive, Fast UI/UX" · "Multi Languages" · "Ping chart" · "Certificate info" · "Proxy support" · "2FA support"</p></div>
+  </div>
+  <svg viewBox="0 0 900 230" role="img" aria-label="Diagram: monitored targets, the Uptime Kuma server with its database, and the dashboard, status pages and notifications" style="margin-top:16px">
+    <defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+    <rect class="card" x="10" y="45" width="190" height="140" rx="10"/>
+    <text x="105" y="75" text-anchor="middle" font-weight="bold">Monitored targets</text>
+    <text x="105" y="100" text-anchor="middle">HTTP(s), TCP, Ping,</text><text x="105" y="120" text-anchor="middle">DNS Record, Docker</text><text x="105" y="140" text-anchor="middle">Containers, ...</text>
+    <rect x="330" y="35" width="230" height="160" rx="12" fill="var(--blue-soft)"/>
+    <text x="445" y="65" text-anchor="middle" font-weight="bold">Uptime Kuma server</text>
+    <text x="445" y="88" text-anchor="middle">Node.js, server/server.js</text>
+    <text x="445" y="111" text-anchor="middle">status: UP, DOWN,</text><text x="445" y="129" text-anchor="middle">PENDING, MAINTENANCE</text>
+    <rect x="370" y="146" width="150" height="32" rx="6" class="card"/><text x="445" y="167" text-anchor="middle">SQLite or MariaDB</text>
+    <path class="arrow" d="M328,115 L202,115"/><text x="265" y="106" text-anchor="middle" class="muted">20-second intervals</text>
+    <rect class="card" x="680" y="10" width="210" height="58" rx="10"/><text x="785" y="35" text-anchor="middle" font-weight="bold">Dashboard</text><text x="785" y="54" text-anchor="middle" class="muted">SPA with WebSocket</text>
+    <rect class="card" x="680" y="86" width="210" height="58" rx="10"/><text x="785" y="111" text-anchor="middle" font-weight="bold">Status pages</text><text x="785" y="130" text-anchor="middle" class="muted">multiple, own domains</text>
+    <rect class="card" x="680" y="162" width="210" height="58" rx="10"/><text x="785" y="187" text-anchor="middle" font-weight="bold">Notifications</text><text x="785" y="206" text-anchor="middle" class="muted">90+ services</text>
+    <path class="arrow" d="M562,90 C620,90 625,39 678,39"/>
+    <path class="arrow" d="M562,115 L678,115"/>
+    <path class="arrow" d="M562,140 C620,140 625,191 678,191"/>
+  </svg>
+  <p class="source">Sources: README.md, "Features" and "Motivation" (WebSocket, SPA); src/util.ts (the four statuses);
+    server/database.js (database types sqlite, mariadb, embedded-mariadb); server/model/monitor.js (retries, lines
+    945 and 954; when to notify, isImportantForNotification).</p>
+</section>
+
+<section class="slide">
+  <div class="num">Slide 4 · Requirements</div>
+  <h2>What must it do?</h2>
+  <p class="lead">Functional requirements say what the software does. Non-functional requirements say how well it
+    does it.</p>
+  <p class="explain">The project has no requirements document (see slide 5). Each requirement below is marked
+    <span class="tag written">written</span> if the README says it, or <span class="tag derived">derived</span> if
+    we took it from the code or the app ourselves. The source is under each one.</p>
+  <h3 class="sub-head">Functional</h3>
+  <div class="req">
+    <div class="r focus"><b>R1</b> Check targets on a schedule: HTTP(s), TCP, keyword, JSON query, WebSocket, ping,
+      DNS record, push, Steam game server and Docker containers, at 20-second intervals.
+      <span class="tag written">written</span><span class="tag focus-tag">our focus</span>
+      <span class="src">README, "Features"</span></div>
+    <div class="r focus"><b>R2</b> Give each check one of four statuses: UP, DOWN, PENDING or MAINTENANCE. A failed
+      check gives PENDING while retries are left, then DOWN.
+      <span class="tag derived">derived</span><span class="tag focus-tag">our focus</span>
+      <span class="src">src/util.ts; server/model/monitor.js, lines 945 and 954</span></div>
+    <div class="r focus"><b>R3</b> Send a notification through 90+ services when the status changes in an important
+      way, for example UP to DOWN or DOWN to UP.
+      <span class="tag written">written</span><span class="tag derived">derived</span><span class="tag focus-tag">our focus</span>
+      <span class="src">README, "Features" (the services); server/model/monitor.js, isImportantForNotification (when)</span></div>
+    <div class="r focus"><b>R4</b> Offer multiple status pages, and map them to specific domains.
+      <span class="tag written">written</span><span class="tag focus-tag">our focus</span>
+      <span class="src">README, "Features"</span></div>
+    <div class="r"><b>R5</b> Show a ping chart for each monitor.
+      <span class="tag written">written</span><span class="src">README, "Features"</span></div>
+    <div class="r"><b>R6</b> Show certificate info.
+      <span class="tag written">written</span><span class="src">README, "Features"</span></div>
+    <div class="r"><b>R7</b> Support proxies.
+      <span class="tag written">written</span><span class="src">README, "Features"</span></div>
+    <div class="r"><b>R8</b> Protect the admin with an account and two-factor authentication (2FA).
+      <span class="tag written">written</span><span class="tag derived">derived</span>
+      <span class="src">README, "2FA support"; the first start asks for an admin account (our run 2026-12-07)</span></div>
+    <div class="r"><b>R9</b> Show the interface in many languages.
+      <span class="tag written">written</span><span class="src">README, "Multi Languages"; 80 files in src/lang</span></div>
+  </div>
+  <h3 class="sub-head">Non-functional</h3>
+  <div class="req">
+    <div class="r nf"><b>N1</b> Usability: easy to use, with a fast and reactive interface.
+      <span class="tag written">written</span><span class="src">README: "easy-to-use", "Fancy, Reactive, Fast UI/UX"</span></div>
+    <div class="r nf"><b>N2</b> Portability: runs with Docker, or with Node.js 20.4 or newer on major Linux distros and
+      Windows 10 (x64); not on FreeBSD, NFS file systems, Replit or Heroku.
+      <span class="tag written">written</span><span class="src">README, "How to Install"</span></div>
+    <div class="r nf"><b>N3</b> Performance: checks at 20-second intervals, and live updates in the browser over
+      WebSocket.
+      <span class="tag written">written</span><span class="src">README, "Features" and "Motivation"</span></div>
+    <div class="r nf"><b>N4</b> Reliability: no missed downtime and no false alarms.
+      <span class="tag derived">derived</span><span class="src">the purpose of a monitoring tool; retries before DOWN
+      in server/model/monitor.js</span></div>
+    <div class="r nf"><b>N5</b> Security: only the admin gets in, stored passwords and tokens stay secret, and
+      vulnerabilities are reported privately.
+      <span class="tag derived">derived</span><span class="src">README, "2FA support"; SECURITY.md</span></div>
+  </div>
+  <p class="legend"><i style="background:#16a34a"></i>functional, our suggested focus <i style="background:#2563eb"></i>functional
+    <i style="background:#7c3aed"></i>non-functional</p>
+</section>
+
+<section class="slide">
+  <div class="num">Slide 5 · Sources of the specification</div>
+  <h2>What is written down</h2>
+  <p class="lead">The repository and the GitHub page have no requirements document. These are the parts that specify what the software must do or need.</p>
+  <p class="explain">A requirements document lists what software must do. Uptime Kuma does not have one. Instead,
+    the feature list says what it does, the install section says what it needs, and the security policy and the
+    test guide set rules. Together they work as the specification.</p>
+  <div class="grid">
+    <div class="box blue"><h3>Features</h3><p>The feature list on slide 3.</p><span class="src">README.md, "Features"</span></div>
+    <div class="box green"><h3>Requirements to install without Docker</h3>
+      <ul><li>Major Linux distros (Debian, Ubuntu, Fedora, ArchLinux)</li><li>Windows 10 (x64), Windows Server 2012 R2 (x64) or higher</li><li>not FreeBSD, OpenBSD, NetBSD, Replit or Heroku</li><li>Node.js &gt;= 20.4, Git, pm2</li></ul>
+      <span class="src">README.md, "Non-Docker", "Requirements"</span></div>
+    <div class="box amber"><h3>Limits stated in the README</h3>
+      <ul><li>"File Systems like NFS (Network File System) are NOT supported."</li><li>It runs "on all network interfaces"; limit it with <code>-p 127.0.0.1:3001:3001</code>.</li></ul>
+      <span class="src">README.md, "How to Install"</span></div>
+    <div class="box violet"><h3>Security policy</h3>
+      <ul><li>Report vulnerabilities through GitHub Security Advisories, not in public.</li><li>"You should use or upgrade to the latest version of Uptime Kuma."</li></ul>
+      <span class="src">SECURITY.md</span></div>
+    <div class="box red"><h3>Rules for tests and contributions</h3>
+      <ul><li>Test guide: "Use describe() to group related tests", "One test per scenario"</li><li>Pull request guidelines</li></ul>
+      <span class="src">test/backend-test/README.md, CONTRIBUTING.md</span></div>
+  </div>
+  <p class="source">Slide 4 lists the requirements we took from these sources and from the code. The assignment allows
+    requirements that are "easy to interpret from its implementation".</p>
+</section>
+
+<section class="slide">
+  <div class="num">Slide 6 · Stakeholders</div>
+  <h2>Who is involved</h2>
+  <p class="lead">The groups that the repository names.</p>
+  <p class="explain">Stakeholders are the people who affect the project or are affected by it. Some build it
+    (maintainer, contributors, translators), some use it (users), and some pay for it (sponsors).</p>
+  <div class="grid">
+    <div class="box blue"><h3>Maintainer</h3><p>louislam owns the repository and receives security reports.</p><span class="src">GitHub page, SECURITY.md</span></div>
+    <div class="box green"><h3>Contributors</h3><p>1067 contributors; pull requests follow CONTRIBUTING.md.</p><span class="src">GitHub page, README.md "Contributions"</span></div>
+    <div class="box amber"><h3>Users</h3><p>Install it with Docker or Node.js, and ask for help in GitHub Issues or the subreddit r/UptimeKuma.</p><span class="src">README.md, "How to Install", "Discussion / Ask for Help"</span></div>
+    <div class="box violet"><h3>Translators</h3><p>Translate through Weblate; 80 language files in src/lang.</p><span class="src">README.md (Weblate badge), src/lang</span></div>
+    <div class="box red"><h3>Sponsors</h3><p>Support the project through GitHub Sponsors and Open Collective.</p><span class="src">README.md, "Sponsors"</span></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="num">Slide 7 · Risks</div>
+  <h2>Risks with evidence</h2>
+  <p class="lead">Only risks that the project writes about or that we saw ourselves.</p>
+  <p class="explain">A risk is something that can go wrong. The first four rows come from the project's own
+    documents. The last three are problems we saw when we ran the tests. Our judgement of each risk is on the next
+    slide.</p>
+  <table>
+    <tr><th>Risk</th><th>Evidence</th></tr>
+    <tr><td>Data problems on network file systems</td><td>README: "File Systems like NFS ... are NOT supported."</td></tr>
+    <tr><td>The app is reachable from the whole network</td><td>README: runs "on all network interfaces"; shows how to limit it to localhost.</td></tr>
+    <tr><td>Security problems discussed in public</td><td>SECURITY.md: "Do not use the public issue tracker or discuss it in public as it will cause more damage."</td></tr>
+    <tr><td>Old versions in use</td><td>SECURITY.md: "You should use or upgrade to the latest version of Uptime Kuma."</td></tr>
+    <tr><td>Tests depend on external services</td><td>Our test run printed: "[WARN] It is better to reimplement the test to avoid relying on external services."</td></tr>
+    <tr><td>Tests need Docker</td><td>Our run 2026-12-07 without Docker: 38 of 280 tests failed with "Could not find a working container runtime strategy".</td></tr>
+    <tr><td>Tests leave data behind</td><td>Our run 2026-12-07: test-monitor-timeout.js failed the second time with "UNIQUE constraint failed: user.username".</td></tr>
+  </table>
+</section>
+
+<section class="slide">
+  <div class="num">Slide 8 · Our risk assessment</div>
+  <h2>How likely and how bad?</h2>
+  <p class="lead">Our own judgement, not the project's. Each card below shows the evidence in the repository.</p>
+  <p class="explain">Likelihood is how probable we think it is that the risk happens. Impact is how bad it is for the
+    user if it happens. A monitoring tool is only useful if you can trust it, so we rate risks that hide a problem as
+    high impact. The colour shows how serious the risk is: green is low, then yellow, orange and red.</p>
+  <svg viewBox="0 0 900 370" role="img" aria-label="Risk matrix: likelihood against impact, coloured from green to red" style="margin-bottom:16px">
+    <rect x="130" y="20" width="250" height="100" fill="var(--orange-soft)"/><rect x="380" y="20" width="250" height="100" fill="var(--red-strong)"/><rect x="630" y="20" width="250" height="100" fill="var(--red-strong)"/>
+    <rect x="130" y="120" width="250" height="100" fill="var(--yellow-soft)"/><rect x="380" y="120" width="250" height="100" fill="var(--orange-soft)"/><rect x="630" y="120" width="250" height="100" fill="var(--red-strong)"/>
+    <rect x="130" y="220" width="250" height="100" fill="var(--green-soft)"/><rect x="380" y="220" width="250" height="100" fill="var(--yellow-soft)"/><rect x="630" y="220" width="250" height="100" fill="var(--orange-soft)"/>
+    <g stroke="var(--card)" stroke-width="3"><line x1="380" y1="20" x2="380" y2="320"/><line x1="630" y1="20" x2="630" y2="320"/><line x1="130" y1="120" x2="880" y2="120"/><line x1="130" y1="220" x2="880" y2="220"/></g>
+    <text x="95" y="74" text-anchor="end">High</text><text x="95" y="174" text-anchor="end">Medium</text><text x="95" y="274" text-anchor="end">Low</text>
+    <text x="255" y="345" text-anchor="middle">Low</text><text x="505" y="345" text-anchor="middle">Medium</text><text x="755" y="345" text-anchor="middle">High</text>
+    <text x="505" y="366" text-anchor="middle" font-weight="bold">Impact</text>
+    <text x="24" y="170" text-anchor="middle" font-weight="bold" transform="rotate(-90 24 170)">Likelihood</text>
+    <text x="755" y="66" text-anchor="middle" font-weight="bold">Notification breaks silently</text>
+    <text x="505" y="66" text-anchor="middle" font-weight="bold">False alarms</text>
+    <text x="755" y="166" text-anchor="middle" font-weight="bold">Missed downtime</text>
+    <text x="505" y="166" text-anchor="middle" font-weight="bold">Too many monitors</text>
+    <text x="755" y="266" text-anchor="middle" font-weight="bold">Security hole</text>
+    <text x="505" y="258" text-anchor="middle" font-weight="bold">Failed upgrade</text>
+    <text x="505" y="280" text-anchor="middle" font-weight="bold">Wrong translation</text>
+  </svg>
+  <div class="risks">
+    <div class="risk r-red">
+      <h3>Missed downtime</h3><div class="rate">Likelihood: medium · Impact: high</div>
+      <p>A target is down, but Uptime Kuma shows UP, so no alert is sent. The user trusts a green dashboard and
+        does not know that the service has stopped.</p>
+      <span class="src">Evidence: monitoring is the main feature (README, "Features"); the folder
+        test/backend-test/monitors has tests for many monitor types.</span>
+    </div>
+    <div class="risk r-red">
+      <h3>Notification breaks silently</h3><div class="rate">Likelihood: high · Impact: high</div>
+      <p>Alerts are sent through other companies' web services, for example Discord. If such a service changes how it
+        must be called, the alert never arrives. The problem is found, but nobody is told.</p>
+      <span class="src">Evidence: 109 files in server/notification-providers, but 5 test files in
+        test/backend-test/notification-providers, one of them against a mock webhook.</span>
+    </div>
+    <div class="risk r-orange">
+      <h3>Security hole</h3><div class="rate">Likelihood: low · Impact: high</div>
+      <p>Someone gets into the admin page, or reads the passwords and tokens that Uptime Kuma stores to check
+        databases and send notifications.</p>
+      <span class="src">Evidence: it runs "on all network interfaces" (README); 2FA support (README); the reporting
+        process in SECURITY.md.</span>
+    </div>
+    <div class="risk r-red">
+      <h3>False alarms</h3><div class="rate">Likelihood: high · Impact: medium</div>
+      <p>Uptime Kuma reports DOWN although the target works, for example after one slow answer. Too many false alerts
+        and people start to ignore them.</p>
+      <span class="src">Evidence: retries give PENDING before DOWN (server/model/monitor.js, lines 945 and 954), so the
+        project tries to avoid this.</span>
+    </div>
+    <div class="risk r-orange">
+      <h3>Too many monitors</h3><div class="rate">Likelihood: medium · Impact: medium</div>
+      <p>With many monitors on short intervals, the server may become slow and checks may come late. A late check
+        means a late alert.</p>
+      <span class="src">Evidence: "20-second intervals" (README). Not tested by us yet.</span>
+    </div>
+    <div class="risk r-yellow">
+      <h3>Failed upgrade</h3><div class="rate">Likelihood: low · Impact: medium</div>
+      <p>An update changes the database. If that step fails, data can be lost or the app does not start.</p>
+      <span class="src">Evidence: "You should use or upgrade to the latest version" (SECURITY.md); migration tests in
+        test/backend-test/test-migration.js; validate.yml checks the migration file names.</span>
+    </div>
+    <div class="risk r-yellow">
+      <h3>Wrong translation</h3><div class="rate">Likelihood: low (to confirm) · Impact: medium</div>
+      <p>A translated text is wrong or misleading. It can hurt usability, and misunderstandings make users mix things
+        up, for example two statuses.</p>
+      <span class="src">Evidence: 80 language files in src/lang; validate.yml only checks that they are valid JSON, and
+        check-translations.test.js only checks that no keys are missing.</span>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="num">Slide 9 · Evaluation</div>
+  <h2>How the project checks its quality</h2>
+  <p class="explain">On GitHub, workflows are scripts that run automatically when someone pushes code or opens a pull
+    request. Uptime Kuma uses them to build the app, run the tests and check the code on several operating systems
+    before a change is merged.</p>
+  <table>
+    <tr><th>Check</th><th>What it does</th><th>When</th></tr>
+    <tr><td>auto-test</td><td><code>npm run build</code> and <code>npm run test-backend</code> on macOS, Ubuntu 22.04, Windows and Ubuntu ARM, with Node 20 and 24</td><td>push to master, 1.23.X, 3.0.0; every pull request</td></tr>
+    <tr><td>armv7-simple-test</td><td>tests on ARMv7 in Docker, Node 20 and 22</td><td>same</td></tr>
+    <tr><td>check-linters</td><td><code>npm run lint:prod</code></td><td>same</td></tr>
+    <tr><td>e2e-test</td><td>installs Playwright and runs <code>npm run test-e2e</code></td><td>same</td></tr>
+    <tr><td>validate</td><td>checks the language JSON files, the knex migration file names and package.json</td><td>push to master; pull request to master, 2.5.X, 1.23.X</td></tr>
+    <tr><td>CodeQL</td><td>GitHub's CodeQL analysis of the code</td><td>push and pull request to master, 1.23.X; every Sunday</td></tr>
+  </table>
+  <p style="margin:12px 0 0">Tests in the repository: 280 backend tests in test/backend-test and 8 files in test/e2e/specs.
+    Bugs and plans: GitHub Issues and milestones.</p>
+  <p style="margin:8px 0 0">Our runs on 2026-12-08, with Docker: <code>npm run test-backend</code> gave 277 of 280 passed,
+    2 failed (test-monitor-timeout.js, test-push-monitor.js) and 1 skipped. <code>npm run test-e2e</code> gave 24 of 25 passed;
+    status-page.spec.js ("Status Page › create and edit") failed.</p>
+  <p class="source">Sources: .github/workflows/auto-test.yml, validate.yml, codeql-analysis.yml; README.md, "What's Next?";
+    our test runs (LOG.md, alla-loggar-kombinerade.txt).</p>
+</section>
+
+
+<section class="slide">
+  <div class="num">Appendix · Screenshots</div>
+  <h2>The app</h2>
+  <p class="lead">Our own screenshots of Uptime Kuma 2.5.13 on localhost, 2026-12-08. We set up 3 HTTP monitors; one points to a domain that does not exist, so it is DOWN on purpose.</p>
+  <div class="shots">
+    <figure><img src="ui-screenshots/ui-dashboard.png" alt="Dashboard"><figcaption>Dashboard: Quick Stats (2 Up, 1 Down) and the latest events, with the error "getaddrinfo ENOTFOUND".</figcaption></figure>
+    <figure><img src="ui-screenshots/ui-monitor-detail.png" alt="Monitor detail, up"><figcaption>A monitor that is UP: status bars, response time, uptime and the ping chart.</figcaption></figure>
+    <figure><img src="ui-screenshots/ui-monitor-down.png" alt="Monitor detail, down"><figcaption>A monitor that is DOWN: "Check every 20 seconds", uptime 0 %.</figcaption></figure>
+    <figure><img src="ui-screenshots/ui-add-monitor.png" alt="Add monitor form"><figcaption>The form to add a monitor.</figcaption></figure>
+    <figure><img src="ui-screenshots/ui-status-page.png" alt="Status page"><figcaption>A public status page: "Partially Degraded Service".</figcaption></figure>
+    <figure><img src="ui-screenshots/ui-notification-setup.png" alt="Notification setup"><figcaption>Setting up a notification.</figcaption></figure>
+  </div>
+</section>
+
+</main>
+
+<div id="slides" hidden>
+  <div class="frame" id="frame">
+    <div class="progress" id="progress"></div>
+
+    <section class="s">
+      <div class="s-title">
+        <h1>Uptime Kuma</h1>
+        <p class="big">"An easy-to-use self-hosted monitoring tool."</p>
+        <div class="chips"><span>v2.5.13</span><span>since 2021</span><span>1067 contributors</span><span>Node.js + Vue 3</span><span>MIT</span></div>
+        <div class="s-points">
+          <span>✓ checks websites and services</span>
+          <span>✓ alerts when one goes down</span>
+          <span>✓ public status pages</span>
+          <span>✓ runs on your own server</span>
+        </div>
+      </div>
+      <p class="s-src">README.md · package.json · git log · GitHub</p>
+    </section>
+
+    <section class="s">
+      <h2>Why it was made</h2>
+      <div class="s-stack">
+        <div class="s-cards three">
+          <div class="blue"><b>Self-hosted</b>an alternative to Uptime Robot; statping was "not stable and no longer maintained"</div>
+          <div class="green"><b>Fancy UI</b>"Wanted to build a fancy UI."</div>
+          <div class="amber"><b>Learning</b>Vue 3, Vite, Bootstrap 5, WebSocket, Docker</div>
+        </div>
+        <ul class="s-bul">
+          <li>Main goal: a stable, self-hosted monitoring tool</li>
+          <li>Side goal: the author learns new technology</li>
+          <li>→ both a real tool and a learning project</li>
+        </ul>
+      </div>
+      <p class="s-src">README.md, "Motivation"</p>
+    </section>
+
+    <section class="s">
+      <h2>How it works</h2>
+      <div class="s-stack">
+        <svg viewBox="0 0 900 230" role="img" aria-label="Targets are checked by the server, which updates the dashboard and status pages and sends notifications">
+          <defs><marker id="head2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+          <rect class="card" x="10" y="45" width="190" height="140" rx="10"/>
+          <text x="105" y="80" text-anchor="middle" font-weight="bold">Targets</text>
+          <text x="105" y="108" text-anchor="middle">HTTP(s), TCP, Ping,</text><text x="105" y="130" text-anchor="middle">DNS, Docker, ...</text>
+          <rect x="330" y="35" width="230" height="160" rx="12" fill="var(--blue-soft)"/>
+          <text x="445" y="70" text-anchor="middle" font-weight="bold">Uptime Kuma server</text>
+          <text x="445" y="100" text-anchor="middle">UP · DOWN</text><text x="445" y="122" text-anchor="middle">PENDING · MAINTENANCE</text>
+          <rect x="370" y="146" width="150" height="32" rx="6" class="card"/><text x="445" y="167" text-anchor="middle">SQLite or MariaDB</text>
+          <path class="arrow2" d="M328,115 L202,115"/><text x="265" y="106" text-anchor="middle" class="muted">every 20 s</text>
+          <rect class="card" x="680" y="10" width="210" height="58" rx="10"/><text x="785" y="44" text-anchor="middle" font-weight="bold">Dashboard</text>
+          <rect class="card" x="680" y="86" width="210" height="58" rx="10"/><text x="785" y="120" text-anchor="middle" font-weight="bold">Status pages</text>
+          <rect class="card" x="680" y="162" width="210" height="58" rx="10"/><text x="785" y="196" text-anchor="middle" font-weight="bold">90+ notifications</text>
+          <path class="arrow2" d="M562,90 C620,90 625,39 678,39"/><path class="arrow2" d="M562,115 L678,115"/><path class="arrow2" d="M562,140 C620,140 625,191 678,191"/>
+        </svg>
+        <ul class="s-bul two">
+          <li>Monitor = one target, checked again and again</li>
+          <li>Failed check → PENDING while retries are left → DOWN</li>
+          <li>Notify only on important changes: UP → DOWN, DOWN → UP</li>
+          <li>Live updates in the browser over WebSocket</li>
+        </ul>
+      </div>
+      <p class="s-src">README.md, "Features", "Motivation" · src/util.ts · server/model/monitor.js · server/database.js</p>
+    </section>
+
+    <section class="s">
+      <h2>The app <span class="s-sub">our demo, 3 HTTP monitors</span></h2>
+      <div class="s-stack">
+        <div class="s-shots">
+          <figure><img src="ui-screenshots/ui-dashboard.png" alt="Dashboard with two monitors up and one down"><figcaption>Dashboard: 2 UP, 1 DOWN</figcaption></figure>
+          <figure><img src="ui-screenshots/ui-monitor-down.png" alt="Detail page of a monitor that is down"><figcaption>One monitor: status bars, uptime</figcaption></figure>
+          <figure><img src="ui-screenshots/ui-status-page.png" alt="Public status page"><figcaption>Public status page</figcaption></figure>
+        </div>
+        <ul class="s-bul two">
+          <li>Check every 20 s: green bar = UP, red bar = DOWN</li>
+          <li>Broken site: getaddrinfo ENOTFOUND, the domain does not exist</li>
+          <li>Status page sums it up: Partially Degraded Service</li>
+          <li>The broken site is down on purpose, to show DOWN</li>
+        </ul>
+      </div>
+      <p class="s-src">Our screenshots: Uptime Kuma 2.5.13 on localhost, 2026-12-08</p>
+    </section>
+
+
+    <section class="s s-req">
+      <h2>Requirements</h2>
+      <p class="s-lead">No requirements document in the repo → we list them: <i class="w">W</i> written in the README, <i class="d">D</i> derived by us from the code</p>
+      <div class="s-cols">
+        <div>
+          <h3>Functional</h3>
+          <ul class="s-list">
+            <li class="f"><b>R1</b> check targets at 20-second intervals <i class="w">W</i></li>
+            <li class="f"><b>R2</b> status UP, DOWN, PENDING, MAINTENANCE; retries before DOWN <i class="d">D</i></li>
+            <li class="f"><b>R3</b> notify on important status change, 90+ services <i class="w">W</i><i class="d">D</i></li>
+            <li class="f"><b>R4</b> multiple status pages, own domains <i class="w">W</i></li>
+            <li><b>R5–R9</b> ping chart, certificate info, proxies, 2FA, languages <i class="w">W</i></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Non-functional</h3>
+          <ul class="s-list">
+            <li class="n"><b>N1</b> usability: easy to use, fast UI <i class="w">W</i></li>
+            <li class="n"><b>N2</b> portability: Docker, Node.js 20.4+, Linux, Windows <i class="w">W</i></li>
+            <li class="n"><b>N3</b> performance: 20 s checks, live updates <i class="w">W</i></li>
+            <li class="n"><b>N4</b> reliability: no missed downtime, no false alarms <i class="d">D</i></li>
+            <li class="n"><b>N5</b> security: admin only, secrets kept, private reports <i class="d">D</i></li>
+          </ul>
+        </div>
+      </div>
+      <p class="s-src">green = our focus (R1–R4) · README.md · SECURITY.md · src/util.ts · server/model/monitor.js</p>
+    </section>
+
+    <section class="s">
+      <h2>Stakeholders</h2>
+      <div class="s-stack">
+        <div class="s-cards five">
+          <div class="blue"><b>Maintainer</b>louislam</div>
+          <div class="green"><b>Contributors</b>1067</div>
+          <div class="amber"><b>Users</b>install it themselves</div>
+          <div class="violet"><b>Translators</b>Weblate, 80 files</div>
+          <div class="red"><b>Sponsors</b>GitHub, Open Collective</div>
+        </div>
+        <ul class="s-bul">
+          <li>Build it: maintainer, contributors (pull requests), translators</li>
+          <li>Use it: people who host it themselves; help via GitHub Issues and r/UptimeKuma</li>
+          <li>Fund it: GitHub Sponsors and Open Collective</li>
+          <li>Security problems: reported privately to the maintainer, never in public</li>
+        </ul>
+      </div>
+      <p class="s-src">GitHub page · README.md · SECURITY.md</p>
+    </section>
+
+    <section class="s s-risk">
+      <h2>Risks <span class="s-sub">our assessment</span></h2>
+      <div class="s-split">
+        <svg class="risk-svg" viewBox="-60 0 960 370" role="img" aria-label="Risk matrix: likelihood against impact">
+          <rect x="130" y="20" width="250" height="100" fill="var(--orange-soft)"/><rect x="380" y="20" width="250" height="100" fill="var(--red-strong)"/><rect x="630" y="20" width="250" height="100" fill="var(--red-strong)"/>
+          <rect x="130" y="120" width="250" height="100" fill="var(--yellow-soft)"/><rect x="380" y="120" width="250" height="100" fill="var(--orange-soft)"/><rect x="630" y="120" width="250" height="100" fill="var(--red-strong)"/>
+          <rect x="130" y="220" width="250" height="100" fill="var(--green-soft)"/><rect x="380" y="220" width="250" height="100" fill="var(--yellow-soft)"/><rect x="630" y="220" width="250" height="100" fill="var(--orange-soft)"/>
+          <g stroke="var(--card)" stroke-width="3"><line x1="380" y1="20" x2="380" y2="320"/><line x1="630" y1="20" x2="630" y2="320"/><line x1="130" y1="120" x2="880" y2="120"/><line x1="130" y1="220" x2="880" y2="220"/></g>
+          <text x="95" y="74" text-anchor="end">High</text><text x="95" y="174" text-anchor="end">Medium</text><text x="95" y="274" text-anchor="end">Low</text>
+          <text x="255" y="345" text-anchor="middle">Low</text><text x="505" y="345" text-anchor="middle">Medium</text><text x="755" y="345" text-anchor="middle">High</text>
+          <text x="505" y="366" text-anchor="middle" font-weight="bold">Impact</text>
+          <text x="-30" y="170" text-anchor="middle" font-weight="bold" transform="rotate(-90 -30 170)">Likelihood</text>
+          <text x="755" y="74" text-anchor="middle" font-weight="bold">Notification breaks</text>
+          <text x="505" y="74" text-anchor="middle" font-weight="bold">False alarms</text>
+          <text x="755" y="174" text-anchor="middle" font-weight="bold">Missed downtime</text>
+          <text x="505" y="174" text-anchor="middle" font-weight="bold">Too many monitors</text>
+          <text x="755" y="274" text-anchor="middle" font-weight="bold">Security hole</text>
+          <text x="505" y="262" text-anchor="middle" font-weight="bold">Failed upgrade</text>
+          <text x="505" y="286" text-anchor="middle" font-weight="bold">Wrong translation</text>
+        </svg>
+        <div>
+          <p class="takeaway">A monitoring tool must be trusted → hidden problems = high impact</p>
+          <ul class="s-bul">
+            <li><b>Notification breaks:</b> 109 providers, only 5 test files</li>
+            <li><b>Missed downtime:</b> green dashboard, service down</li>
+            <li><b>False alarms:</b> alerts get ignored; retries help</li>
+            <li><b>Wrong translation:</b> users mix things up</li>
+          </ul>
+        </div>
+      </div>
+      <p class="s-src">server/notification-providers · test/backend-test/notification-providers · server/model/monitor.js · src/lang</p>
+    </section>
+
+    <section class="s s-eval">
+      <h2>Evaluation</h2>
+      <div class="s-cols">
+        <div>
+          <h3>The project</h3>
+          <ul class="s-bul">
+            <li>Every pull request: build + backend tests on macOS, Ubuntu, Windows, ARM</li>
+            <li>Lint, end-to-end tests (Playwright), CodeQL every Sunday</li>
+            <li>280 backend tests, 8 E2E files</li>
+            <li>Bugs and plans: GitHub Issues, milestones</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Our runs, with Docker</h3>
+          <div class="scores">
+            <div class="score"><b>277 / 280</b><span>backend tests passed</span></div>
+            <div class="score"><b>24 / 25</b><span>end-to-end tests passed</span></div>
+          </div>
+          <ul class="s-bul">
+            <li>2 backend fails: test-monitor-timeout, test-push-monitor; also without Docker</li>
+            <li>1 E2E fail: status page "create and edit"</li>
+            <li>Without Docker: 38 of 280 fail (Testcontainers)</li>
+          </ul>
+        </div>
+      </div>
+      <p class="s-src">.github/workflows · our runs 2026-12-07 and 2026-12-08 (LOG.md, alla-loggar-kombinerade.txt)</p>
+    </section>
+
+    <span class="s-num" id="s-num"></span>
+  </div>
+  <div class="nav">
+    <button type="button" id="prev" aria-label="Previous slide">←</button>
+    <span id="counter"></span>
+    <button type="button" id="next" aria-label="Next slide">→</button>
+  </div>
+</div>
+
+<script>
+  const doc = document.getElementById("doc");
+  const slidesView = document.getElementById("slides");
+  const slides = [...document.querySelectorAll("#frame .s")];
+  let current = 0;
+
+  function showSlide(index) {
+    current = Math.max(0, Math.min(slides.length - 1, index));
+    slides.forEach((slide, i) => slide.classList.toggle("active", i === current));
+    document.getElementById("counter").textContent = (current + 1) + " / " + slides.length;
+    document.getElementById("progress").style.width = ((current + 1) / slides.length * 100) + "%";
+    document.getElementById("s-num").textContent = (current + 1) + " / " + slides.length;
+    document.getElementById("prev").disabled = current === 0;
+    document.getElementById("next").disabled = current === slides.length - 1;
+  }
+
+  function showView(view) {
+    const isSlides = view === "slides";
+    slidesView.hidden = !isSlides;
+    doc.hidden = isSlides;
+    document.getElementById("btn-slides").classList.toggle("on", isSlides);
+    document.getElementById("btn-doc").classList.toggle("on", !isSlides);
+    history.replaceState(null, "", isSlides ? "#slides" : "#doc");
+  }
+
+  document.getElementById("btn-slides").addEventListener("click", () => showView("slides"));
+  document.getElementById("btn-doc").addEventListener("click", () => showView("doc"));
+  document.getElementById("prev").addEventListener("click", () => showSlide(current - 1));
+  document.getElementById("next").addEventListener("click", () => showSlide(current + 1));
+  document.addEventListener("keydown", (event) => {
+    if (slidesView.hidden) return;
+    if (event.key === "ArrowRight" || event.key === "PageDown" || event.key === " ") { event.preventDefault(); showSlide(current + 1); }
+    if (event.key === "ArrowLeft" || event.key === "PageUp") { event.preventDefault(); showSlide(current - 1); }
+    if (event.key === "Home") showSlide(0);
+    if (event.key === "End") showSlide(slides.length - 1);
+  });
+
+  const startAt = location.hash.match(/^#slides-(\d+)$/);
+  showSlide(startAt ? Number(startAt[1]) - 1 : 0);
+  showView(location.hash.startsWith("#slides") ? "slides" : "doc");
+</script>
+</body>
+</html>
