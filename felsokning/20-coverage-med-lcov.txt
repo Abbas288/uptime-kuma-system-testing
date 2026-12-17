@@ -1,0 +1,749 @@
+npm warn Unknown project config "min-release-age". This will stop working in the next major version of npm.
+▶ Server Utilities
+  ✔ SQL_DATETIME_FORMAT constant matches MariaDB/MySQL format (0.9385ms)
+  ✔ SQL_DATETIME_FORMAT produces valid SQL datetime string (2.423ms)
+✔ Server Utilities (4.6858ms)
+[WARN] It is better to reimplement the test to avoid relying on external services.
+▶ Check Translations
+  ✔ should not have missing translation keys (331.8632ms)
+  ✔ en.json translations must not change placeholder parameters (299.9044ms)
+✔ Check Translations (632.2205ms)
+▶ Expression Evaluator
+  ✔ evaluateExpression() returns true when condition matches and false otherwise (0.6108ms)
+  ✔ evaluateExpressionGroup() with AND logic requires all conditions to be true (0.1797ms)
+  ✔ evaluateExpressionGroup() with OR logic requires at least one condition to be true (0.0812ms)
+  ✔ evaluateExpressionGroup() evaluates nested groups correctly (0.0806ms)
+✔ Expression Evaluator (1.7435ms)
+✔ Test ConditionExpressionGroup.fromMonitor (0.7305ms)
+▶ Expression Operators
+  ✔ StringEqualsOperator returns true for identical strings and false otherwise (0.6585ms)
+  ✔ StringNotEqualsOperator returns true for different strings and false for identical strings (0.1148ms)
+  ✔ ContainsOperator returns true when scalar contains substring (0.0765ms)
+  ✔ ContainsOperator returns true when array contains element (0.0663ms)
+  ✔ NotContainsOperator returns true when scalar does not contain substring (0.0921ms)
+  ✔ NotContainsOperator returns true when array does not contain element (0.0835ms)
+  ✔ StartsWithOperator returns true when string starts with prefix (0.0789ms)
+  ✔ NotStartsWithOperator returns true when string does not start with prefix (0.0791ms)
+  ✔ EndsWithOperator returns true when string ends with suffix (0.0751ms)
+  ✔ NotEndsWithOperator returns true when string does not end with suffix (0.0537ms)
+  ✔ NumberEqualsOperator returns true for equal numbers with type coercion (0.053ms)
+  ✔ NumberNotEqualsOperator returns true for different numbers (0.0575ms)
+  ✔ LessThanOperator returns true when first number is less than second (0.1269ms)
+  ✔ GreaterThanOperator returns true when first number is greater than second (0.0896ms)
+  ✔ LessThanOrEqualToOperator returns true when first number is less than or equal to second (0.596ms)
+  ✔ GreaterThanOrEqualToOperator returns true when first number is greater than or equal to second (0.1069ms)
+✔ Expression Operators (3.3921ms)
+▶ GameDig Monitor
+  ✔ check() sets status to UP when Gamedig.query returns valid server response (1.4743ms)
+  ✔ check() passes hostname directly to GameDig when hostname is not an IP (0.2913ms)
+  ✔ check() passes IPv4 address directly to GameDig (0.221ms)
+  ✔ check() passes IPv6 address directly to GameDig (0.2156ms)
+  ✔ check() passes correct parameters to Gamedig.query (0.2295ms)
+  ✔ check() converts gamedigGivenPortOnly to boolean when value is truthy non-boolean (0.2153ms)
+  ✔ check() rejects when game server is unreachable (2023.725ms)
+✔ GameDig Monitor (2027.9765ms)
+▶ GrpcKeywordMonitorType
+  ✔ check() sets status to UP when keyword is found in response (60.6402ms)
+  ✔ check() rejects when keyword is not found in response (14.2022ms)
+  ✔ check() rejects when inverted keyword is present in response (10.5653ms)
+  ✔ check() sets status to UP when inverted keyword is not present in response (11.3608ms)
+  ✔ check() rejects when gRPC server is unreachable (7.3288ms)
+  ✔ check() truncates long response messages in error output (13.9164ms)
+✔ GrpcKeywordMonitorType (120.1982ms)
+{"level":"WARN","timestamp":"2026-12-14T14:19:33.356Z","logger":"kafkajs","message":"KafkaJS v2.0.0 switched default partitioner. To retain the same partitioning behavior as in previous versions, create the producer with the option \"createPartitioner: Partitioners.LegacyPartitioner\". See the migration guide at https://kafka.js.org/docs/migration-guide-v2.0.0#producer-new-default-partitioner for details. Silence this warning by setting the environment variable \"KAFKAJS_NO_PARTITIONER_WARNING=1\""}
+{"level":"ERROR","timestamp":"2026-12-14T14:19:33.378Z","logger":"kafkajs","message":"[Connection] Connection error: ","broker":"localhost:19092","clientId":"Uptime-Kuma","stack":"AggregateError [ECONNREFUSED]: \n    at internalConnectMultiple (node:net:1430:18)\n    at afterConnectMultiple (node:net:2099:7)"}
+{"level":"ERROR","timestamp":"2026-12-14T14:19:33.380Z","logger":"kafkajs","message":"[BrokerPool] Failed to connect to seed broker, trying another broker from the list: Connection error: ","retryCount":0,"retryTime":243}
+▶ Kafka Producer
+  ✔ rejects when broker is not reachable (26.9866ms)
+✔ Kafka Producer (28.3303ms)
+▶ MqttMonitorType
+  ✔ check() sets status to UP when keyword is found in message (type=default) (6242.2733ms)
+  ✔ check() sets status to UP when keyword is found in nested topic (6260.3879ms)
+  ✔ check() sets status to UP when keyword is found in nested topic with special characters (6263.7381ms)
+  ✔ check() sets status to UP when keyword is found using # wildcard (6260.9466ms)
+  ✔ check() sets status to UP when keyword is found using + wildcard (4664.0638ms)
+  ✔ check() sets status to UP when keyword is found using + and # wildcards (4272.6974ms)
+  ✔ check() rejects with timeout when topic does not match (20320.3261ms)
+  ✔ check() rejects with timeout when # wildcard is not last character (20454.2195ms)
+  ✔ check() rejects with timeout when + wildcard topic does not match (18781.0124ms)
+  ✔ check() sets status to UP when keyword is found in message (type=keyword) (2595.9135ms)
+  ✔ check() rejects when keyword is not found in message (type=default) (3279.0593ms)
+  ✔ check() rejects when keyword is not found in message (type=keyword) (2495.0842ms)
+  ✔ check() sets status to UP when json-query finds expected value (2303.5168ms)
+  ✔ check() rejects when json-query path returns undefined (2431.4282ms)
+  ✔ check() rejects when json-query value does not match expected value (2359.7571ms)
+  ✔ check() sets status to UP when message condition matches (contains) (3596.3254ms)
+  ✔ check() sets status to UP when topic condition matches (equals) (3665.4469ms)
+  ✔ check() rejects when message condition does not match (3399.9871ms)
+  ✔ check() sets status to UP with multiple conditions (AND) (2960.9012ms)
+✔ MqttMonitorType (32278.053ms)
+▶ MSSQL Monitor
+  ✔ check() sets status to UP when MSSQL server is reachable (26876.4328ms)
+  ✔ check() rejects when MSSQL server is not reachable (2.5243ms)
+  ✔ check() sets status to UP when custom query returns single value (16649.8398ms)
+  ✔ check() sets status to UP when custom query result meets condition (11851.8907ms)
+  ✔ check() rejects when custom query result does not meet condition (10813.6954ms)
+  ✔ check() rejects when query returns no results with conditions (8902.9034ms)
+  ✔ check() rejects when query returns multiple rows with conditions (6487.9872ms)
+  ✔ check() rejects when query returns multiple columns with conditions (6636.2204ms)
+✔ MSSQL Monitor (88222.9716ms)
+▶ MySQL/MariaDB Monitor
+  ✔ check() sets status to UP when MariaDB server is reachable (14616.2255ms)
+  ✔ check() rejects when MariaDB server is not reachable (3.1685ms)
+  ✔ check() sets status to UP when custom query result meets condition (10211.3898ms)
+  ✔ check() rejects when custom query result does not meet condition (11823.7699ms)
+✔ MySQL/MariaDB Monitor (36656.4757ms)
+▶ Oracle Database Monitor
+  ✔ check() sets status to UP when Oracle server is reachable (91.8328ms)
+  ✔ check() rejects when Oracle server is not reachable (3.0366ms)
+  ✔ check() sets status to UP when custom query returns single value (27.9463ms)
+  ✔ check() sets status to UP when custom query result meets condition (28.573ms)
+  ✔ check() rejects when custom query result does not meet condition (24.4677ms)
+  ✔ check() rejects when query returns no results with conditions (26.1811ms)
+  ✔ check() rejects when query returns multiple rows with conditions (26.77ms)
+  ✔ check() rejects when query returns multiple columns with conditions (27.5232ms)
+✔ Oracle Database Monitor (50157.7982ms)
+▶ Postgres Single Node
+  ✔ check() sets status to UP when Postgres server is reachable (9212.9205ms)
+  ✔ check() rejects when Postgres server is not reachable (0.6638ms)
+✔ Postgres Single Node (9214.7761ms)
+▶ RabbitMQ Single Node
+  ✔ check() sets status to UP when RabbitMQ server is reachable (13850.3111ms)
+[36m2026-12-14T15:19:48+01:00[0m [[38;5;117mRABBITMQ[0m] [33mWARN:[0m Node 1: 
+  ✔ check() rejects when RabbitMQ server is not reachable (4.2142ms)
+  ✔ checkSingleNode() succeeds when node is healthy (8669.7887ms)
+[36m2026-12-14T15:19:56+01:00[0m [[38;5;117mRABBITMQ[0m] [33mWARN:[0m Node 1: Node 1 connection failed
+[36m2026-12-14T15:19:56+01:00[0m [[38;5;117mRABBITMQ[0m] [33mWARN:[0m Node 1: Connection failed to node 1
+[36m2026-12-14T15:19:56+01:00[0m [[38;5;117mRABBITMQ[0m] [33mWARN:[0m Node 2: Connection failed to node 2
+[36m2026-12-14T15:19:56+01:00[0m [[38;5;117mRABBITMQ[0m] [33mWARN:[0m Node 3: Connection failed to node 3
+[36m2026-12-14T15:19:56+01:00[0m [[38;5;117mRABBITMQ[0m] [33mWARN:[0m Node 1: Failed: http://node1:15672
+[36m2026-12-14T15:19:56+01:00[0m [[38;5;117mRABBITMQ[0m] [33mWARN:[0m Node 2: Failed: http://node2:15672
+[36m2026-12-14T15:19:56+01:00[0m [[38;5;117mRABBITMQ[0m] [33mWARN:[0m Node 3: Failed: http://node3:15672
+[36m2026-12-14T15:19:56+01:00[0m [[38;5;117mRABBITMQ[0m] [33mWARN:[0m Node 4: Failed: http://node4:15672
+  ✔ checkSingleNode() throws error when node is unreachable (1.6599ms)
+✔ RabbitMQ Single Node (22527.161ms)
+▶ RabbitMQ Multi-Node (Mocked)
+  ✔ check() succeeds when first node is healthy (0.1729ms)
+  ✔ check() succeeds when second node is healthy after first fails (0.289ms)
+  ✔ check() fails with consolidated error when all nodes are down (0.4174ms)
+  ✔ check() fails when no nodes are configured (0.1324ms)
+  ✔ check() tries all nodes before failing (0.3616ms)
+✔ RabbitMQ Multi-Node (Mocked) (1.5459ms)
+▶ SFTP Monitor
+  ✔ check() sets status to UP with correct password (42.1333ms)
+  ✔ check() sets status to UP with correct SSH private key (11.6769ms)
+  ✔ check() sets status to UP when sftpPath exists on server (16.2211ms)
+  ✔ check() throws when connection is refused (server offline) (2.1931ms)
+Global close listener: close event raised
+  ✔ check() throws when password is wrong (10.3015ms)
+  ✔ check() throws when private key is missing for privateKey auth (2.8572ms)
+Global end listener: end event raised
+Global close listener: close event raised
+  ✔ check() throws when sftpPath does not exist on server (14.4656ms)
+  ✔ check() throws when private key content is invalid (2.9957ms)
+✔ SFTP Monitor (105.3517ms)
+▶ SFTP Monitor (real OpenSSH server)
+  ✔ check() sets status to UP with correct password (351.862ms)
+  ✔ check() sets status to UP with correct RSA private key (395.9123ms)
+  ✔ check() sets status to UP with passphrase-protected private key (1025.4209ms)
+  ✔ check() throws when passphrase is missing for an encrypted private key (0.4324ms)
+  ✔ check() throws when passphrase is wrong (497.8557ms)
+  ✔ check() records heartbeat.ping as the connection latency (356.9871ms)
+  ✔ check() sets status to UP when sftpPath exists on server (425.1162ms)
+  ✔ check() throws when sftpPath does not exist on server (411.8032ms)
+  ✔ check() throws when password is wrong (221.2191ms)
+Global end listener: end event raised
+Global close listener: close event raised
+✔ SFTP Monitor (real OpenSSH server) (7590.3254ms)
+▶ Steam Monitor
+  ✔ resolveSteamHostname() returns IP addresses without DNS lookup (3.6881ms)
+  ✔ buildServerFilter() resolves hostnames before building the Steam API addr filter (2.0025ms)
+  ✔ resolveSteamHostname() prefers IPv4 addresses returned by DNS lookup (0.2144ms)
+  ✔ check() uses the resolved IP address in the Steam API filter (0.482ms)
+  ✔ check() does not resolve hostnames when the Steam API key is missing (0.5978ms)
+✔ Steam Monitor (8.284ms)
+▶ TCP Monitor
+  ✔ check() sets status to UP when TCP server is reachable (24.0199ms)
+  ✔ check() rejects with connection failed when TCP server is not running (3.8548ms)
+  ✔ check() treats a legacy TLS port monitor as a plain TCP check (2.6664ms)
+✔ TCP Monitor (32.8612ms)
+▶ WebSocket Monitor
+  ✔ check() rejects with unexpected server response when connecting to non-WebSocket server (38.4541ms)
+  ✔ check() sets status to UP when connecting to WebSocket server (7.8421ms)
+  ✔ check() sets status to UP when connecting to insecure WebSocket server (4.3243ms)
+  ✔ check() rejects when status code does not match expected value (5.0438ms)
+  ✔ check() rejects when expected status code is empty (5.1202ms)
+  ✔ check() rejects when Sec-WebSocket-Accept header is invalid (4.1947ms)
+  ✔ check() sets status to UP when ignoring invalid Sec-WebSocket-Accept header (3.7119ms)
+  ✔ check() sets status to UP for compliant WebSocket server when ignoring Sec-WebSocket-Accept (5.0965ms)
+  ✔ check() rejects non-WebSocket server even when ignoring Sec-WebSocket-Accept (4.9617ms)
+  ✔ check() rejects when server does not support requested subprotocol (4.1177ms)
+  ✔ check() rejects when multiple subprotocols contain invalid characters (2.0786ms)
+  ✔ check() sets status to UP when subprotocol with multiple spaces is accepted (5.7565ms)
+  ✔ check() sets status to UP when server supports requested subprotocol (4.1158ms)
+  ✔ buildWsOptions() includes custom headers (0.2014ms)
+  ✔ buildWsOptions() ignores invalid custom headers JSON (0.1068ms)
+  ✔ buildWsOptions() authentication header overrides custom Authorization header (0.0979ms)
+✔ WebSocket Monitor (98.0308ms)
+✔ test\backend-test\notification-providers\mock-webhook.js (224.5473ms)
+▶ Apprise notification provider arguments
+  ✔ send() puts the URL after -- so it cannot be parsed as a CLI flag (2.4789ms)
+  ✔ send() keeps the URL as the only positional argument (0.2397ms)
+✔ Apprise notification provider arguments (4.4326ms)
+▶ Apprise notification provider
+  ✔ send() delivers the title and message to a Custom JSON endpoint (1187.1543ms)
+  ✔ send() rejects when the endpoint cannot be reached (2923.8164ms)
+  ✔ send() does not let a URL be executed as an apprise flag (455.7015ms)
+✔ Apprise notification provider (4568.066ms)
+▶ NotificationProvider.throwGeneralAxiosError()
+  ✔ expands AggregateError causes (1.7112ms)
+  ✔ expands AggregateError wrapped in error.cause (0.2857ms)
+✔ NotificationProvider.throwGeneralAxiosError() (3.1706ms)
+▶ createPseudoRandomValue()
+  ✔ returns a hexadecimal string with the requested length (1.8884ms)
+  ✔ returns unique values across multiple calls with the same length (0.3156ms)
+✔ createPseudoRandomValue() (3.9225ms)
+▶ Certificate Hostname Validation
+  ✔ checkCertificateHostname() returns true when certificate matches hostname (1.6031ms)
+  ✔ checkCertificateHostname() returns false when certificate does not match hostname (0.4237ms)
+✔ Certificate Hostname Validation (3.436ms)
+▶ DockerHost.testDockerHost
+  ✔ should return the number of containers for a Docker socket (1.9874ms)
+  ✔ should return zero when the Docker host has no containers (0.3292ms)
+  ✔ should normalize a TCP Docker URL and return the container count (0.6399ms)
+  ✔ should reject an invalid Docker response (1.1002ms)
+  ✔ should reject response without ImageID (0.4686ms)
+  ✔ should convert connection timeouts into a descriptive error (0.4994ms)
+  ✔ should propagate other connection errors (0.4227ms)
+✔ DockerHost.testDockerHost (7.2058ms)
+▶ Server Utilities
+  ✔ SQL_DATETIME_FORMAT constant matches MariaDB/MySQL format (0.5446ms)
+  ✔ SQL_DATETIME_FORMAT produces valid SQL datetime string (1.5767ms)
+✔ Server Utilities (2.892ms)
+[WARN] It is better to reimplement the test to avoid relying on external services.
+[36m2026-12-14T15:19:36+01:00[0m [[35mRDAP[0m] [36mINFO:[0m Updating RDAP DNS data from IANA...
+[36m2026-12-14T15:19:36+01:00[0m [[35mRDAP[0m] [36mINFO:[0m RDAP DNS data updated successfully. Number of services: 594
+[WARN] External service test failed after 5 attempts: Expected values to be loosely deep-equal:
+
+2027-11-26T23:59:59.000Z
+
+should loosely deep-equal
+
+2026-11-26T23:59:59.000Z
+[WARN] It is better to reimplement the test to avoid relying on external services.
+[WARN] It is better to reimplement the test to avoid relying on external services.
+▶ Domain Expiry
+  ✔ getExpiryDate() returns correct expiry date for .wiki domain with no A record (8961.3113ms)
+  ▶ checkSupport()
+    ✔ allows and correctly parses http monitor with valid domain (0.9272ms)
+    ▶ Target Validation
+      ✔ throws error for empty string target (0.9665ms)
+      ✔ throws error for undefined target (0.2818ms)
+      ✔ throws error for null target (0.2597ms)
+    ✔ Target Validation (1.7373ms)
+    ▶ Domain Parsing
+      ✔ throws error for non-ICANN TLD (e.g. .local) (0.3701ms)
+    ✔ Domain Parsing (0.4707ms)
+    ▶ Edge Cases & RDAP Support
+      ✔ handles subdomain correctly (0.3297ms)
+      ✔ supports multi-level public suffix via RDAP fallback (e.g. com.br) (0.4176ms)
+      ✔ handles complex subdomain correctly (0.2191ms)
+      ✔ handles URL with port correctly (1.0682ms)
+      ✔ handles URL with query parameters correctly (0.2934ms)
+    ✔ Edge Cases & RDAP Support (2.6049ms)
+  ✔ checkSupport() (6.0532ms)
+[WARN] It is better to reimplement the test to avoid relying on external services.
+  ✔ findByDomainNameOrCreate() retrieves expiration date for .com domain from RDAP (3321.5867ms)
+  ✔ checkExpiry() caches expiration date in database (88.2153ms)
+[36m2026-12-14T15:19:49+01:00[0m [[38;5;208mDOMAIN_EXPIRY[0m] [33mWARN:[0m No valid expiry date passed to sendNotifications for test-null.com (expiry: null), skipping notification
+[36m2026-12-14T15:19:49+01:00[0m [[38;5;208mDOMAIN_EXPIRY[0m] [33mWARN:[0m No valid expiry date passed to sendNotifications for test-undefined.com (expiry: undefined), skipping notification
+  ✔ sendNotifications() triggers notification for expiring domain (32.2179ms)
+  ✔ sendNotifications() handles domain with null expiry without sending NaN (1.1687ms)
+  ✔ sendNotifications() handles domain with undefined expiry without sending NaN (0.7478ms)
+✔ Domain Expiry (16992.5886ms)
+▶ GlobalpingMonitorType
+  ▶ ping
+    ✔ should handle successful ping (3.1317ms)
+    ✔ should handle failed ping with status failed (0.8115ms)
+    ✔ should handle API error on create measurement (0.2621ms)
+    ✔ should handle API error on await measurement (0.2041ms)
+    ✔ should retry create measurement on status 500 (0.4947ms)
+  ✔ ping (6.4364ms)
+  ▶ http
+    ✔ should handle successful HTTP request (1.3567ms)
+    ✔ should handle failed HTTP request (0.4258ms)
+    ✔ should handle API error on create measurement (0.464ms)
+    ✔ should handle API error on await measurement (0.4555ms)
+    ✔ should handle invalid status code (0.3135ms)
+    ✔ should handle keyword check (keyword present) (0.2709ms)
+    ✔ should handle keyword check (keyword not present) (0.6601ms)
+    ✔ should handle inverted keyword check (0.2694ms)
+    ✔ should handle JSON query check (valid) (13.145ms)
+    ✔ should handle JSON query check (invalid) (5.2436ms)
+    ✔ should retry create measurement on status 500 (0.9417ms)
+  ✔ http (24.2286ms)
+  ▶ dns
+    ✔ should handle successful dns (0.9681ms)
+    ✔ should handle failed dns with status failed (0.3584ms)
+    ✔ should handle API error on create measurement (0.2604ms)
+    ✔ should handle API error on await measurement (0.3257ms)
+    ✔ should handle regex matched (0.5908ms)
+    ✔ should handle regex not matched (0.3734ms)
+    ✔ should retry create measurement on status 500 (0.3824ms)
+  ✔ dns (3.6657ms)
+  ▶ helper methods
+    ✔ formatProbeLocation should format location correctly (0.4718ms)
+    ✔ formatProbeLocation should handle missing state (0.1404ms)
+    ✔ formatResponse should combine location and text (0.0726ms)
+    ✔ formatApiError should format error with params (0.0809ms)
+    ✔ formatApiError should format error without params (0.1162ms)
+    ✔ formatTooManyRequestsError with API token (0.0889ms)
+    ✔ formatTooManyRequestsError without API token (0.0885ms)
+    ✔ getBasicAuthHeader should return empty for non-basic auth (0.1164ms)
+    ✔ getBasicAuthHeader should return Authorization header (0.3344ms)
+  ✔ helper methods (2.0231ms)
+✔ GlobalpingMonitorType (37.2146ms)
+▶ jsonataSandbox
+  ✔ evaluates data queries (22.6563ms)
+  ✔ keeps functions, lambdas and transforms (12.2011ms)
+  ✔ payloads escape in plain jsonata (11.883ms)
+  ℹ payloads no longer escape on this jsonata version; the sandbox assertions still apply
+  ✔ blocks the escapes (19.6968ms)
+  ✔ stops runaway expressions (1003.7184ms)
+  ✔ evaluateJsonQuery uses the sandbox (10.2071ms)
+✔ jsonataSandbox (1083.0494ms)
+[36m2026-12-14T15:19:34+01:00[0m [[38;5;208mMARIADB[0m] [36mINFO:[0m Creating basic tables for MariaDB
+[36m2026-12-14T15:19:34+01:00[0m [[38;5;208mMARIADB[0m] [36mINFO:[0m Created basic tables for MariaDB
+▶ Database Migration
+  ✔ SQLite migrations run successfully from fresh database (998.7621ms)
+[36m2026-12-14T15:19:51+01:00[0m [[38;5;208mMARIADB[0m] [36mINFO:[0m Creating basic tables for MariaDB
+[36m2026-12-14T15:19:57+01:00[0m [[38;5;208mMARIADB[0m] [36mINFO:[0m Created basic tables for MariaDB
+[33mTransaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)[39m
+  ✔ MariaDB migrations run successfully from fresh database (30982.2353ms)
+[36m2026-12-14T15:20:24+01:00[0m [[38;5;208mMARIADB[0m] [36mINFO:[0m Creating basic tables for MariaDB
+[36m2026-12-14T15:20:35+01:00[0m [[38;5;208mMARIADB[0m] [36mINFO:[0m Created basic tables for MariaDB
+[33mTransaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)[39m
+  ✔ MySQL migrations run successfully from fresh database (42250.1681ms)
+✔ Database Migration (74232.8805ms)
+▶ Monitor response saving
+  ✔ getSaveResponse and getSaveErrorResponse parse booleans (0.7284ms)
+  ✔ saveResponseData stores and truncates response (4.4753ms)
+  ✔ saveResponseData stringifies objects (1.053ms)
+✔ Monitor response saving (7.446ms)
+▶ Monitor timeout fallback
+  ✔ treats the fallback timeout as seconds, not milliseconds (58.7516ms)
+✔ Monitor timeout fallback (2936.1465ms)
+▶ NTPMonitorType
+  ✔ createNTPPacket() returns a 48-byte buffer with correct header (1.2165ms)
+  ✔ readNTPTimestamp() correctly converts NTP timestamp to milliseconds (0.2745ms)
+  ✔ parseNTPResponse() extracts correct fields from a valid packet (0.3647ms)
+  ✔ parseNTPResponse() parses ASCII refid for stratum 1 (0.2103ms)
+  ✔ parseNTPResponse() rejects packets shorter than 48 bytes (0.4819ms)
+  ✔ check() throws for stratum 16 (unsynchronized) (1.6109ms)
+  ✔ check() throws when stratum exceeds threshold (0.3245ms)
+  ✔ check() throws when offset exceeds threshold (0.3049ms)
+  ✔ check() throws when dispersion exceeds threshold (0.3397ms)
+  ✔ check() sets heartbeat UP when all thresholds pass (0.3462ms)
+  ✔ queryNTP() can reach a public NTP server (24.8716ms)
+✔ NTPMonitorType (32.2879ms)
+▶ PingChart pushDatapoint filtering
+  ✔ avgPing of 0 should be rendered, not filtered out (#7143) (2.111ms)
+  ✔ avgPing of 1 should be rendered (0.2326ms)
+  ✔ avgPing of null should be filtered out (0.1488ms)
+  ✔ avgPing of undefined should be filtered out (0.2013ms)
+  ✔ datapoint with no up counts should be filtered out (0.1226ms)
+  ✔ normal ping value with up count should be rendered (0.1257ms)
+✔ PingChart pushDatapoint filtering (4.5477ms)
+▶ PM2MonitorType
+  ✔ check() returns UP for an online PM2 process (6.0273ms)
+  ✔ check() matches PM2 process by name when pm_id changes (0.9876ms)
+  ✔ check() returns DOWN for a stopped PM2 process (1.3702ms)
+✔ PM2MonitorType (10.5231ms)
+▶ Push monitor
+  ✔ stores the first DOWN heartbeat as PENDING with retries = 1 (40.532ms)
+  ✔ stores the first UP heartbeat with retries = 0 (14.3163ms)
+  ✔ counts retries up to maxretries while the monitor times out (32.081ms)
+  ✔ resets retries to 0 on an UP heartbeat after the monitor timed out (12.8818ms)
+  ✔ resets retries to 0 on an UP heartbeat after the monitor went DOWN (12.0717ms)
+  ✔ restarts the retry counter at 1 on the first failing push after UP (16.5809ms)
+  ✔ treats a DOWN push as UP on an upside-down monitor and resets retries (10.098ms)
+  ✔ counts downCount and resends after resendInterval while DOWN (14.3076ms)
+  ✔ a monitor beat stored during the push request does not cancel the retry reset (5146.6219ms)
+✔ Push monitor (8186.1349ms)
+▶ RadiusMonitorType
+  ✔ radius() resolves with code Access-Challenge when server responds with Access-Challenge (30.185ms)
+  ✔ radius() rejects when server responds with Access-Reject (2.9552ms)
+  ✔ radius() resolves with code Access-Accept when server responds with Access-Accept (1.7986ms)
+✔ RadiusMonitorType (36.8031ms)
+﹣ Reset password with Embedded MariaDB (0.6111ms) # SKIP
+▶ Reset password
+  ✔ resets the password on SQLite (3826.9005ms)
+[36m2026-12-14T15:20:08+01:00[0m [[38;5;208mMARIADB[0m] [36mINFO:[0m Creating basic tables for MariaDB
+[36m2026-12-14T15:20:20+01:00[0m [[38;5;208mMARIADB[0m] [36mINFO:[0m Created basic tables for MariaDB
+[33mTransaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)[39m
+  ✔ resets the password on external MySQL (62149.4528ms)
+✔ Reset password (65977.4343ms)
+▶ Response cache
+  ✔ never reuses an entry stored under another Host (31.4615ms)
+  ✔ serves repeats from cache and always tells clients not to store (2.7214ms)
+  ✔ keys proxy headers by default, so a poached header cannot leak (1.7303ms)
+  ✔ keeps an explicit vary list apart (5.4049ms)
+  ✔ keys X-Forwarded-Proto as well (3.034ms)
+  ✔ does not cache non-200 responses (4.547ms)
+  ✔ expires an entry after its duration (1114.2864ms)
+  ✔ replies 304 for a matching If-None-Match (3.1245ms)
+✔ Response cache (1174.2957ms)
+▶ SNMPMonitorType
+  ✔ check() sets heartbeat to UP when SNMP agent responds (4937.5369ms)
+  ✔ check() throws when SNMP agent does not respond (2024.1533ms)
+  ✔ check() uses SNMPv3 noAuthNoPriv session when version is 3 (1.4747ms)
+✔ SNMPMonitorType (6964.5673ms)
+▶ StatusPage
+  ▶ getStatusDescription()
+    ✔ returns 'No Services' when status is -1 (0.7728ms)
+    ✔ returns 'All Systems Operational' when all services are up (0.1275ms)
+    ✔ returns 'Partially Degraded Service' when some services are down (0.0708ms)
+    ✔ returns 'Degraded Service' when all services are down (0.0744ms)
+    ✔ returns 'Under maintenance' when status page is in maintenance (0.0838ms)
+    ✔ returns '?' for unknown status values (0.0548ms)
+  ✔ getStatusDescription() (2.084ms)
+  ▶ renderRSS()
+    ✔ pubDate uses UTC timezone for heartbeat.time without timezone info (2.0095ms)
+  ✔ renderRSS() (2.111ms)
+✔ StatusPage (4.5403ms)
+▶ SystemServiceMonitorType
+  ﹣ check() returns UP for a running service (1.4008ms) # SKIP
+  ✔ check() returns DOWN for a stopped service (432.6137ms)
+  ✔ check() fails gracefully with invalid characters (0.5483ms)
+  ✔ check() throws on unsupported platforms (0.4027ms)
+✔ SystemServiceMonitorType (438.2677ms)
+Memory usage before preparation {
+  rss: '73.89 MB -> Resident Set Size - total memory allocated for the process execution',
+  heapTotal: '30.04 MB -> total size of the allocated heap',
+  heapUsed: '20.09 MB -> actual memory used during the execution',
+  external: '2.82 MB -> V8 external memory'
+}
+Final Date:  2024-08-11 20:46:59
+Memory usage before preparation {
+  rss: '310.1 MB -> Resident Set Size - total memory allocated for the process execution',
+  heapTotal: '231.29 MB -> total size of the allocated heap',
+  heapUsed: '125.16 MB -> actual memory used during the execution',
+  external: '2.82 MB -> V8 external memory'
+}
+▶ Uptime Calculator
+  ✔ getCurrentDate() returns custom date when set (1.0183ms)
+  ✔ update() with UP status returns correct timestamp (0.9746ms)
+  ✔ update() with MAINTENANCE status returns correct timestamp (0.1828ms)
+  ✔ update() with DOWN status returns correct timestamp (0.1746ms)
+  ✔ update() with PENDING status returns correct timestamp (0.3167ms)
+  ✔ flatStatus() converts statuses correctly (0.1893ms)
+  ✔ getMinutelyKey() returns correct timestamp for start of minute (1.0872ms)
+  ✔ missing cleanup buckets are not created when createIfMissing is false (0.2075ms)
+  ✔ cleanup lookup should not create missing minutely/hourly buckets (45.1721ms)
+  ✔ getDailyKey() returns correct timestamp for start of day (1.1085ms)
+  ✔ lastDailyUptimeData tracks UP status correctly (0.1881ms)
+  ✔ get24Hour() calculates uptime and average ping correctly (5.6544ms)
+  ✔ get7Day() calculates 7-day uptime correctly (0.6745ms)
+  ✔ get30Day() calculates 30-day uptime correctly with 1 check per day (1.1964ms)
+  ✔ get1Year() calculates 1-year uptime correctly with 1 check per day (12.2571ms)
+  ▶ Worst case scenario
+    ▶ handles year-long simulation with various statuses
+      ✔ Prepare data (11237.3397ms)
+      ✔ get1YearUptime() (0.2798ms)
+    ✔ handles year-long simulation with various statuses (11239.1066ms)
+  ✔ Worst case scenario (11239.2716ms)
+✔ Uptime Calculator (11311.3185ms)
+▶ Server Utilities: pingAsync
+  ✔ should convert IDN domains to Punycode before pinging (889.5106ms)
+  ✔ should strip brackets from IPv6 addresses before pinging (25.8285ms)
+  ✔ should handle standard ASCII domains correctly (32.7248ms)
+✔ Server Utilities: pingAsync (949.3789ms)
+▶ Server Utilities
+  ✔ SQL_DATETIME_FORMAT constant matches MariaDB/MySQL format (0.9075ms)
+  ✔ SQL_DATETIME_FORMAT produces valid SQL datetime string (2.4784ms)
+✔ Server Utilities (4.5854ms)
+ℹ tests 291
+ℹ suites 57
+ℹ pass 290
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 89904.5107
+ℹ start of coverage report
+ℹ ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ℹ file                                                             | line % | branch % | funcs % | uncovered lines
+ℹ ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ℹ db                                                               |        |          |         | 
+ℹ  knex_init_db.js                                                 | 100.00 |   100.00 |  100.00 | 
+ℹ  knex_migrations                                                 |        |          |         | 
+ℹ   2023-08-16-0000-create-uptime.js                               |  97.67 |   100.00 |   75.00 | 42
+ℹ   2023-08-18-0301-heartbeat.js                                   |  69.23 |   100.00 |   66.67 | 9-12
+ℹ   2023-09-29-0000-heartbeat-retires.js                           |  75.00 |   100.00 |   66.67 | 9-11
+ℹ   2023-10-08-0000-mqtt-query.js                                  |  69.23 |   100.00 |   66.67 | 9-12
+ℹ   2023-10-11-1915-push-token-to-32.js                            |  75.00 |   100.00 |   66.67 | 9-11
+ℹ   2023-10-16-0000-create-remote-browsers.js                      |  88.46 |   100.00 |   75.00 | 23-25
+ℹ   2023-12-20-0000-alter-status-page.js                           |  72.73 |   100.00 |   66.67 | 8-10
+ℹ   2023-12-21-0000-stat-ping-min-max.js                           |  76.92 |   100.00 |   75.00 | 30-38
+ℹ   2023-12-22-0000-hourly-uptime.js                               |  96.15 |   100.00 |   66.67 | 25
+ℹ   2024-01-22-0000-stats-extras.js                                |  60.00 |   100.00 |   80.00 | 15-24
+ℹ   2024-04-26-0000-snmp-monitor.js                                |  66.67 |   100.00 |   66.67 | 10-14
+ℹ   2024-08-24-000-add-cache-bust.js                               |  72.73 |   100.00 |   66.67 | 8-10
+ℹ   2024-08-24-0000-conditions.js                                  |  72.73 |   100.00 |   66.67 | 8-10
+ℹ   2024-10-1315-rabbitmq-monitor.js                               |  66.67 |   100.00 |   66.67 | 10-14
+ℹ   2024-10-31-0000-fix-snmp-monitor.js                            |  71.43 |   100.00 |   50.00 | 5-6
+ℹ   2024-11-27-1927-fix-info-json-data-type.js                     |  75.00 |   100.00 |   66.67 | 9-11
+ℹ   2025-01-01-0000-add-smtp.js                                    |  72.73 |   100.00 |   66.67 | 8-10
+ℹ   2025-02-15-2312-add-wstest.js                                  |  71.43 |   100.00 |   66.67 | 10-13
+ℹ   2025-02-17-2142-generalize-analytics.js                        |  78.26 |   100.00 |   75.00 | 18-22
+ℹ   2025-03-04-0000-ping-advanced-options.js                       |  76.19 |   100.00 |   66.67 | 16-20
+ℹ   2025-03-25-0127-fix-5721.js                                    |  75.00 |   100.00 |   66.67 | 9-11
+ℹ   2025-05-09-0000-add-custom-url.js                              |  75.00 |   100.00 |   66.67 | 9-11
+ℹ   2025-06-03-0000-add-ip-family.js                               |  72.73 |   100.00 |   66.67 | 8-10
+ℹ   2025-06-11-0000-add-manual-monitor.js                          |  72.73 |   100.00 |   66.67 | 8-10
+ℹ   2025-06-13-0000-maintenance-add-last-start.js                  |  66.67 |   100.00 |   50.00 | 17-24 30-32
+ℹ   2025-06-15-0001-manual-monitor-fix.js                          |  75.00 |   100.00 |   66.67 | 9-11
+ℹ   2025-06-24-0000-add-audience-to-oauth.js                       |  72.73 |   100.00 |   66.67 | 8-10
+ℹ   2025-07-17-0000-mqtt-websocket-path.js                         |  69.23 |   100.00 |   66.67 | 9-12
+ℹ   2025-09-02-0000-add-domain-expiry.js                           |  78.26 |   100.00 |   75.00 | 18-22
+ℹ   2025-10-14-0000-add-ip-family-fix.js                           |  71.43 |   100.00 |   66.67 | 10-13
+ℹ   2025-10-15-0000-stat-table-fix.js                              |  62.96 |   100.00 |   80.00 | 17-26
+ℹ   2025-10-15-0001-add-monitor-response-config.js                 |  66.67 |   100.00 |   66.67 | 10-14
+ℹ   2025-10-15-0002-add-response-to-heartbeat.js                   |  72.73 |   100.00 |   66.67 | 8-10
+ℹ   2025-10-24-0000-show-only-last-heartbeat.js                    |  69.23 |   100.00 |   66.67 | 9-12
+ℹ   2025-12-09-0000-add-system-service-monitor.js                  |  84.21 |   100.00 |   66.67 | 16-18
+ℹ   2025-12-17-0000-add-globalping-monitor.js                      |  64.71 |   100.00 |   66.67 | 11-16
+ℹ   2025-12-22-0121-optimize-important-indexes.js                  |  64.86 |   100.00 |   66.67 | 24-36
+ℹ   2025-12-29-0000-remove-line-notify.js                          |  43.33 |    50.00 |   33.33 | 6-16 21-25 29
+ℹ   2025-12-31-2143-add-snmp-v3-username.js                        |  72.73 |   100.00 |   66.67 | 8-10
+ℹ   2026-01-02-0551-dns-last-result-to-text.js                     |  75.00 |   100.00 |   66.67 | 9-11
+ℹ   2026-01-02-0713-gamedig-v4-to-v5.js                            |  87.10 |    75.00 |   66.67 | 153-159 169-185
+ℹ   2026-01-05-0000-add-rss-title.js                               |  72.73 |   100.00 |   66.67 | 8-10
+ℹ   2026-01-05-0000-add-tls-monitor.js                             |  72.73 |   100.00 |   66.67 | 8-10
+ℹ   2026-01-06-0000-fix-domain-expiry-column-type.js               |  92.86 |   100.00 |   66.67 | 13
+ℹ   2026-01-10-0000-convert-float-precision.js                     |  55.81 |   100.00 |   83.33 | 24-42
+ℹ   2026-01-15-0000-add-json-query-retry-only-status-code.js       |  75.00 |   100.00 |   66.67 | 9-11
+ℹ   2026-01-16-0000-add-screenshot-delay.js                        |  72.73 |   100.00 |   66.67 | 8-10
+ℹ   2026-02-07-0000-disable-domain-expiry-unsupported-tlds.js      |  77.42 |    66.67 |   60.00 | 53-63 74-78 81-82 90-92
+ℹ   2026-03-27-0000-add-ntp-monitor.js                             |  66.67 |   100.00 |   66.67 | 10-14
+ℹ   2026-05-20-0000-add-bearer-token.js                            |  72.73 |   100.00 |   66.67 | 8-10
+ℹ   2026-05-25-0000-add-gamedig-token.js                           |  72.73 |   100.00 |   66.67 | 8-10
+ℹ   2026-06-19-1411-add-rybbit-analytics-type.js                   |  77.78 |   100.00 |   50.00 | 7-8
+ℹ   2026-06-19-1412-analytics-type-to-string.js                    |  55.56 |   100.00 |   66.67 | 10-17
+ℹ   2026-07-22-0000-fix-stat-daily-overflow.js                     |  69.23 |   100.00 |   66.67 | 9-12
+ℹ   2026-08-07-0000-add-sftp-monitor.js                            |  61.90 |   100.00 |   66.67 | 13-20
+ℹ   2026-08-18-0000-sqlite-only-drop-analytics-type-check.js       |  56.52 |   100.00 |   75.00 | 26-45
+ℹ extra                                                            |        |          |         | 
+ℹ  reset-password.js                                               |  72.90 |    45.45 |   57.14 | 20-21 32-33 50-51 53-59 73-74 79-80 93-99 117-133 144
+ℹ server                                                           |        |          |         | 
+ℹ  analytics                                                       |        |          |         | 
+ℹ   analytics.js                                                   |  41.82 |   100.00 |    0.00 | 13-31 38-50
+ℹ   google-analytics.js                                            |  46.43 |   100.00 |    0.00 | 10-24
+ℹ   matomo-analytics.js                                            |  29.79 |   100.00 |    0.00 | 11-43
+ℹ   plausible-analytics.js                                         |  38.89 |   100.00 |    0.00 | 11-32
+ℹ   rybbit-analytics.js                                            |  38.89 |   100.00 |    0.00 | 11-32
+ℹ   umami-analytics.js                                             |  38.89 |   100.00 |    0.00 | 11-32
+ℹ  config.js                                                       | 100.00 |    50.00 |  100.00 | 
+ℹ  database.js                                                     |  72.30 |    54.17 |   76.32 | 171-183 190-197 212-213 216-217 243 252-256 265-282 348-352 382-386 392-414 421-422 485-486 525-533 560 562 576-586 620-630 647-695 710-712 776 795-796 802-803 813-820 827-830 839-840 859-864 871-872 874-876 886-888 906-912 919-966 977 993-1014
+ℹ  docker.js                                                       |  63.33 |    94.44 |   50.00 | 22-42 51-61 123 143-175
+ℹ  embedded-mariadb.js                                             |  25.88 |    66.67 |   10.00 | 14-36 43-47 53-54 62-91 98-114 121-166 173-179 186-233 240-250
+ℹ  jsonata-sandbox.js                                              |  85.14 |    62.07 |  100.00 | 79-80 84-92 95-98 116-117 119 129-132
+ℹ  model                                                           |        |          |         | 
+ℹ   api_key.js                                                     |  44.74 |   100.00 |    0.00 | 11-18 25-35 43-52 61-73
+ℹ   docker_host.js                                                 |  57.89 |   100.00 |    0.00 | 9-16
+ℹ   domain_expiry.js                                               |  79.08 |    59.68 |   76.47 | 30-32 48-49 56-57 63-64 73-78 89-103 114-116 123-124 127-129 132-133 139 163-164 196-197 203-204 213-214 236-239 283-284 298-299 312-315 331-334 340-344 346-351 364
+ℹ   group.js                                                       |  44.90 |   100.00 |    0.00 | 14-27 34-46
+ℹ   heartbeat.js                                                   |  72.62 |    60.00 |   50.00 | 20-26 52-63 72-73 79-80
+ℹ   incident.js                                                    |  52.78 |   100.00 |    0.00 | 11-15 22-33
+ℹ   maintenance.js                                                 |  22.73 |   100.00 |    0.00 | 16-94 102-103 111-115 122-125 132-138 147-195 203-205 213-340 347-359 367-377 384-388 395-396 403-407 414-415 422-449 456-503
+ℹ   monitor.js                                                     |  42.80 |    49.04 |   33.93 | 85-107 117-265 286-301 308-309 316-317 332-333 348-349 356-357 364-365 372-373 380-381 388-389 396-397 429-430 436-437 440-444 466-467 477-478 486-489 494-497 503-517 521-522 524-525 547-561 578 584-585 588-593 596-608 624-633 639-648 662-663 671-679 681-733 735-745 768-779 781-783 785-919 922 928-929 934 936-951 978-982 1012-1034 1037-1040 1050 1089-1090 1101-1109 1130-1131 1138-1139 1162-1170 1177-1210 1229-1230 1242-1243 1251-1257 1265-1300 1309-1312 1326-1345 1359-1363 1373-1382 1459-1525 1533-1538 1551-1586 1612-1616 1620-1621 1632-1786 1794-1802 1810-1819 1827-1901 1926-1933 1942-1955 1963-1977 1985-1986 1995-2005 2014-2029 2037-2045 2052-2071 2079-2086
+ℹ   proxy.js                                                       |  44.00 |   100.00 |    0.00 | 9-22
+ℹ   remote_browser.js                                              |  64.71 |   100.00 |    0.00 | 9-14
+ℹ   status_page.js                                                 |  39.49 |    93.75 |   22.73 | 39-48 58-71 85 129-152 161-212 219-241 278-307 315-345 353-358 367-377 385-416 423-432 439-460 468-487 495-496 503-508 518-556 564-587
+ℹ   tag.js                                                         |  64.71 |   100.00 |    0.00 | 9-14
+ℹ   user.js                                                        |  73.08 |   100.00 |   33.33 | 28-33 42-49
+ℹ  modules                                                         |        |          |         | 
+ℹ   axios-ntlm                                                     |        |          |         | 
+ℹ    lib                                                           |        |          |         | 
+ℹ     flags.js                                                     | 100.00 |   100.00 |  100.00 | 
+ℹ     hash.js                                                      |  15.75 |   100.00 |   11.11 | 4-110
+ℹ     ntlm.js                                                      |   5.15 |   100.00 |    0.00 | 7-227
+ℹ     ntlmClient.js                                                |  22.85 |    60.00 |   40.00 | 10 15-16 25 41-67 72-167 187-265
+ℹ   dayjs                                                          |        |          |         | 
+ℹ    plugin                                                        |        |          |         | 
+ℹ     timezone.js                                                  |  36.92 |    71.43 |   36.36 | 12 28-52 55-69 73-85 88-92 99-100 103-121 124 127
+ℹ  monitor-conditions                                              |        |          |         | 
+ℹ   evaluator.js                                                   |  75.90 |    68.42 |  100.00 | 16-23 26-27 40-41 65-70 74-75
+ℹ   expression.js                                                  | 100.00 |    92.86 |  100.00 | 
+ℹ   operators.js                                                   |  99.37 |   100.00 |   96.67 | 10-11
+ℹ   variables.js                                                   | 100.00 |   100.00 |  100.00 | 
+ℹ  monitor-types                                                   |        |          |         | 
+ℹ   dns.js                                                         |  29.03 |   100.00 |   25.00 | 23-100 118-164 175-181
+ℹ   gamedig.js                                                     | 100.00 |    83.33 |  100.00 | 
+ℹ   globalping.js                                                  |  79.94 |    73.91 |   95.00 | 40-58 82-83 88-89 101-102 123-124 144-145 158-161 188-189 205-206 280 282-283 286-287 301-302 339-340 379-380 398-399 453 455-501 503-504 516-517 519-539 566-569
+ℹ   group.js                                                       |  21.52 |   100.00 |   50.00 | 13-74
+ℹ   grpc.js                                                        |  98.08 |    91.67 |  100.00 | 96-97
+ℹ   manual.js                                                      |  55.26 |   100.00 |   50.00 | 17-33
+ℹ   mongodb.js                                                     |  37.88 |   100.00 |   33.33 | 13-48 57-61
+ℹ   monitor-type.js                                                |  95.00 |   100.00 |   50.00 | 34-35
+ℹ   mqtt.js                                                        |  91.58 |    84.62 |   91.67 | 48-49 141-142 156-161 179-182 186-188
+ℹ   mssql.js                                                       |  98.52 |    86.67 |  100.00 | 77-78
+ℹ   mysql.js                                                       |  88.34 |    72.41 |   90.00 | 86-87 97-98 118 125-126 129-131 135-137 141-143 150-152
+ℹ   ntp.js                                                         |  92.57 |    66.67 |   84.62 | 21-22 74-75 85 90-91 93-95 104 113-114 119-120
+ℹ   oracledb.js                                                    |  96.13 |    87.10 |  100.00 | 90-95
+ℹ   pm2.js                                                         |  94.44 |    66.67 |  100.00 | 21-22
+ℹ   postgres.js                                                    |  87.95 |    64.29 |   85.71 | 41-42 52-53 58-59 65 72-74
+ℹ   rabbitmq.js                                                    |  92.11 |    68.18 |  100.00 | 17-18 95-98 101 103-104
+ℹ   real-browser-monitor-type.js                                   |  38.16 |    75.00 |    9.09 | 42-57 64-71 78-93 101-106 113-135 148-174 182-197 203-208 215-230 236-245 253-296
+ℹ   redis.js                                                       |  40.00 |   100.00 |   33.33 | 12-14 23-55
+ℹ   sftp.js                                                        |  92.04 |    63.33 |  100.00 | 25 27 30 32 36-37 103-105
+ℹ   sip-options.js                                                 |  59.09 |   100.00 |   25.00 | 18-20 31-45 53-61
+ℹ   smtp.js                                                        |  45.71 |   100.00 |   50.00 | 12-30
+ℹ   snmp.js                                                        |  88.30 |    70.59 |   80.00 | 24-25 45 59-60 63-64 80-83
+ℹ   steam.js                                                       |  94.78 |    70.83 |   75.00 | 65 89-90 122-123 127-128
+ℹ   system-service.js                                              |  74.34 |    63.16 |   87.50 | 21-22 47-63 77-78 98-105
+ℹ   tailscale-ping.js                                              |  44.16 |   100.00 |   25.00 | 12-19 29-42 52-72
+ℹ   tcp.js                                                         |  96.30 |    90.00 |  100.00 | 21-22
+ℹ   websocket-upgrade.js                                           |  82.91 |    79.41 |  100.00 | 49-50 85-87 89-99 101-111
+ℹ  notification-providers                                          |        |          |         | 
+ℹ   360messenger.js                                                |  14.29 |   100.00 |   33.33 | 11-124 135-158
+ℹ   46elks.js                                                      |  33.33 |   100.00 |   50.00 | 11-36
+ℹ   alerta.js                                                      |  18.67 |   100.00 |   50.00 | 12-72
+ℹ   alertnow.js                                                    |  27.78 |   100.00 |   50.00 | 13-51
+ℹ   aliyun-sms.js                                                  |  25.84 |   100.00 |   16.67 | 14-45 54-87 96-127 135-143 151-175
+ℹ   amootsms.js                                                    |  11.71 |   100.00 |   25.00 | 15-189 199-242 252-296
+ℹ   apprise.js                                                     |  89.19 |    66.67 |  100.00 | 29-30 32-33
+ℹ   bale.js                                                        |  38.24 |   100.00 |   50.00 | 11-31
+ℹ   bark.js                                                        |  41.41 |   100.00 |   20.00 | 25-46 55-72 81-87 98-125
+ℹ   bearsms.js                                                     |  24.07 |   100.00 |   50.00 | 11-51
+ℹ   bitrix24.js                                                    |  45.16 |   100.00 |   50.00 | 12-28
+ℹ   brevo.js                                                       |  23.64 |   100.00 |   50.00 | 11-52
+ℹ   call-me-bot.js                                                 |  54.17 |   100.00 |   50.00 | 11-21
+ℹ   cellsynt.js                                                    |  32.50 |   100.00 |   50.00 | 11-37
+ℹ   clicksendsms.js                                                |  26.00 |   100.00 |   50.00 | 11-47
+ℹ   clickup.js                                                     |  27.66 |   100.00 |   50.00 | 11-44
+ℹ   dingding.js                                                    |  33.93 |   100.00 |   20.00 | 13-55 64-81 90-93 101-109
+ℹ   discord.js                                                     |   7.93 |   100.00 |   33.33 | 13-261 270-287
+ℹ   egosms.js                                                      |  38.24 |   100.00 |   50.00 | 11-31
+ℹ   evolution.js                                                   |  27.08 |   100.00 |   50.00 | 11-45
+ℹ   feishu.js                                                      |  19.05 |   100.00 |   33.33 | 12-89 97-103
+ℹ   flashduty.js                                                   |  29.06 |   100.00 |   25.00 | 14-44 52-59 71-114
+ℹ   flowtriq.js                                                    |  17.72 |   100.00 |   50.00 | 12-76
+ℹ   fluxer.js                                                      |   8.84 |   100.00 |   33.33 | 12-220 229-246
+ℹ   freemobile.js                                                  |  41.94 |   100.00 |   50.00 | 11-28
+ℹ   goalert.js                                                     |  34.15 |   100.00 |   50.00 | 12-38
+ℹ   google-chat.js                                                 |  10.71 |   100.00 |   50.00 | 13-137
+ℹ   google-sheets.js                                               |  23.33 |   100.00 |   50.00 | 12-57
+ℹ   gorush.js                                                      |  30.23 |   100.00 |   50.00 | 11-40
+ℹ   gotify.js                                                      |  37.14 |   100.00 |   50.00 | 11-32
+ℹ   grafana-oncall.js                                              |  27.45 |   100.00 |   50.00 | 12-48
+ℹ   gtx-messaging.js                                               |  38.24 |   100.00 |   50.00 | 11-31
+ℹ   HaloPSA.js                                                     |  31.25 |   100.00 |   50.00 | 23-77
+ℹ   heii-oncall.js                                                 |  28.30 |   100.00 |   50.00 | 13-50
+ℹ   home-assistant.js                                              |  30.61 |   100.00 |   50.00 | 13-46
+ℹ   jira-service-management.js                                     |  30.48 |   100.00 |   25.00 | 14-64 72-81 91-102
+ℹ   keep.js                                                        |  29.55 |   100.00 |   50.00 | 11-41
+ℹ   kook.js                                                        |  38.24 |   100.00 |   50.00 | 11-31
+ℹ   line.js                                                        |  18.42 |   100.00 |   50.00 | 12-73
+ℹ   lunasea.js                                                     |  30.88 |   100.00 |   33.33 | 12-53 61-65
+ℹ   matrix.js                                                      |  28.85 |   100.00 |   50.00 | 13-49
+ℹ   mattermost.js                                                  |  13.59 |   100.00 |   50.00 | 12-100
+ℹ   max.js                                                         |  27.66 |   100.00 |   50.00 | 11-44
+ℹ   milky.js                                                       |  22.81 |   100.00 |   50.00 | 11-54
+ℹ   nextcloudtalk.js                                               |  26.67 |   100.00 |   50.00 | 14-57
+ℹ   nostr.js                                                       |  26.09 |   100.00 |   25.00 | 14-73 81-88 96-112
+ℹ   notifery.js                                                    |  27.78 |   100.00 |   50.00 | 13-51
+ℹ   notification-provider.js                                       |  46.73 |    43.75 |   57.14 | 24-25 33-65 76-113 125-126 129-130 133-142 164-165 178-194
+ℹ   notifyapp.js                                                   |  32.65 |   100.00 |   50.00 | 14-46
+ℹ   ntfy.js                                                        |  10.14 |   100.00 |   50.00 | 12-135
+ℹ   octopush.js                                                    |  16.67 |   100.00 |   50.00 | 11-75
+ℹ   onebot.js                                                      |  26.53 |   100.00 |   50.00 | 11-46
+ℹ   onechat.js                                                     |  20.00 |   100.00 |   50.00 | 12-67
+ℹ   onesender.js                                                   |  28.89 |   100.00 |   50.00 | 11-42
+ℹ   ooredoo.js                                                     |  28.09 |   100.00 |   33.33 | 15-67 76-86
+ℹ   openwa.js                                                      |  21.67 |   100.00 |   50.00 | 11-57
+ℹ   opsgenie.js                                                    |  27.84 |   100.00 |   33.33 | 16-67 77-94
+ℹ   pagerduty.js                                                   |  30.70 |   100.00 |   25.00 | 14-36 45-51 63-111
+ℹ   pagertree.js                                                   |  35.71 |   100.00 |   25.00 | 14-37 46-52 64-95
+ℹ   pinglet.js                                                     |  27.08 |   100.00 |   50.00 | 11-45
+ℹ   plivo.js                                                       |  24.53 |   100.00 |   50.00 | 11-50
+ℹ   promosms.js                                                    |  22.41 |   100.00 |   50.00 | 11-55
+ℹ   pumble.js                                                      |  28.57 |   100.00 |   50.00 | 12-46
+ℹ   pushbullet.js                                                  |  25.42 |   100.00 |   50.00 | 13-56
+ℹ   pushdeer.js                                                    |  24.56 |   100.00 |   50.00 | 12-54
+ℹ   pushover.js                                                    |  26.56 |   100.00 |   50.00 | 15-61
+ℹ   pushplus.js                                                    |  47.37 |   100.00 |   33.33 | 17-37 46-54
+ℹ   pushy.js                                                       |  35.14 |   100.00 |   50.00 | 11-34
+ℹ   resend.js                                                      |  29.55 |   100.00 |   50.00 | 11-41
+ℹ   rocket-chat.js                                                 |  23.88 |   100.00 |   50.00 | 14-64
+ℹ   send-grid.js                                                   |  22.81 |   100.00 |   50.00 | 11-54
+ℹ   serverchan.js                                                  |  39.29 |   100.00 |   33.33 | 12-36 45-53
+ℹ   serwersms.js                                                   |  24.53 |   100.00 |   50.00 | 11-50
+ℹ   sevenio.js                                                     |  23.73 |   100.00 |   50.00 | 12-56
+ℹ   signal.js                                                      |  37.14 |   100.00 |   50.00 | 11-32
+ℹ   signalgrid.js                                                  |  27.45 |   100.00 |   50.00 | 12-48
+ℹ   signl4.js                                                      |  26.42 |   100.00 |   50.00 | 12-50
+ℹ   slack.js                                                       |  20.27 |   100.00 |   20.00 | 18-28 37-69 82-135 141-219
+ℹ   sms-gateway.js                                                 |  23.64 |   100.00 |   50.00 | 11-52
+ℹ   sms-planet.js                                                  |  31.71 |   100.00 |   50.00 | 11-38
+ℹ   smsc.js                                                        |  27.08 |   100.00 |   50.00 | 11-45
+ℹ   smseagle.js                                                    |   9.03 |   100.00 |   50.00 | 11-141
+ℹ   smsir.js                                                       |  17.33 |   100.00 |   50.00 | 11-72
+ℹ   smsmanager.js                                                  |  39.39 |   100.00 |   50.00 | 11-30
+ℹ   smspartner.js                                                  |  27.66 |   100.00 |   50.00 | 11-44
+ℹ   smtp.js                                                        |  12.96 |   100.00 |   50.00 | 12-105
+ℹ   splunk.js                                                      |  30.97 |   100.00 |   25.00 | 14-36 45-51 63-110
+ℹ   spugpush.js                                                    |  37.84 |   100.00 |   50.00 | 12-34
+ℹ   squadcast.js                                                   |  24.56 |   100.00 |   50.00 | 12-54
+ℹ   stackfield.js                                                  |  33.33 |   100.00 |   50.00 | 13-42
+ℹ   teams.js                                                       |  25.82 |   100.00 |   12.50 | 17-22 31-37 46-50 63-212 222-223 233-239 246-272
+ℹ   techulus-push.js                                               |  35.14 |   100.00 |   50.00 | 11-34
+ℹ   telegram.js                                                    |  24.11 |   100.00 |   25.00 | 13-20 28-46 52-109
+ℹ   telnyx.js                                                      |  31.71 |   100.00 |   50.00 | 11-38
+ℹ   teltonika.js                                                   |  18.95 |   100.00 |   50.00 | 16-92
+ℹ   threema.js                                                     |  25.64 |   100.00 |   33.33 | 11-48 56-75
+ℹ   turbosmtp.js                                                   |  23.64 |   100.00 |   50.00 | 11-52
+ℹ   twilio.js                                                      |  28.26 |   100.00 |   50.00 | 11-43
+ℹ   vk.js                                                          |  29.55 |   100.00 |   50.00 | 11-41
+ℹ   vkteams.js                                                     |  27.08 |   100.00 |   50.00 | 11-45
+ℹ   waha.js                                                        |  32.50 |   100.00 |   50.00 | 11-37
+ℹ   webhook.js                                                     |  60.27 |    30.00 |  100.00 | 27-37 39-42 44-45 48-56 61 68-69
+ℹ   Webpush.js                                                     |  41.18 |   100.00 |   50.00 | 12-31
+ℹ   wecom.js                                                       |  31.94 |   100.00 |   33.33 | 12-31 41-69
+ℹ   whapi.js                                                       |  31.71 |   100.00 |   50.00 | 11-38
+ℹ   wpush.js                                                       |  43.14 |   100.00 |   33.33 | 12-31 40-48
+ℹ   wxpusher.js                                                    |  34.25 |   100.00 |   50.00 | 15-53 62-70
+ℹ   yzj.js                                                         |  36.21 |   100.00 |   33.33 | 12-39 47-55
+ℹ   zoho-cliq.js                                                   |  55.21 |   100.00 |   16.67 | 15-20 30-31 44-52 62-66 73-93
+ℹ  notification.js                                                 |  82.77 |    50.00 |   28.57 | 239-240 243-244 262-263 274-301 310-317 324-325 334-350
+ℹ  password-hash.js                                                |  79.55 |   100.00 |   25.00 | 21-25 33-35 43
+ℹ  prometheus.js                                                   |  32.51 |   100.00 |   30.00 | 39-97 106-109 119-133 140-141 154-238 245-257 266-278
+ℹ  proxy.js                                                        |  27.64 |   100.00 |   16.67 | 21-62 71-82 92-158 165-176 185-195
+ℹ  radius-client.js                                                |  81.61 |    52.17 |   80.00 | 62-63 86-87 97-98 104-106 110-121 129-130 139-140 155-156 161-165
+ℹ  remote-browser.js                                               |  45.07 |   100.00 |    0.00 | 11-18 28-47 56-66
+ℹ  routers                                                         |        |          |         | 
+ℹ   api-router.js                                                  |  30.67 |    79.49 |   20.00 | 28-43 58-59 64-65 84-85 133-134 140-144 148-217 221-281 285-344 348-408 412-491 495-551 576-579 613-624
+ℹ  settings.js                                                     |  69.57 |    80.00 |   62.50 | 32-38 44-46 60-61 90-103 112-134
+ℹ  translatable-error.js                                           | 100.00 |   100.00 |  100.00 | 
+ℹ  uptime-calculator.js                                            |  72.95 |    80.00 |   65.52 | 74-75 90-91 98-99 135-152 161-177 186-202 301-313 315-320 322-339 341-373 382-396 404-418 426-440 535 554 565-566 568-569 571-572 596 614 635 699-700 702-703 715-716 724 733-734 742 753-754 762 776-800 835-836 844-845 853-860 867-873
+ℹ  uptime-kuma-server.js                                           |  57.65 |    69.23 |   25.00 | 88-96 105-110 143-146 151-197 207-216 224-227 236-240 249-250 261-281 289-290 311-312 322-328 336-340 349-367 375-376 384-399 408-446 453-454 463-468 476-480 487-492 499-504 512-520 527-535 553-561
+ℹ  util-server.js                                                  |  60.88 |    60.00 |   37.04 | 61 75-101 116-136 168-169 185 188 195 228-230 236-237 260-281 291-294 299-301 313-323 374-381 412 422 443-447 458-497 506-526 541-543 546-547 561-562 566-568 580-582 598-599 604-605 610 622-624 633-635 645-647 659-669 678-680 693-698 708 718-733 743-779 788 798 840-843 853 862 875-876 879-889 897-903 924-978 987-994 1008-1050 1060-1066
+ℹ  util                                                            |        |          |         | 
+ℹ   pm2.js                                                         |  75.68 |    29.41 |   80.00 | 14-20 34-37 42-44 53-54 65-66
+ℹ  utils                                                           |        |          |         | 
+ℹ   array-with-key.js                                              |  81.18 |   100.00 |   57.14 | 31-35 42-46 75-80
+ℹ   knex                                                           |        |          |         | 
+ℹ    lib                                                           |        |          |         | 
+ℹ     dialects                                                     |        |          |         | 
+ℹ      mysql2                                                      |        |          |         | 
+ℹ       schema                                                     |        |          |         | 
+ℹ        mysql2-columncompiler.js                                  |  63.64 |   100.00 |    0.00 | 12-19
+ℹ   limit-queue.js                                                 | 100.00 |   100.00 |  100.00 | 
+ℹ   response-cache.js                                              |  93.75 |    83.33 |   88.89 | 51-52 66-67 73-74 104-107
+ℹ   simple-migration-server.js                                     |  44.21 |    50.00 |    0.00 | 16-26 36-71 79-80 87-90
+ℹ src                                                              |        |          |         | 
+ℹ  util.js                                                         |  68.99 |    68.09 |   43.33 | 116-117 121 128-134 136-138 171-172 177-199 208-209 217-221 224-225 233-236 238-239 249-250 255-256 261-262 264-267 270-272 274-278 282-290 298-299 336-338 340-360 362-372 374-376 378-380 382-384 386-388
+ℹ ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ℹ all files                                                        |  50.82 |    77.71 |   54.33 | 
+ℹ ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ℹ end of coverage report

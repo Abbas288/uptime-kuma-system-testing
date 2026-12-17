@@ -1,0 +1,17 @@
+Utforskande testning – bekräftelse: kan en angripare låsa ute admin? (2026-12-17)
+Egen instans av Uptime Kuma 2.5.13, port 3099, SQLite. Skript: felsokning/25-admin-utelast.js
+Två separata socket-anslutningar (angripare och admin), båda från 127.0.0.1.
+
+  0.1 s kontroll: admin loggar in innan attacken: INLOGGAD
+  1.4 s angripare: 25 gissningar, 19 prövades, 6 stoppades (första stopp vid nr 20)
+  1.4 s admin med RÄTT lösenord, egen anslutning: STOPPAD (Too frequently, try again later.)
+ 11.4 s admin försöker igen efter 10 s: STOPPAD
+ 21.4 s admin försöker igen efter 20 s: STOPPAD
+ 31.4 s admin försöker igen efter 30 s: STOPPAD
+ 41.4 s admin försöker igen efter 40 s: STOPPAD
+ 51.4 s admin försöker igen efter 50 s: STOPPAD
+ 61.5 s admin försöker igen efter 60 s: INLOGGAD
+
+Slutsats: BEKRÄFTAT. 25 felaktiga gissningar på 1,4 s gjorde att admin med rätt lösenord stoppades i 60 s.
+Spärren är gemensam för hela servern (server/rate-limiter.js), oberoende av IP. En angripare som fortsätter gissa kan hålla admin utelåst.
+Kontrollinloggningen före attacken räknades också (19 + 1 = 20 försök innan spärren).

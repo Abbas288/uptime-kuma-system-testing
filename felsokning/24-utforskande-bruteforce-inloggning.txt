@@ -1,0 +1,24 @@
+Utforskande testning av Uptime Kuma 2.5.13 – brute force mot inloggningen
+Datum: 2026-12-17. Session i James Bachs anda, avbruten efter cirka 6 minuter.
+
+Uppdrag: utforska hur inloggningen skyddar sig mot lösenordsgissning och vilka bieffekter skyddet har.
+Outtalat krav: en angripare ska inte kunna låsa ute den riktiga administratören.
+
+Gjort:
+- Egen instans lokalt (SQLite, port 3099), admin-konto skapat via socket-händelsen "setup" (fungerade).
+- Läst server/rate-limiter.js och inloggningen i server/server.js.
+- Skrev 24-bruteforce-inloggning.js: en angripare gissar 40 lösenord, sedan loggar admin in med rätt lösenord.
+- Sessionen avbröts innan skriptet gav resultat. Allt nedan är kodläsning och hypoteser.
+
+Observationer:
+- loginRateLimiter: 20 försök per minut för hela servern, inte per IP eller konto (rate-limiter.js, server.js rad 465).
+- Hypotes: en angripare kan därför låsa ute den riktiga administratören. Ej körd.
+- pass() tar bort en token innan kontrollen, så spärrade försök räknas också. Hypotes: den som försöker igen förlänger spärren.
+- Utloggning använder samma spärr (server.js rad 532).
+- Angriparen hinner ändå cirka 20 gissningar per minut, ungefär 28 800 per dygn.
+- Svaga lösenord avvisas vid setup (server.js rad 707).
+- Inga tester i test/ rör spärren mot gissning.
+- Push-nycklar är 32 slumpade tecken: gissning är inte realistiskt.
+
+Nästa session: kör skriptet klart, mät hur länge admin är utelåst, pröva med tvåfaktorsinloggning.
+Kör skriptet: starta Uptime Kuma på port 3099, skapa kontot, sedan node felsokning/24-bruteforce-inloggning.js

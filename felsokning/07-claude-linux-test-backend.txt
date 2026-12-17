@@ -1,0 +1,1293 @@
+
+> uptime-kuma@2.5.13 test-backend
+> node test/test-backend.mjs
+
+
+> uptime-kuma@2.5.13 test-backend-22
+> cross-env TEST_BACKEND=1 node --test --test-reporter=spec "test/backend-test/**/*.js"
+
+▶ Server Utilities
+  ✔ SQL_DATETIME_FORMAT constant matches MariaDB/MySQL format (0.307709ms)
+  ✔ SQL_DATETIME_FORMAT produces valid SQL datetime string (0.949243ms)
+✔ Server Utilities (1.712819ms)
+[WARN] It is better to reimplement the test to avoid relying on external services.
+▶ Check Translations
+  ✔ should not have missing translation keys (58.585423ms)
+[WARN] External service test failed after 5 attempts: fetch failed
+  ✔ en.json translations must not change placeholder parameters (7534.307577ms)
+✔ Check Translations (7593.053182ms)
+▶ Expression Evaluator
+  ✔ evaluateExpression() returns true when condition matches and false otherwise (0.380408ms)
+  ✔ evaluateExpressionGroup() with AND logic requires all conditions to be true (0.13286ms)
+  ✔ evaluateExpressionGroup() with OR logic requires at least one condition to be true (0.112609ms)
+  ✔ evaluateExpressionGroup() evaluates nested groups correctly (0.078949ms)
+✔ Expression Evaluator (1.783035ms)
+✔ Test ConditionExpressionGroup.fromMonitor (0.628497ms)
+▶ Expression Operators
+  ✔ StringEqualsOperator returns true for identical strings and false otherwise (0.472848ms)
+  ✔ StringNotEqualsOperator returns true for different strings and false for identical strings (0.071608ms)
+  ✔ ContainsOperator returns true when scalar contains substring (0.108472ms)
+  ✔ ContainsOperator returns true when array contains element (0.093975ms)
+  ✔ NotContainsOperator returns true when scalar does not contain substring (0.070077ms)
+  ✔ NotContainsOperator returns true when array does not contain element (0.055274ms)
+  ✔ StartsWithOperator returns true when string starts with prefix (0.060438ms)
+  ✔ NotStartsWithOperator returns true when string does not start with prefix (0.092048ms)
+  ✔ EndsWithOperator returns true when string ends with suffix (0.117912ms)
+  ✔ NotEndsWithOperator returns true when string does not end with suffix (0.198497ms)
+  ✔ NumberEqualsOperator returns true for equal numbers with type coercion (0.066377ms)
+  ✔ NumberNotEqualsOperator returns true for different numbers (0.04714ms)
+  ✔ LessThanOperator returns true when first number is less than second (0.041817ms)
+  ✔ GreaterThanOperator returns true when first number is greater than second (0.041937ms)
+  ✔ LessThanOrEqualToOperator returns true when first number is less than or equal to second (0.041901ms)
+  ✔ GreaterThanOrEqualToOperator returns true when first number is greater than or equal to second (0.041526ms)
+✔ Expression Operators (2.793851ms)
+▶ GameDig Monitor
+  ✔ check() sets status to UP when Gamedig.query returns valid server response (0.630904ms)
+  ✔ check() passes hostname directly to GameDig when hostname is not an IP (0.180342ms)
+  ✔ check() passes IPv4 address directly to GameDig (0.108113ms)
+  ✔ check() passes IPv6 address directly to GameDig (0.138549ms)
+  ✔ check() passes correct parameters to Gamedig.query (0.103148ms)
+  ✔ check() converts gamedigGivenPortOnly to boolean when value is truthy non-boolean (0.087455ms)
+  ✔ check() rejects when game server is unreachable (2004.17944ms)
+✔ GameDig Monitor (2006.023626ms)
+▶ GrpcKeywordMonitorType
+  ✔ check() sets status to UP when keyword is found in response (26.595612ms)
+  ✔ check() rejects when keyword is not found in response (5.147904ms)
+  ✔ check() rejects when inverted keyword is present in response (3.611948ms)
+  ✔ check() sets status to UP when inverted keyword is not present in response (3.658149ms)
+  ✔ check() rejects when gRPC server is unreachable (2.304541ms)
+  ✔ check() truncates long response messages in error output (3.69058ms)
+✔ GrpcKeywordMonitorType (45.676864ms)
+{"level":"WARN","timestamp":"2026-12-08T12:07:10.464Z","logger":"kafkajs","message":"KafkaJS v2.0.0 switched default partitioner. To retain the same partitioning behavior as in previous versions, create the producer with the option \"createPartitioner: Partitioners.LegacyPartitioner\". See the migration guide at https://kafka.js.org/docs/migration-guide-v2.0.0#producer-new-default-partitioner for details. Silence this warning by setting the environment variable \"KAFKAJS_NO_PARTITIONER_WARNING=1\""}
+{"level":"ERROR","timestamp":"2026-12-08T12:07:10.471Z","logger":"kafkajs","message":"[Connection] Connection error: connect ECONNREFUSED 127.0.0.1:19092","broker":"localhost:19092","clientId":"Uptime-Kuma","stack":"Error: connect ECONNREFUSED 127.0.0.1:19092\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)"}
+{"level":"ERROR","timestamp":"2026-12-08T12:07:10.472Z","logger":"kafkajs","message":"[BrokerPool] Failed to connect to seed broker, trying another broker from the list: Connection error: connect ECONNREFUSED 127.0.0.1:19092","retryCount":0,"retryTime":329}
+▶ Kafka Producer
+  ✔ rejects when broker is not reachable (8.877942ms)
+✔ Kafka Producer (9.412569ms)
+▶ MqttMonitorType
+  ✖ check() sets status to UP when keyword is found in message (type=default) (1.865654ms)
+  ✖ check() sets status to UP when keyword is found in nested topic (1.544572ms)
+  ✖ check() sets status to UP when keyword is found in nested topic with special characters (1.601695ms)
+  ✖ check() sets status to UP when keyword is found using # wildcard (1.720522ms)
+  ✖ check() sets status to UP when keyword is found using + wildcard (2.005102ms)
+  ✖ check() sets status to UP when keyword is found using + and # wildcards (2.078738ms)
+  ✖ check() rejects with timeout when topic does not match (2.100162ms)
+  ✖ check() rejects with timeout when # wildcard is not last character (1.937635ms)
+  ✖ check() rejects with timeout when + wildcard topic does not match (1.589726ms)
+  ✖ check() sets status to UP when keyword is found in message (type=keyword) (1.151968ms)
+  ✖ check() rejects when keyword is not found in message (type=default) (1.397558ms)
+  ✖ check() rejects when keyword is not found in message (type=keyword) (1.386299ms)
+  ✖ check() sets status to UP when json-query finds expected value (1.012495ms)
+  ✖ check() rejects when json-query path returns undefined (0.896368ms)
+  ✖ check() rejects when json-query value does not match expected value (0.920515ms)
+  ✖ check() sets status to UP when message condition matches (contains) (0.75493ms)
+  ✖ check() sets status to UP when topic condition matches (equals) (0.677967ms)
+  ✖ check() rejects when message condition does not match (0.590677ms)
+  ✖ check() sets status to UP with multiple conditions (AND) (0.487042ms)
+✖ MqttMonitorType (7.460409ms)
+▶ MSSQL Monitor
+  ✖ check() sets status to UP when MSSQL server is reachable (1.458984ms)
+  ✔ check() rejects when MSSQL server is not reachable (9.689923ms)
+  ✖ check() sets status to UP when custom query returns single value (0.306786ms)
+  ✖ check() sets status to UP when custom query result meets condition (0.285378ms)
+  ✖ check() rejects when custom query result does not meet condition (0.253469ms)
+  ✖ check() rejects when query returns no results with conditions (0.458ms)
+  ✖ check() rejects when query returns multiple rows with conditions (0.324501ms)
+  ✖ check() rejects when query returns multiple columns with conditions (0.344442ms)
+✖ MSSQL Monitor (13.817845ms)
+▶ MySQL/MariaDB Monitor
+  ✖ check() sets status to UP when MariaDB server is reachable (1.203413ms)
+  ✔ check() rejects when MariaDB server is not reachable (8.277232ms)
+  ✖ check() sets status to UP when custom query result meets condition (0.248976ms)
+  ✖ check() rejects when custom query result does not meet condition (0.254007ms)
+✖ MySQL/MariaDB Monitor (10.540522ms)
+▶ Oracle Database Monitor
+  ✖ check() sets status to UP when Oracle server is reachable
+  ✖ check() rejects when Oracle server is not reachable
+  ✖ check() sets status to UP when custom query returns single value
+  ✖ check() sets status to UP when custom query result meets condition
+  ✖ check() rejects when custom query result does not meet condition
+  ✖ check() rejects when query returns no results with conditions
+  ✖ check() rejects when query returns multiple rows with conditions
+  ✖ check() rejects when query returns multiple columns with conditions
+✖ Oracle Database Monitor (1.414203ms)
+▶ Postgres Single Node
+  ✖ check() sets status to UP when Postgres server is reachable (1.230905ms)
+  ✔ check() rejects when Postgres server is not reachable (0.636993ms)
+✖ Postgres Single Node (2.35819ms)
+▶ RabbitMQ Single Node
+  ✖ check() sets status to UP when RabbitMQ server is reachable (1.328349ms)
+[36m2026-12-08T12:07:11+00:00[0m [[38;5;117mRABBITMQ[0m] [33mWARN:[0m Node 1: connect ECONNREFUSED 127.0.0.1:15672
+  ✔ check() rejects when RabbitMQ server is not reachable (13.043228ms)
+  ✖ checkSingleNode() succeeds when node is healthy (0.270921ms)
+[36m2026-12-08T12:07:11+00:00[0m [[38;5;117mRABBITMQ[0m] [33mWARN:[0m Node 1: Node 1 connection failed
+[36m2026-12-08T12:07:11+00:00[0m [[38;5;117mRABBITMQ[0m] [33mWARN:[0m Node 1: Connection failed to node 1
+[36m2026-12-08T12:07:11+00:00[0m [[38;5;117mRABBITMQ[0m] [33mWARN:[0m Node 2: Connection failed to node 2
+[36m2026-12-08T12:07:11+00:00[0m [[38;5;117mRABBITMQ[0m] [33mWARN:[0m Node 3: Connection failed to node 3
+[36m2026-12-08T12:07:11+00:00[0m [[38;5;117mRABBITMQ[0m] [33mWARN:[0m Node 1: Failed: http://node1:15672
+[36m2026-12-08T12:07:11+00:00[0m [[38;5;117mRABBITMQ[0m] [33mWARN:[0m Node 2: Failed: http://node2:15672
+[36m2026-12-08T12:07:11+00:00[0m [[38;5;117mRABBITMQ[0m] [33mWARN:[0m Node 3: Failed: http://node3:15672
+[36m2026-12-08T12:07:11+00:00[0m [[38;5;117mRABBITMQ[0m] [33mWARN:[0m Node 4: Failed: http://node4:15672
+  ✔ checkSingleNode() throws error when node is unreachable (2.174115ms)
+✖ RabbitMQ Single Node (17.3847ms)
+▶ RabbitMQ Multi-Node (Mocked)
+  ✔ check() succeeds when first node is healthy (0.237423ms)
+  ✔ check() succeeds when second node is healthy after first fails (0.268246ms)
+  ✔ check() fails with consolidated error when all nodes are down (0.430989ms)
+  ✔ check() fails when no nodes are configured (3.186906ms)
+  ✔ check() tries all nodes before failing (0.551223ms)
+✔ RabbitMQ Multi-Node (Mocked) (4.994093ms)
+▶ SFTP Monitor
+  ✔ check() sets status to UP with correct password (467.760533ms)
+  ✔ check() sets status to UP with correct SSH private key (538.568564ms)
+  ✔ check() sets status to UP when sftpPath exists on server (540.261919ms)
+  ✔ check() throws when connection is refused (server offline) (1.084673ms)
+Global close listener: close event raised
+  ✔ check() throws when password is wrong (208.661453ms)
+  ✔ check() throws when private key is missing for privateKey auth (1.030885ms)
+Global end listener: end event raised
+Global close listener: close event raised
+  ✔ check() throws when sftpPath does not exist on server (536.352571ms)
+  ✔ check() throws when private key content is invalid (0.910788ms)
+✔ SFTP Monitor (2295.629941ms)
+▶ SFTP Monitor (real OpenSSH server)
+  ✖ check() sets status to UP with correct password
+  ✖ check() sets status to UP with correct RSA private key
+  ✖ check() sets status to UP with passphrase-protected private key
+  ✖ check() throws when passphrase is missing for an encrypted private key
+  ✖ check() throws when passphrase is wrong
+  ✖ check() records heartbeat.ping as the connection latency
+  ✖ check() sets status to UP when sftpPath exists on server
+  ✖ check() throws when sftpPath does not exist on server
+  ✖ check() throws when password is wrong
+✖ SFTP Monitor (real OpenSSH server) (194.612485ms)
+▶ Steam Monitor
+  ✔ resolveSteamHostname() returns IP addresses without DNS lookup (4.387222ms)
+  ✔ buildServerFilter() resolves hostnames before building the Steam API addr filter (0.968725ms)
+  ✔ resolveSteamHostname() prefers IPv4 addresses returned by DNS lookup (0.134108ms)
+  ✔ check() uses the resolved IP address in the Steam API filter (0.218863ms)
+  ✔ check() does not resolve hostnames when the Steam API key is missing (0.276724ms)
+✔ Steam Monitor (6.58788ms)
+▶ TCP Monitor
+  ✔ check() sets status to UP when TCP server is reachable (7.031436ms)
+  ✔ check() rejects with connection failed when TCP server is not running (1.580374ms)
+  ✔ check() treats a legacy TLS port monitor as a plain TCP check (0.750108ms)
+✔ TCP Monitor (9.907053ms)
+▶ WebSocket Monitor
+  ✔ check() rejects with unexpected server response when connecting to non-WebSocket server (12.760216ms)
+  ✔ check() sets status to UP when connecting to WebSocket server (6.252189ms)
+  ✔ check() sets status to UP when connecting to insecure WebSocket server (1.738002ms)
+  ✔ check() rejects when status code does not match expected value (1.687439ms)
+  ✔ check() rejects when expected status code is empty (1.866022ms)
+  ✔ check() rejects when Sec-WebSocket-Accept header is invalid (1.593416ms)
+  ✔ check() sets status to UP when ignoring invalid Sec-WebSocket-Accept header (1.063202ms)
+  ✔ check() sets status to UP for compliant WebSocket server when ignoring Sec-WebSocket-Accept (1.798452ms)
+  ✔ check() rejects non-WebSocket server even when ignoring Sec-WebSocket-Accept (1.741051ms)
+  ✔ check() rejects when server does not support requested subprotocol (1.390524ms)
+  ✔ check() rejects when multiple subprotocols contain invalid characters (0.545195ms)
+  ✔ check() sets status to UP when subprotocol with multiple spaces is accepted (1.714505ms)
+  ✔ check() sets status to UP when server supports requested subprotocol (1.302783ms)
+  ✔ buildWsOptions() includes custom headers (0.099194ms)
+  ✔ buildWsOptions() ignores invalid custom headers JSON (0.063704ms)
+  ✔ buildWsOptions() authentication header overrides custom Authorization header (0.09866ms)
+✔ WebSocket Monitor (36.804536ms)
+✔ test/backend-test/notification-providers/mock-webhook.js (49.977598ms)
+▶ Apprise notification provider arguments
+  ✔ send() puts the URL after -- so it cannot be parsed as a CLI flag (0.63818ms)
+  ✔ send() keeps the URL as the only positional argument (0.090722ms)
+✔ Apprise notification provider arguments (1.17688ms)
+﹣ Apprise notification provider (0.24864ms) # apprise CLI is not installed
+▶ NotificationProvider.throwGeneralAxiosError()
+  ✔ expands AggregateError causes (0.605247ms)
+  ✔ expands AggregateError wrapped in error.cause (0.14319ms)
+✔ NotificationProvider.throwGeneralAxiosError() (1.229811ms)
+▶ createPseudoRandomValue()
+  ✔ returns a hexadecimal string with the requested length (1.109794ms)
+  ✔ returns unique values across multiple calls with the same length (0.206931ms)
+✔ createPseudoRandomValue() (2.014468ms)
+▶ Certificate Hostname Validation
+  ✔ checkCertificateHostname() returns true when certificate matches hostname (0.810465ms)
+  ✔ checkCertificateHostname() returns false when certificate does not match hostname (0.167751ms)
+✔ Certificate Hostname Validation (1.453572ms)
+▶ DockerHost.testDockerHost
+  ✔ should return the number of containers for a Docker socket (0.877936ms)
+  ✔ should return zero when the Docker host has no containers (0.192604ms)
+  ✔ should normalize a TCP Docker URL and return the container count (0.447514ms)
+  ✔ should reject an invalid Docker response (0.598475ms)
+  ✔ should reject response without ImageID (0.239352ms)
+  ✔ should convert connection timeouts into a descriptive error (0.194323ms)
+  ✔ should propagate other connection errors (0.155811ms)
+✔ DockerHost.testDockerHost (3.382639ms)
+▶ Server Utilities
+  ✔ SQL_DATETIME_FORMAT constant matches MariaDB/MySQL format (0.485199ms)
+  ✔ SQL_DATETIME_FORMAT produces valid SQL datetime string (1.143646ms)
+✔ Server Utilities (2.103439ms)
+[WARN] It is better to reimplement the test to avoid relying on external services.
+[36m2026-12-08T12:07:13+00:00[0m [[35mRDAP[0m] [36mINFO:[0m Updating RDAP DNS data from IANA...
+[36m2026-12-08T12:07:13+00:00[0m [[35mRDAP[0m] [36mINFO:[0m Uable to update RDAP DNS data from source: fetch failed
+[36m2026-12-08T12:07:13+00:00[0m [[35mRDAP[0m] [33mWARN:[0m Not able to get expiry date from RDAP
+[36m2026-12-08T12:07:14+00:00[0m [[35mRDAP[0m] [33mWARN:[0m Not able to get expiry date from RDAP
+[36m2026-12-08T12:07:15+00:00[0m [[35mRDAP[0m] [33mWARN:[0m Not able to get expiry date from RDAP
+[36m2026-12-08T12:07:17+00:00[0m [[35mRDAP[0m] [33mWARN:[0m Not able to get expiry date from RDAP
+[36m2026-12-08T12:07:21+00:00[0m [[35mRDAP[0m] [33mWARN:[0m Not able to get expiry date from RDAP
+[WARN] External service test failed after 5 attempts: Expected values to be loosely deep-equal:
+
+null
+
+should loosely deep-equal
+
+2026-11-26T23:59:59.000Z
+[WARN] It is better to reimplement the test to avoid relying on external services.
+[WARN] It is better to reimplement the test to avoid relying on external services.
+▶ Domain Expiry
+  ✔ getExpiryDate() returns correct expiry date for .wiki domain with no A record (7519.217639ms)
+  ▶ checkSupport()
+    ✔ allows and correctly parses http monitor with valid domain (0.775449ms)
+    ▶ Target Validation
+      ✔ throws error for empty string target (0.311262ms)
+      ✔ throws error for undefined target (0.11496ms)
+      ✔ throws error for null target (0.140431ms)
+    ✔ Target Validation (0.739716ms)
+    ▶ Domain Parsing
+      ✔ throws error for non-ICANN TLD (e.g. .local) (0.162798ms)
+    ✔ Domain Parsing (0.401138ms)
+    ▶ Edge Cases & RDAP Support
+      ✔ handles subdomain correctly (0.29566ms)
+      ✔ supports multi-level public suffix via RDAP fallback (e.g. com.br) (0.314788ms)
+      ✔ handles complex subdomain correctly (0.178898ms)
+      ✔ handles URL with port correctly (0.118719ms)
+      ✔ handles URL with query parameters correctly (0.207518ms)
+    ✔ Edge Cases & RDAP Support (1.228403ms)
+  ✔ checkSupport() (3.343125ms)
+[36m2026-12-08T12:07:21+00:00[0m [[35mRDAP[0m] [33mWARN:[0m Not able to get expiry date from RDAP
+[36m2026-12-08T12:07:21+00:00[0m [[35mRDAP[0m] [33mWARN:[0m Not able to get expiry date from RDAP
+[36m2026-12-08T12:07:22+00:00[0m [[35mRDAP[0m] [33mWARN:[0m Not able to get expiry date from RDAP
+[36m2026-12-08T12:07:24+00:00[0m [[35mRDAP[0m] [33mWARN:[0m Not able to get expiry date from RDAP
+[36m2026-12-08T12:07:28+00:00[0m [[35mRDAP[0m] [33mWARN:[0m Not able to get expiry date from RDAP
+[WARN] External service test failed after 5 attempts: Expected values to be loosely deep-equal:
+
+null
+
+should loosely deep-equal
+
+2028-09-14T04:00:00.000Z
+[WARN] It is better to reimplement the test to avoid relying on external services.
+  ✔ findByDomainNameOrCreate() retrieves expiration date for .com domain from RDAP (7515.897916ms)
+[36m2026-12-08T12:07:28+00:00[0m [[35mRDAP[0m] [33mWARN:[0m Not able to get expiry date from RDAP
+  ✔ checkExpiry() caches expiration date in database (7.390547ms)
+[36m2026-12-08T12:07:28+00:00[0m [[38;5;208mDOMAIN_EXPIRY[0m] [33mWARN:[0m No valid expiry date passed to sendNotifications for google.com (expiry: Invalid Date), skipping notification
+[36m2026-12-08T12:07:31+00:00[0m [[38;5;208mDOMAIN_EXPIRY[0m] [33mWARN:[0m No valid expiry date passed to sendNotifications for test-null.com (expiry: null), skipping notification
+[36m2026-12-08T12:07:31+00:00[0m [[38;5;208mDOMAIN_EXPIRY[0m] [33mWARN:[0m No valid expiry date passed to sendNotifications for test-undefined.com (expiry: undefined), skipping notification
+  ✖ sendNotifications() triggers notification for expiring domain (2504.476771ms)
+  ✔ sendNotifications() handles domain with null expiry without sending NaN (1.112076ms)
+  ✔ sendNotifications() handles domain with undefined expiry without sending NaN (0.401998ms)
+✖ Domain Expiry (20453.859169ms)
+▶ GlobalpingMonitorType
+  ▶ ping
+    ✔ should handle successful ping (1.01143ms)
+    ✔ should handle failed ping with status failed (0.383583ms)
+    ✔ should handle API error on create measurement (0.15006ms)
+    ✔ should handle API error on await measurement (0.1371ms)
+    ✔ should retry create measurement on status 500 (0.303495ms)
+  ✔ ping (2.446155ms)
+  ▶ http
+    ✔ should handle successful HTTP request (0.707438ms)
+    ✔ should handle failed HTTP request (0.256827ms)
+    ✔ should handle API error on create measurement (0.22514ms)
+    ✔ should handle API error on await measurement (0.195427ms)
+    ✔ should handle invalid status code (0.285522ms)
+    ✔ should handle keyword check (keyword present) (0.204371ms)
+    ✔ should handle keyword check (keyword not present) (0.247138ms)
+    ✔ should handle inverted keyword check (0.136933ms)
+    ✔ should handle JSON query check (valid) (6.219603ms)
+    ✔ should handle JSON query check (invalid) (1.951212ms)
+    ✔ should retry create measurement on status 500 (0.300897ms)
+  ✔ http (11.007678ms)
+  ▶ dns
+    ✔ should handle successful dns (0.306336ms)
+    ✔ should handle failed dns with status failed (0.170017ms)
+    ✔ should handle API error on create measurement (0.119186ms)
+    ✔ should handle API error on await measurement (0.10584ms)
+    ✔ should handle regex matched (0.165077ms)
+    ✔ should handle regex not matched (0.155186ms)
+    ✔ should retry create measurement on status 500 (0.207715ms)
+  ✔ dns (1.342814ms)
+  ▶ helper methods
+    ✔ formatProbeLocation should format location correctly (0.096327ms)
+    ✔ formatProbeLocation should handle missing state (0.039873ms)
+    ✔ formatResponse should combine location and text (0.041804ms)
+    ✔ formatApiError should format error with params (0.055443ms)
+    ✔ formatApiError should format error without params (0.036447ms)
+    ✔ formatTooManyRequestsError with API token (0.056097ms)
+    ✔ formatTooManyRequestsError without API token (0.086952ms)
+    ✔ getBasicAuthHeader should return empty for non-basic auth (0.043771ms)
+    ✔ getBasicAuthHeader should return Authorization header (0.052317ms)
+  ✔ helper methods (0.650012ms)
+✔ GlobalpingMonitorType (15.766887ms)
+▶ jsonataSandbox
+  ✔ evaluates data queries (7.981608ms)
+  ✔ keeps functions, lambdas and transforms (3.050711ms)
+  ✔ payloads escape in plain jsonata (4.406974ms)
+  ℹ payloads no longer escape on this jsonata version; the sandbox assertions still apply
+  ✔ blocks the escapes (6.568484ms)
+  ✔ stops runaway expressions (1004.97258ms)
+  ✔ evaluateJsonQuery uses the sandbox (7.379809ms)
+✔ jsonataSandbox (1035.105563ms)
+[36m2026-12-08T12:07:15+00:00[0m [[38;5;208mMARIADB[0m] [36mINFO:[0m Creating basic tables for MariaDB
+[36m2026-12-08T12:07:16+00:00[0m [[38;5;208mMARIADB[0m] [36mINFO:[0m Created basic tables for MariaDB
+▶ Database Migration
+  ✔ SQLite migrations run successfully from fresh database (926.23972ms)
+  ✖ MariaDB migrations run successfully from fresh database (0.986284ms)
+  ✖ MySQL migrations run successfully from fresh database (0.245502ms)
+✖ Database Migration (928.105919ms)
+▶ Monitor response saving
+  ✔ getSaveResponse and getSaveErrorResponse parse booleans (0.352241ms)
+  ✔ saveResponseData stores and truncates response (5.830338ms)
+  ✔ saveResponseData stringifies objects (1.097578ms)
+✔ Monitor response saving (7.828968ms)
+▶ Monitor timeout fallback
+  ✔ treats the fallback timeout as seconds, not milliseconds (58.275973ms)
+✔ Monitor timeout fallback (2629.405018ms)
+▶ NTPMonitorType
+  ✔ createNTPPacket() returns a 48-byte buffer with correct header (0.498471ms)
+  ✔ readNTPTimestamp() correctly converts NTP timestamp to milliseconds (0.131074ms)
+  ✔ parseNTPResponse() extracts correct fields from a valid packet (0.181311ms)
+  ✔ parseNTPResponse() parses ASCII refid for stratum 1 (0.124838ms)
+  ✔ parseNTPResponse() rejects packets shorter than 48 bytes (0.229627ms)
+  ✔ check() throws for stratum 16 (unsynchronized) (0.385838ms)
+  ✔ check() throws when stratum exceeds threshold (0.149368ms)
+  ✔ check() throws when offset exceeds threshold (0.192853ms)
+  ✔ check() throws when dispersion exceeds threshold (0.191557ms)
+  ✔ check() sets heartbeat UP when all thresholds pass (0.938018ms)
+  ✖ queryNTP() can reach a public NTP server (6.696287ms)
+✖ NTPMonitorType (10.78217ms)
+▶ PingChart pushDatapoint filtering
+  ✔ avgPing of 0 should be rendered, not filtered out (#7143) (0.52849ms)
+  ✔ avgPing of 1 should be rendered (0.079982ms)
+  ✔ avgPing of null should be filtered out (0.090612ms)
+  ✔ avgPing of undefined should be filtered out (0.056235ms)
+  ✔ datapoint with no up counts should be filtered out (0.053097ms)
+  ✔ normal ping value with up count should be rendered (0.646401ms)
+✔ PingChart pushDatapoint filtering (1.98241ms)
+▶ PM2MonitorType
+  ✔ check() returns UP for an online PM2 process (1.304491ms)
+  ✔ check() matches PM2 process by name when pm_id changes (0.459724ms)
+  ✔ check() returns DOWN for a stopped PM2 process (0.735819ms)
+✔ PM2MonitorType (3.089972ms)
+▶ Push monitor
+  ✔ stores the first DOWN heartbeat as PENDING with retries = 1 (24.095943ms)
+  ✔ stores the first UP heartbeat with retries = 0 (12.283499ms)
+  ✔ counts retries up to maxretries while the monitor times out (26.716598ms)
+  ✔ resets retries to 0 on an UP heartbeat after the monitor timed out (17.340227ms)
+  ✔ resets retries to 0 on an UP heartbeat after the monitor went DOWN (13.509637ms)
+  ✔ restarts the retry counter at 1 on the first failing push after UP (20.440022ms)
+  ✔ treats a DOWN push as UP on an upside-down monitor and resets retries (13.596723ms)
+  ✔ counts downCount and resends after resendInterval while DOWN (20.522581ms)
+  ✔ a monitor beat stored during the push request does not cancel the retry reset (5054.261461ms)
+✔ Push monitor (7746.360188ms)
+▶ RadiusMonitorType
+  ✔ radius() resolves with code Access-Challenge when server responds with Access-Challenge (6.247751ms)
+  ✔ radius() rejects when server responds with Access-Reject (1.4313ms)
+  ✔ radius() resolves with code Access-Accept when server responds with Access-Accept (2.698316ms)
+✔ RadiusMonitorType (11.079891ms)
+﹣ Reset password with Embedded MariaDB (0.232663ms) # SKIP
+▶ Reset password
+  ✔ resets the password on SQLite (2571.710856ms)
+  ✖ resets the password on external MySQL (1.14092ms)
+✖ Reset password (2573.349191ms)
+▶ Response cache
+  ✔ never reuses an entry stored under another Host (11.366898ms)
+  ✔ serves repeats from cache and always tells clients not to store (1.924997ms)
+  ✔ keys proxy headers by default, so a poached header cannot leak (1.811156ms)
+  ✔ keeps an explicit vary list apart (2.675138ms)
+  ✔ keys X-Forwarded-Proto as well (1.728467ms)
+  ✔ does not cache non-200 responses (1.499724ms)
+  ✔ expires an entry after its duration (1102.786314ms)
+  ✔ replies 304 for a matching If-None-Match (1.154124ms)
+✔ Response cache (1128.089863ms)
+▶ SNMPMonitorType
+  ✖ check() sets heartbeat to UP when SNMP agent responds (1.190723ms)
+  ✔ check() throws when SNMP agent does not respond (2004.283597ms)
+  ✔ check() uses SNMPv3 noAuthNoPriv session when version is 3 (0.786474ms)
+✖ SNMPMonitorType (2006.815998ms)
+▶ StatusPage
+  ▶ getStatusDescription()
+    ✔ returns 'No Services' when status is -1 (0.375706ms)
+    ✔ returns 'All Systems Operational' when all services are up (0.070244ms)
+    ✔ returns 'Partially Degraded Service' when some services are down (0.09196ms)
+    ✔ returns 'Degraded Service' when all services are down (0.065708ms)
+    ✔ returns 'Under maintenance' when status page is in maintenance (0.053879ms)
+    ✔ returns '?' for unknown status values (0.049198ms)
+  ✔ getStatusDescription() (1.110699ms)
+  ▶ renderRSS()
+    ✔ pubDate uses UTC timezone for heartbeat.time without timezone info (1.218701ms)
+  ✔ renderRSS() (1.382649ms)
+✔ StatusPage (2.769452ms)
+﹣ SystemServiceMonitorType (0.264573ms) # SKIP
+Memory usage before preparation {
+  rss: '71.71 MB -> Resident Set Size - total memory allocated for the process execution',
+  heapTotal: '28.1 MB -> total size of the allocated heap',
+  heapUsed: '11.53 MB -> actual memory used during the execution',
+  external: '2.27 MB -> V8 external memory'
+}
+Final Date:  2024-08-11 20:46:59
+Memory usage before preparation {
+  rss: '202.91 MB -> Resident Set Size - total memory allocated for the process execution',
+  heapTotal: '138.36 MB -> total size of the allocated heap',
+  heapUsed: '120.23 MB -> actual memory used during the execution',
+  external: '2.27 MB -> V8 external memory'
+}
+▶ Uptime Calculator
+  ✔ getCurrentDate() returns custom date when set (0.747118ms)
+  ✔ update() with UP status returns correct timestamp (0.610777ms)
+  ✔ update() with MAINTENANCE status returns correct timestamp (0.293619ms)
+  ✔ update() with DOWN status returns correct timestamp (0.208847ms)
+  ✔ update() with PENDING status returns correct timestamp (0.12128ms)
+  ✔ flatStatus() converts statuses correctly (0.064162ms)
+  ✔ getMinutelyKey() returns correct timestamp for start of minute (0.109268ms)
+  ✔ missing cleanup buckets are not created when createIfMissing is false (0.149544ms)
+  ✔ cleanup lookup should not create missing minutely/hourly buckets (24.573853ms)
+  ✔ getDailyKey() returns correct timestamp for start of day (0.462944ms)
+  ✔ lastDailyUptimeData tracks UP status correctly (0.105395ms)
+  ✔ get24Hour() calculates uptime and average ping correctly (2.002373ms)
+  ✔ get7Day() calculates 7-day uptime correctly (0.350716ms)
+  ✔ get30Day() calculates 30-day uptime correctly with 1 check per day (0.494138ms)
+  ✔ get1Year() calculates 1-year uptime correctly with 1 check per day (5.898119ms)
+  ▶ Worst case scenario
+    ▶ handles year-long simulation with various statuses
+      ✔ Prepare data (5737.184789ms)
+      ✔ get1YearUptime() (0.144795ms)
+    ✔ handles year-long simulation with various statuses (5738.134922ms)
+  ✔ Worst case scenario (5738.218442ms)
+✔ Uptime Calculator (5775.288686ms)
+▶ Server Utilities: pingAsync
+  ✖ should convert IDN domains to Punycode before pinging (7.087238ms)
+  ✖ should strip brackets from IPv6 addresses before pinging (5.599872ms)
+  ✖ should handle standard ASCII domains correctly (1.958912ms)
+✖ Server Utilities: pingAsync (15.37404ms)
+▶ Server Utilities
+  ✔ SQL_DATETIME_FORMAT constant matches MariaDB/MySQL format (0.329952ms)
+  ✔ SQL_DATETIME_FORMAT produces valid SQL datetime string (0.932683ms)
+✔ Server Utilities (1.804353ms)
+ℹ tests 284
+ℹ suites 57
+ℹ pass 226
+ℹ fail 41
+ℹ cancelled 17
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 24117.372156
+
+✖ failing tests:
+
+test at test/backend-test/monitors/test-mqtt.js:73:9
+✖ check() sets status to UP when keyword is found in message (type=default) (1.865654ms)
+  Error: Could not find a working container runtime strategy
+      at getContainerRuntimeClient (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/hivemq/node_modules/testcontainers/build/container-runtime/clients/client.js:66:11)
+      at async HiveMQContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/hivemq/node_modules/testcontainers/build/generic-container/generic-container.js:58:24)
+      at async HiveMQContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/hivemq/build/hivemq-container.js:24:43)
+      at async testMqtt (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mqtt.js:26:29)
+      at async TestContext.<anonymous> (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mqtt.js:74:31)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1442:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+
+test at test/backend-test/monitors/test-mqtt.js:79:9
+✖ check() sets status to UP when keyword is found in nested topic (1.544572ms)
+  Error: Could not find a working container runtime strategy
+      at getContainerRuntimeClient (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/hivemq/node_modules/testcontainers/build/container-runtime/clients/client.js:66:11)
+      at async HiveMQContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/hivemq/node_modules/testcontainers/build/generic-container/generic-container.js:58:24)
+      at async HiveMQContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/hivemq/build/hivemq-container.js:24:43)
+      at async testMqtt (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mqtt.js:26:29)
+      at async TestContext.<anonymous> (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mqtt.js:80:31)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Promise.all (index 1)
+      at async Suite.run (node:internal/test_runner/test:1442:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+
+test at test/backend-test/monitors/test-mqtt.js:85:9
+✖ check() sets status to UP when keyword is found in nested topic with special characters (1.601695ms)
+  Error: Could not find a working container runtime strategy
+      at getContainerRuntimeClient (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/hivemq/node_modules/testcontainers/build/container-runtime/clients/client.js:66:11)
+      at async HiveMQContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/hivemq/node_modules/testcontainers/build/generic-container/generic-container.js:58:24)
+      at async HiveMQContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/hivemq/build/hivemq-container.js:24:43)
+      at async testMqtt (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mqtt.js:26:29)
+      at async TestContext.<anonymous> (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mqtt.js:86:31)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Promise.all (index 2)
+      at async Suite.run (node:internal/test_runner/test:1442:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+
+test at test/backend-test/monitors/test-mqtt.js:91:9
+✖ check() sets status to UP when keyword is found using # wildcard (1.720522ms)
+  Error: Could not find a working container runtime strategy
+      at getContainerRuntimeClient (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/hivemq/node_modules/testcontainers/build/container-runtime/clients/client.js:66:11)
+      at async HiveMQContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/hivemq/node_modules/testcontainers/build/generic-container/generic-container.js:58:24)
+      at async HiveMQContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/hivemq/build/hivemq-container.js:24:43)
+      at async testMqtt (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mqtt.js:26:29)
+      at async TestContext.<anonymous> (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mqtt.js:92:31)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Promise.all (index 3)
+      at async Suite.run (node:internal/test_runner/test:1442:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+
+test at test/backend-test/monitors/test-mqtt.js:97:9
+✖ check() sets status to UP when keyword is found using + wildcard (2.005102ms)
+  Error: Could not find a working container runtime strategy
+      at getContainerRuntimeClient (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/hivemq/node_modules/testcontainers/build/container-runtime/clients/client.js:66:11)
+      at async HiveMQContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/hivemq/node_modules/testcontainers/build/generic-container/generic-container.js:58:24)
+      at async HiveMQContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/hivemq/build/hivemq-container.js:24:43)
+      at async testMqtt (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mqtt.js:26:29)
+      at async TestContext.<anonymous> (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mqtt.js:98:31)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+
+test at test/backend-test/monitors/test-mqtt.js:103:9
+✖ check() sets status to UP when keyword is found using + and # wildcards (2.078738ms)
+  Error: Could not find a working container runtime strategy
+      at getContainerRuntimeClient (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/hivemq/node_modules/testcontainers/build/container-runtime/clients/client.js:66:11)
+      at async HiveMQContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/hivemq/node_modules/testcontainers/build/generic-container/generic-container.js:58:24)
+      at async HiveMQContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/hivemq/build/hivemq-container.js:24:43)
+      at async testMqtt (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mqtt.js:26:29)
+      at async TestContext.<anonymous> (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mqtt.js:104:31)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+
+test at test/backend-test/monitors/test-mqtt.js:109:9
+✖ check() rejects with timeout when topic does not match (2.100162ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    Comparison {
+  +   message: 'Could not find a working container runtime strategy',
+  -   message: 'Timeout, Message not received',
+      name: 'Error'
+    }
+  
+      at async TestContext.<anonymous> (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mqtt.js:110:13)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Could not find a working container runtime strategy
+        at getContainerRuntimeClient (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/hivemq/node_modules/testcontainers/build/container-runtime/clients/client.js:66:11)
+        at async HiveMQContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/hivemq/node_modules/testcontainers/build/generic-container/generic-container.js:58:24)
+        at async HiveMQContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/hivemq/build/hivemq-container.js:24:43)
+        at async testMqtt (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mqtt.js:26:29)
+        at async waitForActual (node:assert:644:5)
+        at async Function.rejects (node:assert:767:25)
+        at async TestContext.<anonymous> (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mqtt.js:110:13)
+        at async Test.run (node:internal/test_runner/test:1054:7)
+        at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7),
+    expected: Error: Timeout, Message not received
+        at TestContext.<anonymous> (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mqtt.js:112:17)
+        at Test.runInAsyncScope (node:async_hooks:214:14)
+        at Test.run (node:internal/test_runner/test:1047:25)
+        at Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        at Test.postRun (node:internal/test_runner/test:1173:19)
+        at Test.run (node:internal/test_runner/test:1101:12)
+        at async Promise.all (index 2)
+        at async Suite.run (node:internal/test_runner/test:1442:7)
+        at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3),
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at test/backend-test/monitors/test-mqtt.js:116:9
+✖ check() rejects with timeout when # wildcard is not last character (1.937635ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    Comparison {
+  +   message: 'Could not find a working container runtime strategy',
+  -   message: 'Timeout, Message not received',
+      name: 'Error'
+    }
+  
+      at async TestContext.<anonymous> (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mqtt.js:117:13)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Could not find a working container runtime strategy
+        at getContainerRuntimeClient (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/hivemq/node_modules/testcontainers/build/container-runtime/clients/client.js:66:11)
+        at async HiveMQContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/hivemq/node_modules/testcontainers/build/generic-container/generic-container.js:58:24)
+        at async HiveMQContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/hivemq/build/hivemq-container.js:24:43)
+        at async testMqtt (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mqtt.js:26:29)
+        at async waitForActual (node:assert:644:5)
+        at async Function.rejects (node:assert:767:25)
+        at async TestContext.<anonymous> (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mqtt.js:117:13)
+        at async Test.run (node:internal/test_runner/test:1054:7)
+        at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7),
+    expected: Error: Timeout, Message not received
+        at TestContext.<anonymous> (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mqtt.js:119:17)
+        at Test.runInAsyncScope (node:async_hooks:214:14)
+        at Test.run (node:internal/test_runner/test:1047:25)
+        at Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        at Test.postRun (node:internal/test_runner/test:1173:19)
+        at Test.run (node:internal/test_runner/test:1101:12)
+        at async Promise.all (index 3)
+        at async Suite.run (node:internal/test_runner/test:1442:7)
+        at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3),
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at test/backend-test/monitors/test-mqtt.js:123:9
+✖ check() rejects with timeout when + wildcard topic does not match (1.589726ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    Comparison {
+  +   message: 'Could not find a working container runtime strategy',
+  -   message: 'Timeout, Message not received',
+      name: 'Error'
+    }
+  
+      at async TestContext.<anonymous> (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mqtt.js:124:13)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Could not find a working container runtime strategy
+        at getContainerRuntimeClient (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/hivemq/node_modules/testcontainers/build/container-runtime/clients/client.js:66:11)
+        at async HiveMQContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/hivemq/node_modules/testcontainers/build/generic-container/generic-container.js:58:24)
+        at async HiveMQContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/hivemq/build/hivemq-container.js:24:43)
+        at async testMqtt (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mqtt.js:26:29)
+        at async waitForActual (node:assert:644:5)
+        at async Function.rejects (node:assert:767:25)
+        at async TestContext.<anonymous> (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mqtt.js:124:13)
+        at async Test.run (node:internal/test_runner/test:1054:7)
+        at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7),
+    expected: Error: Timeout, Message not received
+        at TestContext.<anonymous> (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mqtt.js:126:17)
+        at Test.runInAsyncScope (node:async_hooks:214:14)
+        at Test.run (node:internal/test_runner/test:1047:25)
+        at Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        at Test.postRun (node:internal/test_runner/test:1173:19)
+        at Test.run (node:internal/test_runner/test:1101:12)
+        at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7),
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at test/backend-test/monitors/test-mqtt.js:130:9
+✖ check() sets status to UP when keyword is found in message (type=keyword) (1.151968ms)
+  Error: Could not find a working container runtime strategy
+      at getContainerRuntimeClient (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/hivemq/node_modules/testcontainers/build/container-runtime/clients/client.js:66:11)
+      at async HiveMQContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/hivemq/node_modules/testcontainers/build/generic-container/generic-container.js:58:24)
+      at async HiveMQContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/hivemq/build/hivemq-container.js:24:43)
+      at async testMqtt (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mqtt.js:26:29)
+      at async TestContext.<anonymous> (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mqtt.js:131:31)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+
+test at test/backend-test/monitors/test-mqtt.js:136:9
+✖ check() rejects when keyword is not found in message (type=default) (1.397558ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    Comparison {
+  +   message: 'Could not find a working container runtime strategy',
+  -   message: 'Message Mismatch - Topic: test; Message: -> KEYWORD <-',
+      name: 'Error'
+    }
+  
+      at async TestContext.<anonymous> (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mqtt.js:137:13)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Could not find a working container runtime strategy
+        at getContainerRuntimeClient (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/hivemq/node_modules/testcontainers/build/container-runtime/clients/client.js:66:11)
+        at async HiveMQContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/hivemq/node_modules/testcontainers/build/generic-container/generic-container.js:58:24)
+        at async HiveMQContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/hivemq/build/hivemq-container.js:24:43)
+        at async testMqtt (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mqtt.js:26:29)
+        at async waitForActual (node:assert:644:5)
+        at async Function.rejects (node:assert:767:25)
+        at async TestContext.<anonymous> (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mqtt.js:137:13)
+        at async Test.run (node:internal/test_runner/test:1054:7)
+        at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7),
+    expected: Error: Message Mismatch - Topic: test; Message: -> KEYWORD <-
+        at TestContext.<anonymous> (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mqtt.js:139:17)
+        at Test.runInAsyncScope (node:async_hooks:214:14)
+        at Test.run (node:internal/test_runner/test:1047:25)
+        at Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        at Test.postRun (node:internal/test_runner/test:1173:19)
+        at Test.run (node:internal/test_runner/test:1101:12)
+        at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7),
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at test/backend-test/monitors/test-mqtt.js:143:9
+✖ check() rejects when keyword is not found in message (type=keyword) (1.386299ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    Comparison {
+  +   message: 'Could not find a working container runtime strategy',
+  -   message: 'Message Mismatch - Topic: test; Message: -> KEYWORD <-',
+      name: 'Error'
+    }
+  
+      at async TestContext.<anonymous> (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mqtt.js:144:13)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Could not find a working container runtime strategy
+        at getContainerRuntimeClient (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/hivemq/node_modules/testcontainers/build/container-runtime/clients/client.js:66:11)
+        at async HiveMQContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/hivemq/node_modules/testcontainers/build/generic-container/generic-container.js:58:24)
+        at async HiveMQContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/hivemq/build/hivemq-container.js:24:43)
+        at async testMqtt (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mqtt.js:26:29)
+        at async waitForActual (node:assert:644:5)
+        at async Function.rejects (node:assert:767:25)
+        at async TestContext.<anonymous> (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mqtt.js:144:13)
+        at async Test.run (node:internal/test_runner/test:1054:7)
+        at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7),
+    expected: Error: Message Mismatch - Topic: test; Message: -> KEYWORD <-
+        at TestContext.<anonymous> (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mqtt.js:146:17)
+        at Test.runInAsyncScope (node:async_hooks:214:14)
+        at Test.run (node:internal/test_runner/test:1047:25)
+        at Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        at Test.postRun (node:internal/test_runner/test:1173:19)
+        at Test.run (node:internal/test_runner/test:1101:12)
+        at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7),
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at test/backend-test/monitors/test-mqtt.js:150:9
+✖ check() sets status to UP when json-query finds expected value (1.012495ms)
+  Error: Could not find a working container runtime strategy
+      at getContainerRuntimeClient (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/hivemq/node_modules/testcontainers/build/container-runtime/clients/client.js:66:11)
+      at async HiveMQContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/hivemq/node_modules/testcontainers/build/generic-container/generic-container.js:58:24)
+      at async HiveMQContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/hivemq/build/hivemq-container.js:24:43)
+      at async testMqtt (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mqtt.js:26:29)
+      at async TestContext.<anonymous> (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mqtt.js:152:31)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+
+test at test/backend-test/monitors/test-mqtt.js:157:9
+✖ check() rejects when json-query path returns undefined (0.896368ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    Comparison {
+  +   message: 'Could not find a working container runtime strategy',
+  -   message: 'Message received but value is not equal to expected value, value was: [undefined]',
+      name: 'Error'
+    }
+  
+      at async TestContext.<anonymous> (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mqtt.js:159:13)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Could not find a working container runtime strategy
+        at getContainerRuntimeClient (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/hivemq/node_modules/testcontainers/build/container-runtime/clients/client.js:66:11)
+        at async HiveMQContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/hivemq/node_modules/testcontainers/build/generic-container/generic-container.js:58:24)
+        at async HiveMQContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/hivemq/build/hivemq-container.js:24:43)
+        at async testMqtt (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mqtt.js:26:29)
+        at async waitForActual (node:assert:644:5)
+        at async Function.rejects (node:assert:767:25)
+        at async TestContext.<anonymous> (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mqtt.js:159:13)
+        at async Test.run (node:internal/test_runner/test:1054:7)
+        at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7),
+    expected: Error: Message received but value is not equal to expected value, value was: [undefined]
+        at TestContext.<anonymous> (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mqtt.js:161:17)
+        at Test.runInAsyncScope (node:async_hooks:214:14)
+        at Test.run (node:internal/test_runner/test:1047:25)
+        at Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        at Test.postRun (node:internal/test_runner/test:1173:19)
+        at Test.run (node:internal/test_runner/test:1101:12)
+        at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7),
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at test/backend-test/monitors/test-mqtt.js:165:9
+✖ check() rejects when json-query value does not match expected value (0.920515ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    Comparison {
+  +   message: 'Could not find a working container runtime strategy',
+  -   message: 'Message received but value is not equal to expected value, value was: [present]',
+      name: 'Error'
+    }
+  
+      at async TestContext.<anonymous> (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mqtt.js:167:13)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Could not find a working container runtime strategy
+        at getContainerRuntimeClient (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/hivemq/node_modules/testcontainers/build/container-runtime/clients/client.js:66:11)
+        at async HiveMQContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/hivemq/node_modules/testcontainers/build/generic-container/generic-container.js:58:24)
+        at async HiveMQContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/hivemq/build/hivemq-container.js:24:43)
+        at async testMqtt (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mqtt.js:26:29)
+        at async waitForActual (node:assert:644:5)
+        at async Function.rejects (node:assert:767:25)
+        at async TestContext.<anonymous> (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mqtt.js:167:13)
+        at async Test.run (node:internal/test_runner/test:1054:7)
+        at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7),
+    expected: Error: Message received but value is not equal to expected value, value was: [present]
+        at TestContext.<anonymous> (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mqtt.js:169:17)
+        at Test.runInAsyncScope (node:async_hooks:214:14)
+        at Test.run (node:internal/test_runner/test:1047:25)
+        at Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        at Test.postRun (node:internal/test_runner/test:1173:19)
+        at Test.run (node:internal/test_runner/test:1101:12)
+        at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7),
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at test/backend-test/monitors/test-mqtt.js:174:9
+✖ check() sets status to UP when message condition matches (contains) (0.75493ms)
+  Error: Could not find a working container runtime strategy
+      at getContainerRuntimeClient (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/hivemq/node_modules/testcontainers/build/container-runtime/clients/client.js:66:11)
+      at async HiveMQContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/hivemq/node_modules/testcontainers/build/generic-container/generic-container.js:58:24)
+      at async HiveMQContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/hivemq/build/hivemq-container.js:24:43)
+      at async testMqtt (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mqtt.js:26:29)
+      at async TestContext.<anonymous> (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mqtt.js:183:31)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+
+test at test/backend-test/monitors/test-mqtt.js:188:9
+✖ check() sets status to UP when topic condition matches (equals) (0.677967ms)
+  Error: Could not find a working container runtime strategy
+      at getContainerRuntimeClient (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/hivemq/node_modules/testcontainers/build/container-runtime/clients/client.js:66:11)
+      at async HiveMQContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/hivemq/node_modules/testcontainers/build/generic-container/generic-container.js:58:24)
+      at async HiveMQContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/hivemq/build/hivemq-container.js:24:43)
+      at async testMqtt (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mqtt.js:26:29)
+      at async TestContext.<anonymous> (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mqtt.js:197:31)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+
+test at test/backend-test/monitors/test-mqtt.js:201:9
+✖ check() rejects when message condition does not match (0.590677ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    Comparison {
+  +   message: 'Could not find a working container runtime strategy',
+  -   message: 'Conditions not met - Topic: test; Message: actual message without keyword',
+      name: 'Error'
+    }
+  
+      at async TestContext.<anonymous> (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mqtt.js:210:13)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Could not find a working container runtime strategy
+        at getContainerRuntimeClient (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/hivemq/node_modules/testcontainers/build/container-runtime/clients/client.js:66:11)
+        at async HiveMQContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/hivemq/node_modules/testcontainers/build/generic-container/generic-container.js:58:24)
+        at async HiveMQContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/hivemq/build/hivemq-container.js:24:43)
+        at async testMqtt (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mqtt.js:26:29)
+        at async waitForActual (node:assert:644:5)
+        at async Function.rejects (node:assert:767:25)
+        at async TestContext.<anonymous> (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mqtt.js:210:13)
+        at async Test.run (node:internal/test_runner/test:1054:7)
+        at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7),
+    expected: Error: Conditions not met - Topic: test; Message: actual message without keyword
+        at TestContext.<anonymous> (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mqtt.js:212:17)
+        at Test.runInAsyncScope (node:async_hooks:214:14)
+        at Test.run (node:internal/test_runner/test:1047:25)
+        at Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        at Test.postRun (node:internal/test_runner/test:1173:19)
+        at Test.run (node:internal/test_runner/test:1101:12)
+        at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7),
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at test/backend-test/monitors/test-mqtt.js:216:9
+✖ check() sets status to UP with multiple conditions (AND) (0.487042ms)
+  Error: Could not find a working container runtime strategy
+      at getContainerRuntimeClient (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/hivemq/node_modules/testcontainers/build/container-runtime/clients/client.js:66:11)
+      at async HiveMQContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/hivemq/node_modules/testcontainers/build/generic-container/generic-container.js:58:24)
+      at async HiveMQContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/hivemq/build/hivemq-container.js:24:43)
+      at async testMqtt (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mqtt.js:26:29)
+      at async TestContext.<anonymous> (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mqtt.js:232:31)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+
+test at test/backend-test/monitors/test-mssql.js:30:9
+✖ check() sets status to UP when MSSQL server is reachable (1.458984ms)
+  Error: Could not find a working container runtime strategy
+      at getContainerRuntimeClient (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/mssqlserver/node_modules/testcontainers/build/container-runtime/clients/client.js:66:11)
+      at async MSSQLServerContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/mssqlserver/node_modules/testcontainers/build/generic-container/generic-container.js:58:24)
+      at async MSSQLServerContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/mssqlserver/build/mssqlserver-container.js:38:48)
+      at async createAndStartMSSQLContainer (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mssql.js:12:23)
+      at async TestContext.<anonymous> (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mssql.js:31:53)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1442:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+
+test at test/backend-test/monitors/test-mssql.js:74:9
+✖ check() sets status to UP when custom query returns single value (0.306786ms)
+  Error: Could not find a working container runtime strategy
+      at getContainerRuntimeClient (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/mssqlserver/node_modules/testcontainers/build/container-runtime/clients/client.js:66:11)
+      at async MSSQLServerContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/mssqlserver/node_modules/testcontainers/build/generic-container/generic-container.js:58:24)
+      at async MSSQLServerContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/mssqlserver/build/mssqlserver-container.js:38:48)
+      at async createAndStartMSSQLContainer (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mssql.js:12:23)
+      at async TestContext.<anonymous> (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mssql.js:75:53)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+
+test at test/backend-test/monitors/test-mssql.js:97:9
+✖ check() sets status to UP when custom query result meets condition (0.285378ms)
+  Error: Could not find a working container runtime strategy
+      at getContainerRuntimeClient (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/mssqlserver/node_modules/testcontainers/build/container-runtime/clients/client.js:66:11)
+      at async MSSQLServerContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/mssqlserver/node_modules/testcontainers/build/generic-container/generic-container.js:58:24)
+      at async MSSQLServerContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/mssqlserver/build/mssqlserver-container.js:38:48)
+      at async createAndStartMSSQLContainer (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mssql.js:12:23)
+      at async TestContext.<anonymous> (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mssql.js:98:53)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+
+test at test/backend-test/monitors/test-mssql.js:128:9
+✖ check() rejects when custom query result does not meet condition (0.253469ms)
+  Error: Could not find a working container runtime strategy
+      at getContainerRuntimeClient (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/mssqlserver/node_modules/testcontainers/build/container-runtime/clients/client.js:66:11)
+      at async MSSQLServerContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/mssqlserver/node_modules/testcontainers/build/generic-container/generic-container.js:58:24)
+      at async MSSQLServerContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/mssqlserver/build/mssqlserver-container.js:38:48)
+      at async createAndStartMSSQLContainer (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mssql.js:12:23)
+      at async TestContext.<anonymous> (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mssql.js:129:53)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+
+test at test/backend-test/monitors/test-mssql.js:162:9
+✖ check() rejects when query returns no results with conditions (0.458ms)
+  Error: Could not find a working container runtime strategy
+      at getContainerRuntimeClient (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/mssqlserver/node_modules/testcontainers/build/container-runtime/clients/client.js:66:11)
+      at async MSSQLServerContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/mssqlserver/node_modules/testcontainers/build/generic-container/generic-container.js:58:24)
+      at async MSSQLServerContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/mssqlserver/build/mssqlserver-container.js:38:48)
+      at async createAndStartMSSQLContainer (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mssql.js:12:23)
+      at async TestContext.<anonymous> (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mssql.js:163:53)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+
+test at test/backend-test/monitors/test-mssql.js:196:9
+✖ check() rejects when query returns multiple rows with conditions (0.324501ms)
+  Error: Could not find a working container runtime strategy
+      at getContainerRuntimeClient (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/mssqlserver/node_modules/testcontainers/build/container-runtime/clients/client.js:66:11)
+      at async MSSQLServerContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/mssqlserver/node_modules/testcontainers/build/generic-container/generic-container.js:58:24)
+      at async MSSQLServerContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/mssqlserver/build/mssqlserver-container.js:38:48)
+      at async createAndStartMSSQLContainer (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mssql.js:12:23)
+      at async TestContext.<anonymous> (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mssql.js:197:53)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+
+test at test/backend-test/monitors/test-mssql.js:230:9
+✖ check() rejects when query returns multiple columns with conditions (0.344442ms)
+  Error: Could not find a working container runtime strategy
+      at getContainerRuntimeClient (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/mssqlserver/node_modules/testcontainers/build/container-runtime/clients/client.js:66:11)
+      at async MSSQLServerContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/mssqlserver/node_modules/testcontainers/build/generic-container/generic-container.js:58:24)
+      at async MSSQLServerContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/mssqlserver/build/mssqlserver-container.js:38:48)
+      at async createAndStartMSSQLContainer (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mssql.js:12:23)
+      at async TestContext.<anonymous> (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mssql.js:231:53)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+
+test at test/backend-test/monitors/test-mysql.js:28:9
+✖ check() sets status to UP when MariaDB server is reachable (1.203413ms)
+  Error: Could not find a working container runtime strategy
+      at getContainerRuntimeClient (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/mariadb/node_modules/testcontainers/build/container-runtime/clients/client.js:66:11)
+      at async MariaDbContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/mariadb/node_modules/testcontainers/build/generic-container/generic-container.js:58:24)
+      at async MariaDbContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/mariadb/build/mariadb-container.js:38:44)
+      at async createAndStartMariaDBContainer (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mysql.js:12:23)
+      at async TestContext.<anonymous> (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mysql.js:29:53)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1442:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+
+test at test/backend-test/monitors/test-mysql.js:72:9
+✖ check() sets status to UP when custom query result meets condition (0.248976ms)
+  Error: Could not find a working container runtime strategy
+      at getContainerRuntimeClient (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/mariadb/node_modules/testcontainers/build/container-runtime/clients/client.js:66:11)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async MariaDbContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/mariadb/node_modules/testcontainers/build/generic-container/generic-container.js:58:24)
+      at async MariaDbContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/mariadb/build/mariadb-container.js:38:44)
+      at async createAndStartMariaDBContainer (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mysql.js:12:23)
+      at async TestContext.<anonymous> (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mysql.js:73:53)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+
+test at test/backend-test/monitors/test-mysql.js:103:9
+✖ check() rejects when custom query result does not meet condition (0.254007ms)
+  Error: Could not find a working container runtime strategy
+      at getContainerRuntimeClient (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/mariadb/node_modules/testcontainers/build/container-runtime/clients/client.js:66:11)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async MariaDbContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/mariadb/node_modules/testcontainers/build/generic-container/generic-container.js:58:24)
+      at async MariaDbContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/mariadb/build/mariadb-container.js:38:44)
+      at async createAndStartMariaDBContainer (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mysql.js:12:23)
+      at async TestContext.<anonymous> (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-mysql.js:104:53)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+
+test at test/backend-test/monitors/test-oracledb.js:75:9
+✖ check() sets status to UP when Oracle server is reachable
+  'test did not finish before its parent and was cancelled'
+
+test at test/backend-test/monitors/test-oracledb.js:86:9
+✖ check() rejects when Oracle server is not reachable
+  'test did not finish before its parent and was cancelled'
+
+test at test/backend-test/monitors/test-oracledb.js:103:9
+✖ check() sets status to UP when custom query returns single value
+  'test did not finish before its parent and was cancelled'
+
+test at test/backend-test/monitors/test-oracledb.js:115:9
+✖ check() sets status to UP when custom query result meets condition
+  'test did not finish before its parent and was cancelled'
+
+test at test/backend-test/monitors/test-oracledb.js:136:9
+✖ check() rejects when custom query result does not meet condition
+  'test did not finish before its parent and was cancelled'
+
+test at test/backend-test/monitors/test-oracledb.js:160:9
+✖ check() rejects when query returns no results with conditions
+  'test did not finish before its parent and was cancelled'
+
+test at test/backend-test/monitors/test-oracledb.js:184:9
+✖ check() rejects when query returns multiple rows with conditions
+  'test did not finish before its parent and was cancelled'
+
+test at test/backend-test/monitors/test-oracledb.js:208:9
+✖ check() rejects when query returns multiple columns with conditions
+  'test did not finish before its parent and was cancelled'
+
+test at test/backend-test/monitors/test-oracledb.js:52:1
+✖ Oracle Database Monitor (1.414203ms)
+  Error: Could not find a working container runtime strategy
+      at getContainerRuntimeClient (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/testcontainers/build/container-runtime/clients/client.js:67:11)
+      at async OracleDbContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/testcontainers/build/generic-container/generic-container.js:62:24)
+      at async OracleDbContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/oraclefree/build/oraclefree-container.js:58:45)
+      at async createAndStartOracleContainer (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-oracledb.js:41:23)
+      at async SuiteContext.<anonymous> (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-oracledb.js:64:28)
+      at async TestHook.run (node:internal/test_runner/test:1054:7)
+      at async Suite.runHook (node:internal/test_runner/test:965:9)
+      at async Suite.run (node:internal/test_runner/test:1436:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+
+test at test/backend-test/monitors/test-postgres.js:13:9
+✖ check() sets status to UP when Postgres server is reachable (1.230905ms)
+  Error: Could not find a working container runtime strategy
+      at getContainerRuntimeClient (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/testcontainers/build/container-runtime/clients/client.js:67:11)
+      at async PostgreSqlContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/testcontainers/build/generic-container/generic-container.js:62:24)
+      at async PostgreSqlContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/postgresql/build/postgresql-container.js:119:47)
+      at async TestContext.<anonymous> (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-postgres.js:15:39)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1442:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+
+test at test/backend-test/monitors/test-rabbitmq.js:13:9
+✖ check() sets status to UP when RabbitMQ server is reachable (1.328349ms)
+  Error: Could not find a working container runtime strategy
+      at getContainerRuntimeClient (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/rabbitmq/node_modules/testcontainers/build/container-runtime/clients/client.js:66:11)
+      at async RabbitMQContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/rabbitmq/node_modules/testcontainers/build/generic-container/generic-container.js:58:24)
+      at async RabbitMQContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/rabbitmq/build/rabbitmq-container.js:23:45)
+      at async TestContext.<anonymous> (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-rabbitmq.js:15:39)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1442:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+
+test at test/backend-test/monitors/test-rabbitmq.js:60:9
+✖ checkSingleNode() succeeds when node is healthy (0.270921ms)
+  Error: Could not find a working container runtime strategy
+      at getContainerRuntimeClient (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/rabbitmq/node_modules/testcontainers/build/container-runtime/clients/client.js:66:11)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async RabbitMQContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/rabbitmq/node_modules/testcontainers/build/generic-container/generic-container.js:58:24)
+      at async RabbitMQContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/rabbitmq/build/rabbitmq-container.js:23:45)
+      at async TestContext.<anonymous> (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-rabbitmq.js:61:39)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+
+test at test/backend-test/monitors/test-sftp.js:360:9
+✖ check() sets status to UP with correct password
+  'test did not finish before its parent and was cancelled'
+
+test at test/backend-test/monitors/test-sftp.js:368:9
+✖ check() sets status to UP with correct RSA private key
+  'test did not finish before its parent and was cancelled'
+
+test at test/backend-test/monitors/test-sftp.js:385:9
+✖ check() sets status to UP with passphrase-protected private key
+  'test did not finish before its parent and was cancelled'
+
+test at test/backend-test/monitors/test-sftp.js:403:9
+✖ check() throws when passphrase is missing for an encrypted private key
+  'test did not finish before its parent and was cancelled'
+
+test at test/backend-test/monitors/test-sftp.js:421:9
+✖ check() throws when passphrase is wrong
+  'test did not finish before its parent and was cancelled'
+
+test at test/backend-test/monitors/test-sftp.js:438:9
+✖ check() records heartbeat.ping as the connection latency
+  'test did not finish before its parent and was cancelled'
+
+test at test/backend-test/monitors/test-sftp.js:446:9
+✖ check() sets status to UP when sftpPath exists on server
+  'test did not finish before its parent and was cancelled'
+
+test at test/backend-test/monitors/test-sftp.js:453:9
+✖ check() throws when sftpPath does not exist on server
+  'test did not finish before its parent and was cancelled'
+
+test at test/backend-test/monitors/test-sftp.js:461:9
+✖ check() throws when password is wrong
+  'test did not finish before its parent and was cancelled'
+
+test at test/backend-test/monitors/test-sftp.js:303:1
+✖ SFTP Monitor (real OpenSSH server) (194.612485ms)
+  Error: Could not find a working container runtime strategy
+      at getContainerRuntimeClient (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/testcontainers/build/container-runtime/clients/client.js:67:11)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async GenericContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/testcontainers/build/generic-container/generic-container.js:62:24)
+      at async SuiteContext.<anonymous> (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/monitors/test-sftp.js:330:25)
+      at async TestHook.run (node:internal/test_runner/test:1054:7)
+      at async Suite.runHook (node:internal/test_runner/test:965:9)
+      at async Suite.run (node:internal/test_runner/test:1436:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+
+test at test/backend-test/test-domain.js:195:5
+✖ sendNotifications() triggers notification for expiring domain (2504.476771ms)
+  { reason: 'Timeout' }
+
+test at test/backend-test/test-migration.js:59:5
+✖ MariaDB migrations run successfully from fresh database (0.986284ms)
+  Error: Could not find a working container runtime strategy
+      at getContainerRuntimeClient (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/testcontainers/build/container-runtime/clients/client.js:67:11)
+      at async GenericContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/testcontainers/build/generic-container/generic-container.js:62:24)
+      at async TestContext.<anonymous> (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/test-migration.js:66:38)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+
+test at test/backend-test/test-migration.js:131:5
+✖ MySQL migrations run successfully from fresh database (0.245502ms)
+  Error: Could not find a working container runtime strategy
+      at getContainerRuntimeClient (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/testcontainers/build/container-runtime/clients/client.js:67:11)
+      at async MySqlContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/testcontainers/build/generic-container/generic-container.js:62:24)
+      at async MySqlContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/mysql/build/mysql-container.js:38:42)
+      at async TestContext.<anonymous> (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/test-migration.js:138:36)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+
+test at test/backend-test/test-ntp.js:248:5
+✖ queryNTP() can reach a public NTP server (6.696287ms)
+  Error: DNS lookup failed for time.google.com: getaddrinfo EAI_AGAIN time.google.com
+      at GetAddrInfoReqWrap.callback (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/server/monitor-types/ntp.js:93:36)
+      at GetAddrInfoReqWrap.onlookup [as oncomplete] (node:dns:111:17)
+
+test at test/backend-test/test-reset-password.js:110:5
+✖ resets the password on external MySQL (1.14092ms)
+  Error: Could not find a working container runtime strategy
+      at getContainerRuntimeClient (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/testcontainers/build/container-runtime/clients/client.js:67:11)
+      at async MySqlContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/testcontainers/build/generic-container/generic-container.js:62:24)
+      at async MySqlContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/@testcontainers/mysql/build/mysql-container.js:38:42)
+      at async TestContext.<anonymous> (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/test-reset-password.js:111:27)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+
+test at test/backend-test/test-snmp.js:9:5
+✖ check() sets heartbeat to UP when SNMP agent responds (1.190723ms)
+  Error: Could not find a working container runtime strategy
+      at getContainerRuntimeClient (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/testcontainers/build/container-runtime/clients/client.js:67:11)
+      at async GenericContainer.start (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/node_modules/testcontainers/build/generic-container/generic-container.js:62:24)
+      at async TestContext.<anonymous> (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/test-snmp.js:15:31)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1442:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+
+test at test/backend-test/test-util-server.js:6:5
+✖ should convert IDN domains to Punycode before pinging (7.087238ms)
+  AssertionError [ERR_ASSERTION]: Error message should contain the Punycode domain "xn--mnchen-3ya.de". Got: 
+      at Object.<anonymous> (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/test-util-server.js:14:20)
+      at expectedException (node:assert:576:17)
+      at expectsError (node:assert:701:21)
+      at Function.rejects (node:assert:767:3)
+      at async TestContext.<anonymous> (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/test-util-server.js:10:9)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1442:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/backend-test/test-util-server.js:22:5
+✖ should strip brackets from IPv6 addresses before pinging (5.599872ms)
+  AssertionError [ERR_ASSERTION]: Ping failed correctly, but error message format was unexpected.
+  Got: ""
+  Expected to contain IP "2606:4700:4700::1111" OR be a standard network error.
+      at Object.<anonymous> (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/test-util-server.js:38:20)
+      at expectedException (node:assert:576:17)
+      at expectsError (node:assert:701:21)
+      at Function.rejects (node:assert:767:3)
+      at async TestContext.<anonymous> (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/test-util-server.js:26:9)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/backend-test/test-util-server.js:46:5
+✖ should handle standard ASCII domains correctly (1.958912ms)
+  AssertionError [ERR_ASSERTION]: Error message should contain the domain "invalid-domain.test". Got: 
+      at Object.<anonymous> (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/test-util-server.js:50:20)
+      at expectedException (node:assert:576:17)
+      at expectsError (node:assert:701:21)
+      at Function.rejects (node:assert:767:3)
+      at async TestContext.<anonymous> (/sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/backend-test/test-util-server.js:48:9)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+node:internal/errors:983
+  const err = new Error(message);
+              ^
+
+Error: Command failed: npm run test-backend-22
+    at genericNodeError (node:internal/errors:983:15)
+    at wrappedFn (node:internal/errors:537:14)
+    at checkExecSyncError (node:child_process:916:11)
+    at Module.execSync (node:child_process:988:15)
+    at file:///sessions/rcw-01y1qvheedqpsdlehc2ecmry/uk/test/test-backend.mjs:11:18
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  status: 1,
+  signal: null,
+  output: [ null, null, null ],
+  pid: 31,
+  stdout: null,
+  stderr: null
+}
+
+Node.js v22.23.5
+EXIT 1

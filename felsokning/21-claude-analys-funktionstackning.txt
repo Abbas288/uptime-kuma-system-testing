@@ -1,0 +1,28 @@
+Felsökning av Uptime Kuma 2.5.13 – Claudes analys av rad- och funktionstäckning från lcov-filen
+Datum: 2026-12-14
+Underlag: 20-coverage.lcov från körningen i 20-coverage-med-lcov.txt (Windows, 290 pass, 0 fail, 1 skip).
+Antal funktioner i filer som inget test laddar är räknade i källkoden med acorn (alla funktionsuttryck, pilfunktioner,
+metoder och klassfältens initierare, samma sak som Node räknar). Ren klon på tag 2.5.13 (commit 949f45d0).
+
+==== 1. Totalen ====
+Enligt Node (bara laddade filer): 50,82 % rader (13344 av 26258), 54,33 % funktioner (633 av 1165).
+Om de 22 filer som aldrig laddas räknas som 0 %: 42.6 % rader (13344 av 31297), 46.2 % funktioner (633 av 1370).
+Node räknar inte inre funktioner i funktioner som aldrig körs. Räknas alla funktioner i källkoden blir funktionstäckningen cirka 40,6 % (633 av 1561).
+
+==== 2. Per del av koden (filer som inget test laddar räknas som 0 %) ====
+  rader  95.9 %   funktioner  97.6 % ( 40 av  41)     543 rader   Villkor för monitorer
+  rader  75.2 %   funktioner  77.2 % (125 av 162)    3476 rader   Monitortyper
+  rader  73.0 %   funktioner  65.5 % ( 19 av  29)     891 rader   Upptidsberäkning
+  rader  66.7 %   funktioner  65.9 % (189 av 287)    3567 rader   Databas och migreringar
+  rader  53.8 %   funktioner  43.3 % ( 93 av 215)    4507 rader   Hjälpkod och övrigt
+  rader  44.6 %   funktioner  30.8 % ( 40 av 130)    3928 rader   Datamodeller
+  rader  28.4 %   funktioner  41.2 % (117 av 284)    8563 rader   Notistjänster
+  rader  10.9 %   funktioner   5.6 % (  1 av  18)     320 rader   Inloggning och säkerhet
+  rader   9.7 %   funktioner   4.4 % (  9 av 204)    5502 rader   Server, API och jobb
+
+==== 3. Observationer ====
+- Notistjänsterna har högre funktions- (41 %) än radtäckning (28 %). Varje tjänst skapas när notismodulen laddas, och klassfältens
+  initierare räknas då som en anropad funktion. send() körs aldrig, så funktionstäckningen säger här mindre än den ser ut att säga.
+- Server, API och jobb (4 %) och Inloggning och säkerhet (6 %) har lägst funktionstäckning. De testas nästan bara via e2e, som inte mättes.
+- Datamodellerna har 45 % rader men 31 % funktioner: många små hjälpfunktioner i modellerna anropas aldrig.
+- Täckningen varierar lite mellan körningar: evaluator.js fick 83,13 % rader i körning 18 och 75,90 % i körning 20 (troligen timing i testerna som använder villkoren).

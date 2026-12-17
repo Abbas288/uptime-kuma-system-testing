@@ -1,0 +1,87 @@
+Felsökning av Uptime Kuma 2.5.13 – Installation av Apprise och första försöket att köra Apprise-testet
+Datum: 2026-12-11 cirka 14:07 (Windows, Git Bash)
+Repo: F:\courses\1dv609\laborations\A2\uptime-kuma (tag 2.5.13)
+
+Sammanfattning:
+  - Apprise installerades med py -m pip install --user apprise.
+  - Testet hoppades ändå över ("apprise CLI is not installed"), eftersom mappen med apprise.exe inte låg i PATH.
+  - Lösning efteråt: export PATH="$PATH:/c/Users/swat_/AppData/Roaming/Python/Python314/Scripts".
+
+==== Utskrift som klistrades in i chatten ====
+swat_@Mattias MINGW64 /f/courses/1dv609/laborations/A2/uptime-kuma ((2.5.13))
+$ py --version                       # finns Python?
+py -m pip install --user apprise
+Python 3.14.5
+WARNING: Cache entry deserialization failed, entry ignored
+Collecting apprise
+  Downloading apprise-2.4.0-py3-none-any.whl.metadata (80 kB)
+WARNING: Cache entry deserialization failed, entry ignored
+Collecting requests (from apprise)
+  Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+WARNING: Cache entry deserialization failed, entry ignored
+Collecting urllib3 (from apprise)
+  Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+Collecting requests-oauthlib (from apprise)
+  Downloading requests_oauthlib-2.0.0-py2.py3-none-any.whl.metadata (11 kB)
+WARNING: Cache entry deserialization failed, entry ignored
+Collecting click>=5.0 (from apprise)
+  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting markdown (from apprise)
+  Downloading markdown-3.11.4-py3-none-any.whl.metadata (5.1 kB)
+Collecting PyYAML (from apprise)
+  Downloading pyyaml-6.0.4-cp314-cp314-win_amd64.whl.metadata (2.4 kB)
+WARNING: Cache entry deserialization failed, entry ignored
+Collecting certifi (from apprise)
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting tzdata (from apprise)
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+WARNING: Cache entry deserialization failed, entry ignored
+Collecting charset_normalizer<4,>=2 (from requests->apprise)
+  Downloading charset_normalizer-3.5.3-cp314-cp314-win_amd64.whl.metadata (44 kB)
+WARNING: Cache entry deserialization failed, entry ignored
+Collecting idna<4,>=2.5 (from requests->apprise)
+  Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+Collecting oauthlib>=3.0.0 (from requests-oauthlib->apprise)
+  Downloading oauthlib-4.0.1-py3-none-any.whl.metadata (8.6 kB)
+Downloading apprise-2.4.0-py3-none-any.whl (2.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.9/2.9 MB 88.3 MB/s  0:00:00
+Downloading click-8.5.1-py3-none-any.whl (126 kB)
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+Downloading markdown-3.11.4-py3-none-any.whl (119 kB)
+Downloading pyyaml-6.0.4-cp314-cp314-win_amd64.whl (157 kB)
+Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+Downloading charset_normalizer-3.5.3-cp314-cp314-win_amd64.whl (218 kB)
+Downloading idna-3.22-py3-none-any.whl (70 kB)
+Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+Downloading requests_oauthlib-2.0.0-py2.py3-none-any.whl (24 kB)
+Downloading oauthlib-4.0.1-py3-none-any.whl (161 kB)
+Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Installing collected packages: urllib3, tzdata, PyYAML, oauthlib, markdown, idna, click, charset_normalizer, certifi, requests, requests-oauthlib, apprise
+   ━━━━━━━━━━━━━╺━━━━━━━━━━━━━━━━━━━━━━━━━━  4/12 [markdown]  WARNING: The script markdown_py.exe is installed in 'C:\Users\swat_\AppData\Roaming\Python\Python314\Scripts' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+   ━━━━━━━━━━━━━╺━━━━━━━━━━━━━━━━━━━━━━━━━━  4/12 [markdown]  WARNING: The script idna.exe is installed in 'C:\Users\swat_\AppData\Roaming\Python\Python314\Scripts' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+   ━━━━━━━━━━━━━━━━━━━━━━━╺━━━━━━━━━━━━━━━━  7/12 [charset_normalizer]  WARNING: The script normalizer.exe is installed in 'C:\Users\swat_\AppData\Roaming\Python\Python314\Scripts' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╸━━━ 11/12 [apprise]  WARNING: The script apprise.exe is installed in 'C:\Users\swat_\AppData\Roaming\Python\Python314\Scripts' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+Successfully installed PyYAML-6.0.4 apprise-2.4.0 certifi-2026.11.20 charset_normalizer-3.5.3 click-8.5.1 idna-3.22 markdown-3.11.4 oauthlib-4.0.1 requests-2.34.2 requests-oauthlib-2.0.0 tzdata-2026.6 urllib3-2.8.0
+
+[notice] A new release of pip is available: 26.1.1 -> 26.3.1
+[notice] To update, run: C:\Users\swat_\AppData\Local\Programs\Python\Python314\python.exe -m pip install --upgrade pip
+
+swat_@Mattias MINGW64 /f/courses/1dv609/laborations/A2/uptime-kuma ((2.5.13))
+$ npx cross-env TEST_BACKEND=1 node --test test/backend-test/notification-providers/test-apprise.js
+npm warn Unknown project config "min-release-age". This will stop working in the next major version of npm.
+﹣ Apprise notification provider (0.2865ms) # apprise CLI is not installed
+ℹ tests 0
+ℹ suites 1
+ℹ pass 0
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1372.1161
+
+swat_@Mattias MINGW64 /f/courses/1dv609/laborations/A2/uptime-kuma ((2.5.13))
+$

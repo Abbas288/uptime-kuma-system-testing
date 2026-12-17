@@ -1,0 +1,81 @@
+Felsökning av Uptime Kuma 2.5.13 – analys av de 79 mutanter som överlevde
+Datum: 2026-12-14. Skriven av Claude utifrån Stryker-rapporterna (logg 22) och källkoden.
+En mutant överlever när testerna förblir gröna trots att koden ändrats. Det kan betyda ett testhål,
+eller att ändringen inte påverkar beteendet (ekvivalent mutant).
+
+Sammanfattning: 48 av 79 är riktiga testhål, 31 är ofarliga eller ekvivalenta.
+
+==== operators.js – 38 överlevde (16 testhål, 22 ofarliga) ====
+
+1. Operatorernas id, rad 14–40 (14 st), testhål
+   Ändring: const OP_STR_EQUALS = "equals"  =>  ""
+   Varför: testet hämtar operatorn med samma konstant, operatorMap.get(OP_STR_EQUALS), så båda sidor ändras samtidigt.
+   Inget test kontrollerar att id:t faktiskt är "equals". Id:t sparas i monitorns villkor i databasen, och evaluator.js
+   slår upp det. Byts det hittas inte operatorn i redan sparade villkor.
+
+2. Standardlistorna, rad 279 och 290 (2 st), testhål
+   Ändring: defaultStringOperators = [...]  =>  []
+   Varför: inget test kontrollerar vad listorna innehåller. DNS-, MySQL- och MSSQL-monitorerna använder dem för att
+   erbjuda villkor.
+
+3. Visningstexter (caption), 14 st, ofarliga
+   Ändring: caption = "contains"  =>  ""
+   Varför: ingen test läser texten. Den visas bara för användaren.
+
+4. Array-grenen i contains och not contains, rad 84 och 104 (6 st), ekvivalenta
+   Ändring: if (Array.isArray(variable))  =>  true / false / tom
+   Varför: includes och indexOf ger samma svar för både listor och strängar, så koden beter sig likadant.
+
+5. Basklassens test(), rad 9–10 (2 st), ofarliga
+   Varför: basklassens metod anropas aldrig, alla operatorer har en egen test().
+
+==== response-cache.js – 41 överlevde (32 testhål, 9 ofarliga) ====
+
+1. Headers som inte får sparas, rad 8 och 118 (7 st), testhål, säkerhetsrelevant
+   Ändring: skippedHeaders = ["cache-control", "set-cookie", ...]  =>  []
+   Varför: testservern skickar aldrig Set-Cookie, Connection eller liknande. En cachad Set-Cookie skulle skickas
+   vidare till nästa besökare.
+
+2. Olika värden på proxyheaders, rad 23 (1 st), testhål, säkerhetsrelevant
+   Ändring: req.headers[header] ?? ""  =>  req.headers[header] && ""
+   Varför: testerna jämför bara "med X-Forwarded-Host" mot "utan", aldrig två olika värden.
+   Kontrollerat för hand (Node 22):
+     Originalkoden:  evil.example => miss evil.example,  good.example => miss good.example
+     Mutanten:       evil.example => miss evil.example,  good.example => HIT  evil.example
+   Mutanten ger alltså cacheförgiftning: en förfrågan för good.example får svaret som skapades för evil.example.
+
+3. Varaktigheten, rad 65–68 (7 st), testhål
+   Ändring: Math.max(1, ...)  =>  Math.min(1, ...), samt kontrollen av ogiltig varaktighet borttagen
+   Varför: inget test skickar en ogiltig varaktighet, och inget test väntar längre än en sekund på en träff.
+   Kontrollerat för hand: med mutanten gäller "5 minutes" bara i 1 sekund (miss efter 1,5 s, originalet ger hit).
+
+4. POST-anrop, rad 72 (2 st), testhål
+   Ändring: if (req.method !== "GET")  =>  if (false)
+   Varför: alla tester skickar GET. POST-svar skulle börja sparas i cachen.
+
+5. Strömmade svar, rad 103–111 (9 st), testhål
+   Ändring: res.write och kontrollen av chunk i res.end
+   Varför: testservern skickar alltid hela svaret med res.end(body), aldrig med res.write i flera delar.
+
+6. Maxgränsen 1000 poster, rad 50 (3 st), testhål
+   Ändring: while (store.size > maxEntries)  =>  false / >=
+   Varför: inget test sparar över 1000 svar, så att cachen kan växa obegränsat märks inte.
+
+7. Cachepolicyn, rad 129 och 132 (3 st), testhål
+   Ändring: { shared: false }  =>  {} / true, policy.storable()  =>  true
+   Varför: inget test skickar en förfrågan som inte får sparas, till exempel med Cache-Control: no-store.
+
+8. Cachenyckelns adress, rad 21 och 35 (8 st), ofarliga
+   Ändring: adressen eller hela nyckeln tas bort, req.originalUrl || req.url byts
+   Varför: biblioteket http-cache-semantics kontrollerar också host och adress innan det svarar ur cachen,
+   så ett fel i nyckeln fångas där (dubbelt skydd). Testerna kör dessutom ren Node http, där originalUrl inte finns.
+
+9. removeHeader("content-length") vid 304, rad 90 (1 st), ekvivalent
+   Varför: content-length sparas aldrig i cachen, så det finns ingenting att ta bort.
+
+==== Förslag på nya tester som skulle döda flest mutanter ====
+- Två förfrågningar med olika X-Forwarded-Host ska ge olika svar (dödar cacheförgiftningen).
+- Ett svar med Set-Cookie ska inte ge Set-Cookie vid cacheträff.
+- Ett POST-anrop ska aldrig ge x-cache: hit.
+- "5 minutes" ska fortfarande ge träff efter mer än en sekund, och "abc" ska kasta fel.
+- operatorMap ska innehålla id:t "equals", "contains" osv., och standardlistorna ska ha 8 respektive 6 operatorer.

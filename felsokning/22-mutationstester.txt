@@ -1,0 +1,123 @@
+Felsökning av Uptime Kuma 2.5.13 – mutationstestning med StrykerJS 8.7.1
+Datum: 2026-12-14. Körd av Claude i en ren klon på tag 2.5.13 (commit 949f45d0), Node 22, Linux.
+Konfiguration och vårt nya test finns i mappen mutation/ i repot, HTML-rapporterna i mutation/rapporter/.
+Stryker ändrar koden lite i taget (en mutant i taget) och kör testerna. Dödas mutanten (testet blir rött) är det bra.
+Överlever den (testet förblir grönt) upptäcker testerna inte den ändringen.
+
+Mutationspoäng = dödade (inklusive timeout) / alla mutanter.
+
+==== operators ====
+Fil: server/monitor-conditions/operators.js
+Test: test-operators.js (befintligt)
+Täckning: 99,4 % rader
+Mutanter: 111, dödade: 73, timeout: 0, överlevde: 38  =>  mutationspoäng 65.8 %
+Överlevande mutanter:
+  rad    9  BlockStatement         test(variable, value) {  =>  {}
+  rad   10  StringLiteral          throw new Error("You need to override test()");  =>  ""
+  rad   14  StringLiteral          const OP_STR_EQUALS = "equals";  =>  ""
+  rad   16  StringLiteral          const OP_STR_NOT_EQUALS = "not_equals";  =>  ""
+  rad   18  StringLiteral          const OP_CONTAINS = "contains";  =>  ""
+  rad   20  StringLiteral          const OP_NOT_CONTAINS = "not_contains";  =>  ""
+  rad   22  StringLiteral          const OP_STARTS_WITH = "starts_with";  =>  ""
+  rad   24  StringLiteral          const OP_NOT_STARTS_WITH = "not_starts_with";  =>  ""
+  rad   26  StringLiteral          const OP_ENDS_WITH = "ends_with";  =>  ""
+  rad   28  StringLiteral          const OP_NOT_ENDS_WITH = "not_ends_with";  =>  ""
+  rad   30  StringLiteral          const OP_NUM_EQUALS = "num_equals";  =>  ""
+  rad   32  StringLiteral          const OP_NUM_NOT_EQUALS = "num_not_equals";  =>  ""
+  rad   34  StringLiteral          const OP_LT = "lt";  =>  ""
+  rad   36  StringLiteral          const OP_GT = "gt";  =>  ""
+  rad   38  StringLiteral          const OP_LTE = "lte";  =>  ""
+  rad   40  StringLiteral          const OP_GTE = "gte";  =>  ""
+  rad   47  StringLiteral          caption = "equals";  =>  ""
+  rad   62  StringLiteral          caption = "not equals";  =>  ""
+  rad   78  StringLiteral          caption = "contains";  =>  ""
+  rad   84  ConditionalExpression  if (Array.isArray(variable)) {  =>  true
+  rad   84  ConditionalExpression  if (Array.isArray(variable)) {  =>  false
+  rad   84  BlockStatement         if (Array.isArray(variable)) {  =>  {}
+  rad   98  StringLiteral          caption = "not contains";  =>  ""
+  rad  104  ConditionalExpression  if (Array.isArray(variable)) {  =>  true
+  rad  104  ConditionalExpression  if (Array.isArray(variable)) {  =>  false
+  rad  104  BlockStatement         if (Array.isArray(variable)) {  =>  {}
+  rad  117  StringLiteral          caption = "starts with";  =>  ""
+  rad  132  StringLiteral          caption = "not starts with";  =>  ""
+  rad  147  StringLiteral          caption = "ends with";  =>  ""
+  rad  162  StringLiteral          caption = "not ends with";  =>  ""
+  rad  177  StringLiteral          caption = "equals";  =>  ""
+  rad  192  StringLiteral          caption = "not equals";  =>  ""
+  rad  207  StringLiteral          caption = "less than";  =>  ""
+  rad  222  StringLiteral          caption = "greater than";  =>  ""
+  rad  237  StringLiteral          caption = "less than or equal to";  =>  ""
+  rad  252  StringLiteral          caption = "greater than or equal to";  =>  ""
+  rad  279  ArrayDeclaration       const defaultStringOperators = [  =>  []
+  rad  290  ArrayDeclaration       const defaultNumberOperators = [  =>  []
+
+==== response-cache ====
+Fil: server/utils/response-cache.js
+Test: test-response-cache.js (befintligt)
+Täckning: 93,8 % rader
+Mutanter: 109, dödade: 50, timeout: 18, överlevde: 41  =>  mutationspoäng 62.4 %
+Överlevande mutanter:
+  rad    8  ArrayDeclaration       const skippedHeaders = ["cache-control", "set-cookie", "connection", "  =>  []
+  rad    8  StringLiteral          const skippedHeaders = ["cache-control", "set-cookie", "connection", "  =>  ""
+  rad    8  StringLiteral          const skippedHeaders = ["cache-control", "set-cookie", "connection", "  =>  ""
+  rad    8  StringLiteral          const skippedHeaders = ["cache-control", "set-cookie", "connection", "  =>  ""
+  rad    8  StringLiteral          const skippedHeaders = ["cache-control", "set-cookie", "connection", "  =>  ""
+  rad    8  StringLiteral          const skippedHeaders = ["cache-control", "set-cookie", "connection", "  =>  ""
+  rad   21  StringLiteral          let key = `${req.method} ${req.headers.host}${req.originalUrl || req.u  =>  ``
+  rad   21  ConditionalExpression  let key = `${req.method} ${req.headers.host}${req.originalUrl || req.u  =>  true
+  rad   21  ConditionalExpression  let key = `${req.method} ${req.headers.host}${req.originalUrl || req.u  =>  false
+  rad   21  LogicalOperator        let key = `${req.method} ${req.headers.host}${req.originalUrl || req.u  =>  req.originalUrl && req.url
+  rad   23  LogicalOperator        key += `\n${header}: ${req.headers[header] ?? ""}`;  =>  req.headers[header] && ""
+  rad   23  StringLiteral          key += `\n${header}: ${req.headers[header] ?? ""}`;  =>  "Stryker was here!"
+  rad   35  ConditionalExpression  url: req.originalUrl || req.url,  =>  false
+  rad   35  ConditionalExpression  url: req.originalUrl || req.url,  =>  true
+  rad   35  LogicalOperator        url: req.originalUrl || req.url,  =>  req.originalUrl && req.url
+  rad   50  ConditionalExpression  while (store.size > maxEntries) {  =>  false
+  rad   50  EqualityOperator       while (store.size > maxEntries) {  =>  store.size >= maxEntries
+  rad   50  BlockStatement         while (store.size > maxEntries) {  =>  {}
+  rad   65  ConditionalExpression  if (!Number.isFinite(ttl) || ttl <= 0) {  =>  false
+  rad   65  LogicalOperator        if (!Number.isFinite(ttl) || ttl <= 0) {  =>  !Number.isFinite(ttl) && ttl <= 0
+  rad   65  ConditionalExpression  if (!Number.isFinite(ttl) || ttl <= 0) {  =>  false
+  rad   65  EqualityOperator       if (!Number.isFinite(ttl) || ttl <= 0) {  =>  ttl < 0
+  rad   65  BlockStatement         if (!Number.isFinite(ttl) || ttl <= 0) {  =>  {}
+  rad   66  StringLiteral          throw new Error(`Invalid duration: ${duration}`);  =>  ``
+  rad   68  MethodExpression       const ttlSeconds = Math.max(1, Math.round(ttl / 1000));  =>  Math.min(1, Math.round(ttl / 1000))
+  rad   72  ConditionalExpression  if (req.method !== "GET") {  =>  false
+  rad   72  BlockStatement         if (req.method !== "GET") {  =>  {}
+  rad   90  StringLiteral          res.removeHeader("content-length");  =>  ""
+  rad  103  BlockStatement         res.write = function (chunk, encoding) {  =>  {}
+  rad  104  ConditionalExpression  if (chunk) {  =>  true
+  rad  104  ConditionalExpression  if (chunk) {  =>  false
+  rad  104  BlockStatement         if (chunk) {  =>  {}
+  rad  107  BooleanLiteral         return true;  =>  false
+  rad  111  ConditionalExpression  if (chunk && typeof chunk !== "function") {  =>  true
+  rad  111  LogicalOperator        if (chunk && typeof chunk !== "function") {  =>  chunk || typeof chunk !== "function"
+  rad  111  ConditionalExpression  if (chunk && typeof chunk !== "function") {  =>  true
+  rad  111  StringLiteral          if (chunk && typeof chunk !== "function") {  =>  ""
+  rad  118  ConditionalExpression  if (!skippedHeaders.includes(name)) {  =>  true
+  rad  129  ObjectLiteral          { shared: false }  =>  {}
+  rad  129  BooleanLiteral         { shared: false }  =>  true
+  rad  132  ConditionalExpression  if (policy.storable()) {  =>  true
+
+==== notislogik ====
+Fil: server/model/monitor.js rad 1391–1457 (isImportantBeat, isImportantForNotification)
+Test: mutation/tester/test-notislogik.js (vårt nya)
+Täckning: körs bara indirekt av push-monitor-testerna
+Mutanter: 92, dödade: 92, timeout: 0, överlevde: 0  =>  mutationspoäng 100.0 %
+
+==== Överhoppat ====
+Mutationstest av notislogiken med de befintliga push-monitor-testerna hoppades över: varje körning tar flera sekunder,
+och testerna delar databasmappen data/test-push-monitor, så de kan inte köras parallellt utan att krocka (falska dödade mutanter).
+I stället skrev vi ett snabbt, tabelldrivet test (mutation/tester/test-notislogik.js) som körs på under en sekund.
+
+==== Slutsatser ====
+- Hög radtäckning betyder inte starka tester: operators.js har 99,4 % radtäckning men 65,8 % mutationspoäng,
+  response-cache.js har 93,8 % radtäckning men 62,4 % mutationspoäng.
+- operators.js: id-strängarna ('equals', 'contains' ...) kan ändras utan att något test märker det, fast de sparas i monitorns
+  villkor och slås upp när villkoren utvärderas (evaluator.js). Listorna med standardoperatorer, som DNS-, MSSQL- och
+  MySQL-monitorerna använder, testas inte. Array-grenen i contains är en ekvivalent mutant
+  (indexOf och includes ger samma svar), alltså inget riktigt testhål.
+- response-cache.js: inget test kontrollerar att POST-anrop inte cachas (rad 72), att Set-Cookie och andra headers inte sparas
+  (rad 8 och 118), att ogiltig varaktighet avvisas (rad 65), att cachen begränsar antal poster (rad 50) eller att
+  svar som inte får lagras (policy.storable) hoppas över (rad 132).
+- Notislogiken: vårt tabelldrivna test med alla 16 statusövergångar dödar alla 92 mutanter (100 %).

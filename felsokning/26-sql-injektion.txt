@@ -1,0 +1,25 @@
+Utforskande säkerhetstest – SQL-injektion mot inloggningen (2026-12-17)
+Egen instans av Uptime Kuma 2.5.13, port 3099, SQLite. Skript: felsokning/26-sql-injektion.js
+12 klassiska payloads i användarnamnsfältet. Mål: ingen ska logga in, ingen ska ge tidsbaserat svar, databasen ska vara intakt.
+
+  0.0 s SQL-injektion mot inloggningen. Alla ska avvisas; ingen ska logga in.
+  3.2 s [avvisad ] 4ms  "admin' --"
+  6.4 s [avvisad ] 3ms  "admin'--"
+  9.6 s [avvisad ] 3ms  "admin'/*"
+ 12.8 s [avvisad ] 3ms  "admin' OR '1'='1"
+ 16.1 s [avvisad ] 3ms  "admin' OR 1=1 --"
+ 19.3 s [avvisad ] 3ms  "' OR '1'='1' --"
+ 22.5 s [avvisad ] 3ms  "' OR 1=1 --"
+ 25.7 s [avvisad ] 3ms  "admin\"--"
+ 28.9 s [avvisad ] 2ms  "admin';--"
+ 32.1 s [avvisad ] 2ms  "' UNION SELECT 1,'admin','x',1 --"
+ 35.3 s [avvisad ] 4ms  "admin' AND SLEEP(3) --"
+ 38.5 s [avvisad ] 3ms  "admin'; DROP TABLE \"user\"; --"
+ 43.6 s Kontroll efter alla payloads – admin med rätt lösenord: INLOGGAD (databasen intakt)
+ 43.6 s SAMMANFATTNING: 0 payloads gav inloggning, 0 gav långsamt svar (tidsbaserad).
+
+Slutsats: INGEN SÅRBARHET. Alla 12 payloads avvisades. Ingen inloggning, inget långsamt svar, DROP TABLE gjorde inget.
+Orsak: inloggningen använder parametriserade frågor. server/auth.js rad 20:
+  R.findOne("user", "TRIM(username) = ? AND active = 1", [username.trim()])
+Användarnamnet skickas som ett värde via ?, aldrig inklistrat i SQL-texten, så payloaden behandlas som en vanlig sträng.
+Not: även dessa försök räknas av rate-limitern, så spärren slog till under körningen (därav pauserna i skriptet).

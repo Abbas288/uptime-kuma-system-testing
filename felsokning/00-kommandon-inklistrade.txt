@@ -1,0 +1,84 @@
+Felsökning av Uptime Kuma 2.5.13 – kommandon och utskrifter som klistrades in direkt i chatten
+Datum: 2026-12-08
+Repo: F:\courses\1dv609\laborations\A2\uptime-kuma (tag 2.5.13)
+
+==== 12:41  Fel arbetskatalog (inre uptime-kuma/) ====
+$ npx playwright test --config ./config/playwright.config.js -g "create and edit|RSS feed escapes"
+Error: F:\courses\1dv609\laborations\A2\uptime-kuma\uptime-kuma\config\playwright.config.js does not exist
+    at resolveConfigFile (F:\courses\1dv609\laborations\A2\uptime-kuma\node_modules\playwright\lib\common\configLoader.js:248:52)
+    at runTests (F:\courses\1dv609\laborations\A2\uptime-kuma\node_modules\playwright\lib\cli.js:113:66)
+    at async i.<anonymous> (F:\courses\1dv609\laborations\A2\uptime-kuma\node_modules\playwright\lib\cli.js:40:7)
+
+==== 12:44  Var används cachen? ====
+$ grep -rn "cache" server/routers/status-page-router.js
+2:const apicache = require("../utils/response-cache");
+13:let cache = apicache.middleware;
+16:router.get("/status/:slug", cache("5 minutes"), async (request, response) => {
+22:router.get("/status/:slug/rss", cache("5 minutes"), async (request, response) => {
+28:router.get("/status", cache("5 minutes"), async (request, response) => {
+33:router.get("/status-page", cache("5 minutes"), async (request, response) => {
+39:router.get("/api/status-page/:slug", cache("5 minutes"), async (request, response) => {
+64:router.get("/api/status-page/heartbeat/:slug", cache("1 minutes"), async (request, response) => {
+113:router.get("/api/status-page/:slug/manifest.json", cache("1440 minutes"), async (request, response) => {
+145:router.get("/api/status-page/:slug/incident-history", cache("5 minutes"), async (request, response) => {
+170:router.get("/api/status-page/:slug/badge", cache("5 minutes"), async (request, response) => {
+
+$ grep -rn "clear\|invalidate" server/socket-handlers/status-page-socket-handler.js
+419:            apicache.clear();
+509:                apicache.clear();
+
+$ grep -rln "If-None-Match\|Cache-Control" server/
+(ingen träff)
+
+==== 12:44  Använder alla samma cache-modul? ====
+$ grep -n "apicache\|response-cache" server/socket-handlers/status-page-socket-handler.js
+7:const apicache = require("../utils/response-cache");
+419:            apicache.clear();
+509:                apicache.clear();
+
+$ grep -rn "require(.*apicache\|require(.*response-cache" server/
+server/model/maintenance.js:7:const apicache = require("../utils/response-cache");
+server/model/monitor.js:51:const apicache = require("../utils/response-cache");
+server/routers/api-router.js:10:const apicache = require("../utils/response-cache");
+server/routers/status-page-router.js:2:const apicache = require("../utils/response-cache");
+server/server.js:207:const apicache = require("./utils/response-cache");
+server/socket-handlers/api-key-socket-handler.js:6:const apicache = require("../utils/response-cache");
+server/socket-handlers/maintenance-socket-handler.js:4:const apicache = require("../utils/response-cache");
+server/socket-handlers/status-page-socket-handler.js:7:const apicache = require("../utils/response-cache");
+
+$ grep -n "clear" server/utils/response-cache.js
+153:function clear() {
+154:    store.clear();
+159:    clear,
+
+==== 12:45  Sparas fälten i databasen? ====
+$ grep -n "analytics\|rss\|Rss" server/socket-handlers/status-page-socket-handler.js
+336:            statusPage.rss_title = config.rssTitle;
+340:            statusPage.analytics_id = config.analyticsId;
+341:            statusPage.analytics_script_url = config.analyticsScriptUrl;
+343:            if (config.analyticsType !== null && !validAnalyticsTypes.includes(config.analyticsType)) {
+344:                throw new Error("Invalid analytics type");
+346:            statusPage.analytics_type = config.analyticsType;
+
+$ grep -n "analytics\|rss\|Rss" server/model/status_page.js
+6:const analytics = require("../analytics/analytics");
+43:            response.type("application/rss+xml");
+84:        if (statusPage.rss_title) {
+85:            feedTitle = statusPage.rss_title;
+119:        return feed.rss2();
+179:        if (analytics.isValidAnalyticsConfig(statusPage)) {
+180:            let escapedAnalyticsScript = analytics.getAnalyticsScript(statusPage);
+453:            analyticsId: this.analytics_id,
+454:            analyticsScriptUrl: this.analytics_script_url,
+455:            analyticsType: this.analytics_type,
+458:            rssTitle: this.rss_title,
+480:            analyticsId: this.analytics_id,
+481:            analyticsScriptUrl: this.analytics_script_url,
+482:            analyticsType: this.analytics_type,
+485:            rssTitle: this.rss_title,
+
+==== 12:47  Tillfällig ändring för experiment (cache avstängd) ====
+server/routers/status-page-router.js rad 13:
+-let cache = apicache.middleware;
++let cache = () => (req, res, next) => next(); //let cache = apicache.middleware;
+Resultat: se 06-test-e2e-cache-avstangd.txt (24 passed, 1 failed)

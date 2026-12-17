@@ -1,0 +1,98 @@
+$ npm run test-e2e
+npm warn Unknown project config "min-release-age". This will stop working in the next major version of npm.
+
+> uptime-kuma@2.5.13 test-e2e
+> playwright test --config ./config/playwright.config.js
+[WebServer] 2026-12-08T12:36:08+01:00 [SERVER] WARN: Node.js Inspector is enabled. You can connect to it via Chrome DevTools or VSCode.
+[WebServer] 2026-12-08T12:36:08+01:00 [SERVER] WARN: Node.js Inspector is listening on: undefined
+[WebServer] Debugger listening on ws://127.0.0.1:9229/ada89c3b-11c7-4418-85c9-4322afecd720
+For help, see: https://nodejs.org/learn/getting-started/debugging
+
+
+Running 25 tests using 1 worker
+  1) [run-once setup] › setup-process.once.js:15:9 › Uptime Kuma Setup › setup sqlite ──────────────
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\swat_\AppData\Local\ms-playwright\chromium-1084\chrome-win\chrome.exe
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+
+
+
+
+  2) [run-once setup] › setup-process.once.js:23:9 › Uptime Kuma Setup › setup admin ───────────────
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\swat_\AppData\Local\ms-playwright\chromium-1084\chrome-win\chrome.exe
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+
+
+
+
+  3) [run-once setup] › setup-process.once.js:38:9 › Uptime Kuma Setup › login ─────────────────────
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\swat_\AppData\Local\ms-playwright\chromium-1084\chrome-win\chrome.exe
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+
+
+
+
+  4) [run-once setup] › setup-process.once.js:43:9 › Uptime Kuma Setup › logout ────────────────────
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\swat_\AppData\Local\ms-playwright\chromium-1084\chrome-win\chrome.exe
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+
+
+
+
+  5) [run-once setup] › setup-process.once.js:50:9 › Uptime Kuma Setup › take sqlite snapshot ──────
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\swat_\AppData\Local\ms-playwright\chromium-1084\chrome-win\chrome.exe
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+
+
+
+
+  5 failed
+    [run-once setup] › setup-process.once.js:15:9 › Uptime Kuma Setup › setup sqlite ───────────────
+    [run-once setup] › setup-process.once.js:23:9 › Uptime Kuma Setup › setup admin ────────────────
+    [run-once setup] › setup-process.once.js:38:9 › Uptime Kuma Setup › login ──────────────────────
+    [run-once setup] › setup-process.once.js:43:9 › Uptime Kuma Setup › logout ─────────────────────
+    [run-once setup] › setup-process.once.js:50:9 › Uptime Kuma Setup › take sqlite snapshot ───────
+  20 skipped
+
+To open last HTML report run:
+
+  npx playwright show-report private\playwright-report

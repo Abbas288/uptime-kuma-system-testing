@@ -1,0 +1,104 @@
+Felsökning av Uptime Kuma 2.5.13 – Claudes analys av täckningsrapporten i 18-coverage-inbyggd.txt
+Datum: 2026-12-14
+Underlag: Nodes inbyggda täckning (--experimental-test-coverage --test-coverage-exclude="test/**"),
+körd på Windows 2026-12-14 (290 pass, 0 fail, 1 skip). Radantal räknade i en ren klon på tag 2.5.13 (commit 949f45d0).
+
+==== 1. Totalen enligt Node ====
+Filer i rapporten: 246   Rader: 26258   Täckta rader (uppskattat): 13350   Radtäckning: 50.84 % (Node visar 50.84 %)
+
+==== 2. Serverfiler som inget backendtest laddar (finns inte med i Nodes rapport) ====
+     14 rader  server/2fa.js
+    176 rader  server/auth.js
+     67 rader  server/check-version.js
+    248 rader  server/client.js
+     78 rader  server/image-data-uri.js
+     57 rader  server/jobs.js
+     64 rader  server/jobs/clear-old-data.js
+     27 rader  server/jobs/incremental-vacuum.js
+     86 rader  server/rate-limiter.js
+    264 rader  server/routers/status-page-router.js
+   2028 rader  server/server.js
+    337 rader  server/setup-database.js
+    144 rader  server/socket-handlers/api-key-socket-handler.js
+     38 rader  server/socket-handlers/chart-socket-handler.js
+    128 rader  server/socket-handlers/cloudflared-socket-handler.js
+     40 rader  server/socket-handlers/database-socket-handler.js
+     79 rader  server/socket-handlers/docker-socket-handler.js
+    160 rader  server/socket-handlers/general-socket-handler.js
+    319 rader  server/socket-handlers/maintenance-socket-handler.js
+     59 rader  server/socket-handlers/proxy-socket-handler.js
+     79 rader  server/socket-handlers/remote-browser-socket-handler.js
+    547 rader  server/socket-handlers/status-page-socket-handler.js
+Totalt 22 filer, 5039 rader.
+
+==== 3. Radtäckning om även dessa filer räknas (med 0 %) ====
+42.7 %  (= 13350 / 31297 rader)
+
+==== 4. Urval per område (radtäckning enligt Node) ====
+   99.37 %  server/monitor-conditions/operators.js
+   98.52 %  server/monitor-types/mssql.js
+   96.30 %  server/monitor-types/tcp.js
+   93.75 %  server/utils/response-cache.js
+   72.95 %  server/uptime-calculator.js
+   82.77 %  server/notification.js
+   42.80 %  server/model/monitor.js
+   39.49 %  server/model/status_page.js
+   30.67 %  server/routers/api-router.js
+   22.73 %  server/model/maintenance.js
+   29.03 %  server/monitor-types/dns.js
+   60.27 %  server/notification-providers/webhook.js
+   24.11 %  server/notification-providers/telegram.js
+   20.27 %  server/notification-providers/slack.js
+   12.96 %  server/notification-providers/smtp.js
+    7.93 %  server/notification-providers/discord.js
+
+==== 5. Vad i monitor.js körs och vad körs inte? ====
+$ grep -n "static isImportantBeat\|static isImportantForNotification\|static async sendNotification" server/model/monitor.js
+1391:    static isImportantBeat(isFirstBeat, previousBeatStatus, currentBeatStatus) {
+1426:    static isImportantForNotification(isFirstBeat, previousBeatStatus, currentBeatStatus) {
+1458:    static async sendNotification(isFirstBeat, monitor, bean) {
+Enligt rapporten är raderna 1383–1458 täckta (isImportantBeat och isImportantForNotification körs, via push-monitor-testerna),
+men 1459–1525 är otäckta: sendNotification körs aldrig i backendtesterna.
+Täckning visar alltså att koden körs, inte att den kontrolleras: inget test jämför vad isImportantForNotification returnerar.
+
+==== 6. Hög täckning betyder inte felfri kod ====
+response-cache.js har 93.75 % radtäckning, men har ändå felet där ett svar som startade före clear() lagras (Fel 2 i felsokningsrapport.md).
+Notistjänsternas 8–40 % kommer nästan bara från att filerna laddas (klassdefinitionen), inte från att send() körs.
+
+==== 7. Täckning per del av koden, används i presentationen (filer som inget test laddar räknas som 0 %) ====
+Indelning: db/ + database.js + setup-database.js + embedded-mariadb.js + knex/migreringshjälp = Databas; notification-providers/ + notification.js = Notistjänster;
+monitor-types/ = Monitortyper; monitor-conditions/ = Villkor; model/ = Datamodeller; routers/ + socket-handlers/ + jobs + server.js + client.js + uptime-kuma-server.js = Server, API och jobb;
+auth.js + 2fa.js + rate-limiter.js + password-hash.js = Inloggning och säkerhet; uptime-calculator.js = Upptidsberäkning; resten = Hjälpkod och övrigt.
+   97.1 %     543 rader  Villkor för monitorer
+   75.2 %    3476 rader  Monitortyper
+   73.0 %     891 rader  Upptidsberäkning
+   66.7 %    3567 rader  Databas och migreringar
+   53.8 %    4507 rader  Hjälpkod och övrigt
+   44.6 %    3928 rader  Datamodeller
+   28.4 %    8563 rader  Notistjänster
+   10.9 %     320 rader  Inloggning och säkerhet
+    9.7 %    5502 rader  Server, API och jobb
+   42.7 %   31297 rader  Totalt
+
+==== 8. Finare indelning (alternativ, används inte i presentationen) ====
+Databasmonitorer = mssql, mysql, postgres, oracledb, mongodb, redis. Notislogik = notification.js + notification-provider.js (basklassen).
+Statussidor = model/status_page.js, model/incident.js, routers/status-page-router.js, socket-handlers/status-page-socket-handler.js.
+Underhåll = model/maintenance.js + maintenance-socket-handler.js. Monitorlogik = model/monitor.js. Svarscache = utils/response-cache.js.
+   50.8 %   26258 rader  Hela backend (bara laddade filer)
+   97.1 %     543 rader  Villkor för monitorer
+   93.8 %     160 rader  Svarscache
+   82.8 %     662 rader  Databasmonitorer
+   82.7 %    1840 rader  Databasmigreringar
+   73.5 %    2814 rader  Övriga monitortyper
+   73.0 %     891 rader  Upptidsberäkning
+   69.8 %     553 rader  Notislogik
+   69.3 %     707 rader  Övriga datamodeller
+   52.3 %    4347 rader  Hjälpkod
+   49.7 %    1727 rader  Databaskoppling
+   42.8 %    2089 rader  Monitorlogik
+   25.5 %    8010 rader  Notistjänster
+   17.5 %    1437 rader  Statussidor
+   13.9 %     825 rader  Underhåll
+   12.4 %    2771 rader  Serverstart och jobb
+   12.0 %    1601 rader  API och socket-handlers
+   10.9 %     320 rader  Inloggning och säkerhet

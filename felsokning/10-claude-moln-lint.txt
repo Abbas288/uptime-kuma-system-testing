@@ -1,0 +1,163 @@
+
+> uptime-kuma@2.5.13 lint:prod
+> npm run lint:js-prod && npm run lint:style
+
+
+> uptime-kuma@2.5.13 lint:js-prod
+> npm run lint:js
+
+
+> uptime-kuma@2.5.13 lint:js
+> eslint --ext ".js,.vue" --ignore-path .gitignore .
+
+
+/home/claude/e2e/uk/src/components/APIKeyDialog.vue
+  177:1   warning  The selector `.dark` is unused                                              vue-scoped-css/no-unused-selector
+  178:19  warning  The selector `.form-text` is unused                                         vue-scoped-css/no-unused-selector
+  179:19  warning  The selector `p` is unused                                                  vue-scoped-css/no-unused-selector
+  184:1   warning  The selector `.shadow-box` is unused                                        vue-scoped-css/no-unused-selector
+  188:1   warning  The selector `textarea` is unused                                           vue-scoped-css/no-unused-selector
+  192:1   warning  The selector `.dark-calendar::-webkit-calendar-picker-indicator` is unused  vue-scoped-css/no-unused-selector
+  196:1   warning  The selector `.weekday-picker` is unused                                    vue-scoped-css/no-unused-selector
+  206:9   warning  The selector `.form-check-inline` is unused                                 vue-scoped-css/no-unused-selector
+  212:1   warning  The selector `.day-picker` is unused                                        vue-scoped-css/no-unused-selector
+  223:9   warning  The selector `.form-check-inline` is unused                                 vue-scoped-css/no-unused-selector
+
+/home/claude/e2e/uk/src/components/BadgeLinkGeneratorDialog.vue
+  350:1   warning  The selector `.dark` is unused  vue-scoped-css/no-unused-selector
+  352:19  warning  The selector `p` is unused      vue-scoped-css/no-unused-selector
+
+/home/claude/e2e/uk/src/components/DockerHostDialog.vue
+  215:1   warning  The selector `.dark` is unused  vue-scoped-css/no-unused-selector
+  217:19  warning  The selector `p` is unused      vue-scoped-css/no-unused-selector
+
+/home/claude/e2e/uk/src/components/EditMonitorConditionGroup.vue
+  201:5  warning  The selector `.btn-delete-group` is unused  vue-scoped-css/no-unused-selector
+
+/home/claude/e2e/uk/src/components/IncidentHistory.vue
+  143:1  warning  The selector `.dark` is unused  vue-scoped-css/no-unused-selector
+
+/home/claude/e2e/uk/src/components/MaintenanceTime.vue
+  47:1  warning  Missing attribute `scoped`  vue-scoped-css/enforce-style-type
+
+/home/claude/e2e/uk/src/components/MonitorList.vue
+  619:1   warning  The selector `.small-padding` is unused       vue-scoped-css/no-unused-selector
+  717:17  warning  The selector `svg` is unused                  vue-scoped-css/no-unused-selector
+  742:1   warning  The selector `.selection-controls` is unused  vue-scoped-css/no-unused-selector
+  747:5   warning  The selector `.d-flex` is unused              vue-scoped-css/no-unused-selector
+  751:5   warning  The selector `.gap-2` is unused               vue-scoped-css/no-unused-selector
+  820:1   warning  The selector `.tags` is unused                vue-scoped-css/no-unused-selector
+  829:5   warning  The selector `.selection-controls` is unused  vue-scoped-css/no-unused-selector
+
+/home/claude/e2e/uk/src/components/MonitorListFilter.vue
+  287:1  warning  The selector `.simple-status` is unused      vue-scoped-css/no-unused-selector
+  298:1  warning  The selector `.clear-filters-btn` is unused  vue-scoped-css/no-unused-selector
+
+/home/claude/e2e/uk/src/components/MonitorListFilterDropdown.vue
+  48:1  warning  Missing attribute `scoped`  vue-scoped-css/enforce-style-type
+
+/home/claude/e2e/uk/src/components/MonitorSettingDialog.vue
+  168:1   warning  The selector `.dark` is unused  vue-scoped-css/no-unused-selector
+  170:19  warning  The selector `p` is unused      vue-scoped-css/no-unused-selector
+
+/home/claude/e2e/uk/src/components/NotificationDialog.vue
+  543:1  warning  The selector `.dark` is unused  vue-scoped-css/no-unused-selector
+
+/home/claude/e2e/uk/src/components/PingChart.vue
+  598:1  warning  The selector `.form-select` is unused  vue-scoped-css/no-unused-selector
+
+/home/claude/e2e/uk/src/components/ProxyDialog.vue
+  319:1   warning  The selector `.dark` is unused  vue-scoped-css/no-unused-selector
+  321:19  warning  The selector `p` is unused      vue-scoped-css/no-unused-selector
+
+/home/claude/e2e/uk/src/components/PublicGroupList.vue
+  333:1  warning  The selector `.extra-info>div>div:first-child` is unused  vue-scoped-css/no-unused-selector
+  364:1  warning  The selector `.flip-list-move` is unused                  vue-scoped-css/no-unused-selector
+  368:1  warning  The selector `.no-move` is unused                         vue-scoped-css/no-unused-selector
+  403:1  warning  The selector `.mobile` is unused                          vue-scoped-css/no-unused-selector
+  409:1  warning  The selector `.bg-maintenance` is unused                  vue-scoped-css/no-unused-selector
+
+/home/claude/e2e/uk/src/components/RemoteBrowserDialog.vue
+  198:1   warning  The selector `.dark` is unused  vue-scoped-css/no-unused-selector
+  200:19  warning  The selector `p` is unused      vue-scoped-css/no-unused-selector
+
+/home/claude/e2e/uk/src/components/ScreenshotDialog.vue
+  47:1   warning  The selector `.dark` is unused       vue-scoped-css/no-unused-selector
+  48:19  warning  The selector `.form-text` is unused  vue-scoped-css/no-unused-selector
+  49:19  warning  The selector `p` is unused           vue-scoped-css/no-unused-selector
+
+/home/claude/e2e/uk/src/components/TagEditDialog.vue
+  481:1   warning  The selector `.dark` is unused       vue-scoped-css/no-unused-selector
+  482:19  warning  The selector `.form-text` is unused  vue-scoped-css/no-unused-selector
+  483:19  warning  The selector `p` is unused           vue-scoped-css/no-unused-selector
+
+/home/claude/e2e/uk/src/components/TwoFADialog.vue
+  272:1   warning  The selector `.dark` is unused       vue-scoped-css/no-unused-selector
+  273:19  warning  The selector `.form-text` is unused  vue-scoped-css/no-unused-selector
+
+/home/claude/e2e/uk/src/components/Uptime.vue
+  99:1  warning  Missing attribute `scoped`  vue-scoped-css/enforce-style-type
+
+/home/claude/e2e/uk/src/components/notifications/360messenger.vue
+  297:1  warning  The selector `textarea` is unused  vue-scoped-css/no-unused-selector
+
+/home/claude/e2e/uk/src/components/notifications/Onesender.vue
+  87:1  warning  The selector `textarea` is unused  vue-scoped-css/no-unused-selector
+
+/home/claude/e2e/uk/src/components/notifications/Telegram.vue
+  209:1  warning  The selector `textarea` is unused  vue-scoped-css/no-unused-selector
+
+/home/claude/e2e/uk/src/components/settings/Appearance.vue
+  170:1  warning  The selector `.dark` is unused             vue-scoped-css/no-unused-selector
+  171:5  warning  The selector `.list-group-item` is unused  vue-scoped-css/no-unused-selector
+
+/home/claude/e2e/uk/src/components/settings/Notifications.vue
+  286:1  warning  The selector `.dark` is unused  vue-scoped-css/no-unused-selector
+
+/home/claude/e2e/uk/src/components/settings/Proxies.vue
+  45:1  warning  The selector `.dark` is unused  vue-scoped-css/no-unused-selector
+
+/home/claude/e2e/uk/src/layouts/Layout.vue
+  278:5  warning  The selector `a.router-link-exact-active` is unused  vue-scoped-css/no-unused-selector
+
+/home/claude/e2e/uk/src/pages/Details.vue
+   905:9  warning  The selector `a.btn` is unused                  vue-scoped-css/no-unused-selector
+   992:1  warning  The selector `.dark` is unused                  vue-scoped-css/no-unused-selector
+  1023:1  warning  The selector `.tags>div:first-child` is unused  vue-scoped-css/no-unused-selector
+
+/home/claude/e2e/uk/src/pages/EditMaintenance.vue
+  913:1  warning  The selector `.dark-calendar::-webkit-calendar-picker-indicator` is unused  vue-scoped-css/no-unused-selector
+
+/home/claude/e2e/uk/src/pages/List.vue
+  32:1  warning  The selector `.shadow-box` is unused  vue-scoped-css/no-unused-selector
+
+/home/claude/e2e/uk/src/pages/ManageStatusPage.vue
+  113:1  warning  The selector `.item.active` is unused  vue-scoped-css/no-unused-selector
+  171:1  warning  The selector `.dark` is unused         vue-scoped-css/no-unused-selector
+  172:5  warning  The selector `.item.active` is unused  vue-scoped-css/no-unused-selector
+
+/home/claude/e2e/uk/src/pages/NotFound.vue
+   96:1  warning  The selector `.dark` is unused        vue-scoped-css/no-unused-selector
+  106:5  warning  The selector `.bottom-nav` is unused  vue-scoped-css/no-unused-selector
+
+/home/claude/e2e/uk/src/pages/StatusPage.vue
+  1671:1  warning  The selector `.maintenance-bg-info` is unused  vue-scoped-css/no-unused-selector
+  1675:1  warning  The selector `.maintenance-icon` is unused     vue-scoped-css/no-unused-selector
+  1689:1  warning  The selector `.mobile` is unused               vue-scoped-css/no-unused-selector
+  1699:1  warning  The selector `.dark` is unused                 vue-scoped-css/no-unused-selector
+
+/home/claude/e2e/uk/test/backend-test/monitors/test-oracledb.js
+  38:1  warning  Missing JSDoc @returns description  jsdoc/require-returns-description
+
+✖ 72 problems (0 errors, 72 warnings)
+
+
+> uptime-kuma@2.5.13 lint:style
+> stylelint "**/*.{vue,css,scss}" --ignore-path .gitignore
+
+
+Deprecation warnings:
+ - The "function-whitespace-after" rule is deprecated.
+ - The "media-feature-range-operator-space-after" rule is deprecated.
+ - The "media-feature-range-operator-space-before" rule is deprecated.
+

@@ -1,0 +1,194 @@
+Felsökning av Uptime Kuma 2.5.13 – Claudes kodanalys av tester, notistjänster och CI
+Datum: 2026-12-10 till 2026-12-12
+Körd i en ren klon av louislam/uptime-kuma på tag 2.5.13 (commit 949f45d0) i Claudes molnmiljö
+
+==== Notistjänster: hur många finns och vilka har tester? ====
+$ ls server/notification-providers/*.js | grep -v notification-provider.js | wc -l
+108
+
+$ ls test/backend-test/notification-providers/
+mock-webhook.js
+test-apprise-args.js
+test-apprise.js
+test-notification-provider.js
+test-ntlm.js
+
+$ grep -rln "type: \"webhook\"\|mock-webhook" test/backend-test/*.js
+test/backend-test/test-domain.js
+
+$ grep -rln "isImportantForNotification\|isImportantBeat" test/ || echo "(inga träffar: logiken för när en notis skickas saknar test)"
+(inga träffar: logiken för när en notis skickas saknar test)
+
+==== Notistjänster i 3.0 (master) ====
+$ git ls-tree --name-only origin/master test/backend-test/notification-providers/
+test/backend-test/notification-providers/mock-webhook.js
+test/backend-test/notification-providers/test-apprise.js
+test/backend-test/notification-providers/test-indigo.js
+test/backend-test/notification-providers/test-kwtsms.js
+test/backend-test/notification-providers/test-microsoft-graph.js
+test/backend-test/notification-providers/test-notification-provider.js
+test/backend-test/notification-providers/test-ntlm.js
+test/backend-test/notification-providers/test-serverchan.js
+test/backend-test/notification-providers/test-signl4.js
+test/backend-test/notification-providers/test-smsmanager.js
+test/backend-test/notification-providers/test-smtp.js
+test/backend-test/notification-providers/test-trigv.js
+
+$ git ls-tree --name-only origin/master server/notification-providers/ | wc -l
+114
+
+==== Varför hoppas Apprise-testerna över? ====
+$ sed -n 9,13p test/backend-test/notification-providers/test-apprise.js
+const Apprise = require("../../../server/notification-providers/apprise");
+
+const skip = commandExists.sync("apprise") ? false : "apprise CLI is not installed";
+
+describe("Apprise notification provider", { skip }, () => {
+
+$ grep -rn -i apprise .github/workflows/ || echo "(inga träffar: CI installerar inte Apprise, så testerna hoppas troligen över där också)"
+(inga träffar: CI installerar inte Apprise, så testerna hoppas troligen över där också)
+
+==== Varför hoppas ett test över på Windows? ====
+$ sed -n 50,57p test/backend-test/test-system-service.js
+    test(
+        "check() returns UP for a running service",
+        {
+            // Disabled on Windows, because it looks like (not sure) Powershell takes too long to cold start on GitHub CI, for unknown reason
+            // TODO: Feel free to investigate if you want to
+            skip: process.platform === "win32",
+        },
+        async () => {
+
+==== Varför är domäntestet grönt trots fel datum? ====
+$ sed -n 35,39p test/backend-test/test-domain.js
+    test("getExpiryDate() returns correct expiry date for .wiki domain with no A record", async () => {
+        await retryExternalService(async () => {
+            const d = DomainExpiry.createByName("google.wiki");
+            assert.deepEqual(await d.getExpiryDate(), new Date("2026-11-26T23:59:59.000Z"));
+        });
+
+$ sed -n 10,32p test/backend-test/test-util.js
+ * @param {Function} testFn - Async function to retry
+ * @param {number} maxAttempts - Maximum number of retry attempts (default: 5)
+ * @returns {Promise<void>}
+ */
+async function retryExternalService(testFn, maxAttempts = 5) {
+    console.warn(`[WARN] It is better to reimplement the test to avoid relying on external services.`);
+
+    let lastError;
+    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+        try {
+            await testFn();
+            return; // Success, exit retry loop
+        } catch (error) {
+            lastError = error;
+            // Wait a bit before retrying with exponential backoff
+            if (attempt < maxAttempts) {
+                await new Promise((resolve) => setTimeout(resolve, 500 * 2 ** (attempt - 1)));
+            }
+        }
+    }
+    // If all retries failed, log warning instead of failing the test
+    console.warn(`[WARN] External service test failed after ${maxAttempts} attempts: ${lastError.message}`);
+}
+
+==== Varför avbröts push-monitor efter en avbruten körning? ====
+$ grep -n "testDb\|before(\|after(\|user.username" test/backend-test/test-push-monitor.js | head -12
+20:const testDb = new TestDB("./data/test-push-monitor");
+134:    before(async () => {
+135:        await testDb.create();
+144:        user.username = "push-monitor-test";
+159:    after(async () => {
+163:        await testDb.destroy();
+
+$ cat test/mock-testdb.js
+const { sync: rimrafSync } = require("rimraf");
+const Database = require("../server/database");
+
+class TestDB {
+    dataDir;
+
+    constructor(dir = "./data/test") {
+        this.dataDir = dir;
+    }
+
+    async create() {
+        Database.initDataDir({ "data-dir": this.dataDir });
+        Database.dbConfig = {
+            type: "sqlite",
+        };
+        Database.writeDBConfig(Database.dbConfig);
+        await Database.connect(true);
+        await Database.patch();
+    }
+
+    async destroy() {
+        await Database.close();
+        this.dataDir && rimrafSync(this.dataDir);
+    }
+}
+
+module.exports = TestDB;
+
+==== CI: vilka operativsystem och Node-versioner? ====
+$ grep -n -A10 "matrix:" .github/workflows/auto-test.yml | head -30
+21:      matrix:
+22-        os: [macos-latest, ubuntu-22.04, windows-latest, ubuntu-22.04-arm]
+23-        # See supported Node.js release schedule at https://nodejs.org/en/about/releases/
+24-        node: [20, 24]
+25-        # Also test non-LTS, but only on Ubuntu.
+26-        include:
+27-          - os: ubuntu-22.04
+28-            node: 25
+29-
+30-    steps:
+31-      - run: git config --global core.autocrlf false # Mainly for Windows
+--
+73:      matrix:
+74-        node: [20, 22]
+75-        # See supported Node.js release schedule at https://nodejs.org/en/about/releases/
+76-
+77-    steps:
+78-      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6.0.1
+79-        with: { persist-credentials: false }
+80-
+81-      - name: Set up QEMU
+82-        uses: docker/setup-qemu-action@c7c53464625b32c7a7e944ae62b3e17d2b600130 # v3.7.0
+83-        with:
+
+$ grep -n "runs-on" .github/workflows/auto-test.yml
+15:    runs-on: ${{ matrix.os }}
+68:    runs-on: ubuntu-latest
+98:    runs-on: ubuntu-latest
+123:    runs-on: ubuntu-22.04-arm
+
+==== Ska man bygga före testerna? ====
+$ sed -n 409,417p CONTRIBUTING.md
+## Unit Test
+
+To run unit tests, use the following command:
+
+```bash
+npm run build
+npm test
+```
+
+
+==== Hur testas notistjänster enligt CONTRIBUTING? ====
+$ sed -n 136,150p CONTRIBUTING.md
+    step, we would love to hear about it ^^_
+
+  Offering notifications is close to the core of what we are as an uptime
+  monitor. Therefore, making sure that they work is also really important.
+  Because testing notification providers is quite time intensive, we mostly
+  offload this onto the person contributing a notification provider.
+
+  To make sure you have tested the notification provider, please include
+  screenshots of the following events in the pull-request description:
+  - `UP`/`DOWN`
+  - Certificate Expiry via <https://expired.badssl.com/>
+  - Domain Expiry via <https://google.com/> and a larger time set
+  - Testing (the test button on the notification provider setup page)
+
+  <br/>
+

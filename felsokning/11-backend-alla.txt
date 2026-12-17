@@ -1,0 +1,472 @@
+npm warn Unknown project config "min-release-age". This will stop working in the next major version of npm.
+▶ Server Utilities
+  ✔ SQL_DATETIME_FORMAT constant matches MariaDB/MySQL format (0.4065ms)
+  ✔ SQL_DATETIME_FORMAT produces valid SQL datetime string (1.8867ms)
+✔ Server Utilities (2.9615ms)
+[WARN] It is better to reimplement the test to avoid relying on external services.
+▶ Check Translations
+  ✔ should not have missing translation keys (610.0801ms)
+  ✔ en.json translations must not change placeholder parameters (77.0495ms)
+✔ Check Translations (687.7468ms)
+▶ Expression Evaluator
+  ✔ evaluateExpression() returns true when condition matches and false otherwise (0.4886ms)
+  ✔ evaluateExpressionGroup() with AND logic requires all conditions to be true (0.7336ms)
+  ✔ evaluateExpressionGroup() with OR logic requires at least one condition to be true (0.1233ms)
+  ✔ evaluateExpressionGroup() evaluates nested groups correctly (0.1018ms)
+✔ Expression Evaluator (2.0991ms)
+✔ Test ConditionExpressionGroup.fromMonitor (0.593ms)
+▶ Expression Operators
+  ✔ StringEqualsOperator returns true for identical strings and false otherwise (1.7481ms)
+  ✔ StringNotEqualsOperator returns true for different strings and false for identical strings (0.1389ms)
+  ✔ ContainsOperator returns true when scalar contains substring (0.2798ms)
+  ✔ ContainsOperator returns true when array contains element (0.164ms)
+  ✔ NotContainsOperator returns true when scalar does not contain substring (0.1817ms)
+  ✔ NotContainsOperator returns true when array does not contain element (0.208ms)
+  ✔ StartsWithOperator returns true when string starts with prefix (0.1933ms)
+  ✔ NotStartsWithOperator returns true when string does not start with prefix (0.2157ms)
+  ✔ EndsWithOperator returns true when string ends with suffix (0.1247ms)
+  ✔ NotEndsWithOperator returns true when string does not end with suffix (0.1871ms)
+  ✔ NumberEqualsOperator returns true for equal numbers with type coercion (0.1173ms)
+  ✔ NumberNotEqualsOperator returns true for different numbers (0.1534ms)
+  ✔ LessThanOperator returns true when first number is less than second (0.2019ms)
+  ✔ GreaterThanOperator returns true when first number is greater than second (0.136ms)
+  ✔ LessThanOrEqualToOperator returns true when first number is less than or equal to second (0.1332ms)
+  ✔ GreaterThanOrEqualToOperator returns true when first number is greater than or equal to second (0.1947ms)
+✔ Expression Operators (5.9827ms)
+▶ GameDig Monitor
+  ✔ check() sets status to UP when Gamedig.query returns valid server response (1.1973ms)
+  ✔ check() passes hostname directly to GameDig when hostname is not an IP (0.262ms)
+  ✔ check() passes IPv4 address directly to GameDig (0.2105ms)
+  ✔ check() passes IPv6 address directly to GameDig (0.2279ms)
+  ✔ check() passes correct parameters to Gamedig.query (0.2265ms)
+  ✔ check() converts gamedigGivenPortOnly to boolean when value is truthy non-boolean (0.2227ms)
+  ✔ check() rejects when game server is unreachable (2008.6846ms)
+✔ GameDig Monitor (2012.3601ms)
+▶ GrpcKeywordMonitorType
+  ✔ check() sets status to UP when keyword is found in response (56.1674ms)
+  ✔ check() rejects when keyword is not found in response (12.3217ms)
+  ✔ check() rejects when inverted keyword is present in response (9.897ms)
+  ✔ check() sets status to UP when inverted keyword is not present in response (13.5841ms)
+  ✔ check() rejects when gRPC server is unreachable (5.1245ms)
+  ✔ check() truncates long response messages in error output (12.6809ms)
+✔ GrpcKeywordMonitorType (111.1657ms)
+{"level":"WARN","timestamp":"2026-12-11T13:23:24.612Z","logger":"kafkajs","message":"KafkaJS v2.0.0 switched default partitioner. To retain the same partitioning behavior as in previous versions, create the producer with the option \"createPartitioner: Partitioners.LegacyPartitioner\". See the migration guide at https://kafka.js.org/docs/migration-guide-v2.0.0#producer-new-default-partitioner for details. Silence this warning by setting the environment variable \"KAFKAJS_NO_PARTITIONER_WARNING=1\""}
+{"level":"ERROR","timestamp":"2026-12-11T13:23:24.630Z","logger":"kafkajs","message":"[Connection] Connection error: ","broker":"localhost:19092","clientId":"Uptime-Kuma","stack":"AggregateError [ECONNREFUSED]: \n    at internalConnectMultiple (node:net:1430:18)\n    at afterConnectMultiple (node:net:2099:7)"}
+{"level":"ERROR","timestamp":"2026-12-11T13:23:24.631Z","logger":"kafkajs","message":"[BrokerPool] Failed to connect to seed broker, trying another broker from the list: Connection error: ","retryCount":0,"retryTime":344}
+▶ Kafka Producer
+  ✔ rejects when broker is not reachable (20.8479ms)
+✔ Kafka Producer (21.5305ms)
+▶ MqttMonitorType
+  ✔ check() sets status to UP when keyword is found in message (type=default) (5264.5343ms)
+  ✔ check() sets status to UP when keyword is found in nested topic (4369.1807ms)
+  ✔ check() sets status to UP when keyword is found in nested topic with special characters (6012.3396ms)
+  ✔ check() sets status to UP when keyword is found using # wildcard (5389.314ms)
+  ✔ check() sets status to UP when keyword is found using + wildcard (3516.9173ms)
+  ✔ check() sets status to UP when keyword is found using + and # wildcards (4276.3584ms)
+  ✔ check() rejects with timeout when topic does not match (19877.6369ms)
+  ✔ check() rejects with timeout when # wildcard is not last character (19453.3449ms)
+  ✔ check() rejects with timeout when + wildcard topic does not match (18992.1993ms)
+  ✔ check() sets status to UP when keyword is found in message (type=keyword) (2676.1557ms)
+  ✔ check() rejects when keyword is not found in message (type=default) (2419.2855ms)
+  ✔ check() rejects when keyword is not found in message (type=keyword) (2339.3571ms)
+  ✔ check() sets status to UP when json-query finds expected value (2479.4976ms)
+  ✔ check() rejects when json-query path returns undefined (2455.2544ms)
+  ✔ check() rejects when json-query value does not match expected value (2400.916ms)
+  ✔ check() sets status to UP when message condition matches (contains) (3642.3359ms)
+  ✔ check() sets status to UP when topic condition matches (equals) (4372.6611ms)
+  ✔ check() rejects when message condition does not match (4324.2853ms)
+  ✔ check() sets status to UP with multiple conditions (AND) (3011.7061ms)
+✔ MqttMonitorType (29892.7918ms)
+▶ MSSQL Monitor
+  ✔ check() sets status to UP when MSSQL server is reachable (24474.3138ms)
+  ✔ check() rejects when MSSQL server is not reachable (3.4385ms)
+  ✔ check() sets status to UP when custom query returns single value (15917.7654ms)
+  ✔ check() sets status to UP when custom query result meets condition (10815.1471ms)
+  ✔ check() rejects when custom query result does not meet condition (10619.2077ms)
+  ✔ check() rejects when query returns no results with conditions (9337.4602ms)
+  ✔ check() rejects when query returns multiple rows with conditions (6367.528ms)
+  ✔ check() rejects when query returns multiple columns with conditions (6155.2164ms)
+✔ MSSQL Monitor (83691.4821ms)
+▶ MySQL/MariaDB Monitor
+  ✔ check() sets status to UP when MariaDB server is reachable (14489.5229ms)
+  ✔ check() rejects when MariaDB server is not reachable (2.2088ms)
+  ✔ check() sets status to UP when custom query result meets condition (10124.7027ms)
+  ✔ check() rejects when custom query result does not meet condition (11137.2733ms)
+✔ MySQL/MariaDB Monitor (35754.8567ms)
+▶ Oracle Database Monitor
+  ✔ check() sets status to UP when Oracle server is reachable (92.7911ms)
+  ✔ check() rejects when Oracle server is not reachable (4.5534ms)
+  ✔ check() sets status to UP when custom query returns single value (28.2457ms)
+  ✔ check() sets status to UP when custom query result meets condition (27.5278ms)
+  ✔ check() rejects when custom query result does not meet condition (26.7972ms)
+  ✔ check() rejects when query returns no results with conditions (28.1541ms)
+  ✔ check() rejects when query returns multiple rows with conditions (28.8512ms)
+  ✔ check() rejects when query returns multiple columns with conditions (27.6791ms)
+✔ Oracle Database Monitor (32320.8726ms)
+▶ Postgres Single Node
+  ✔ check() sets status to UP when Postgres server is reachable (9295.5386ms)
+  ✔ check() rejects when Postgres server is not reachable (1.1016ms)
+✔ Postgres Single Node (9297.6753ms)
+▶ RabbitMQ Single Node
+  ✔ check() sets status to UP when RabbitMQ server is reachable (13426.7656ms)
+[36m2026-12-11T14:23:38+01:00[0m [[38;5;117mRABBITMQ[0m] [33mWARN:[0m Node 1: 
+  ✔ check() rejects when RabbitMQ server is not reachable (3.7342ms)
+  ✔ checkSingleNode() succeeds when node is healthy (9094.9011ms)
+[36m2026-12-11T14:23:47+01:00[0m [[38;5;117mRABBITMQ[0m] [33mWARN:[0m Node 1: Node 1 connection failed
+[36m2026-12-11T14:23:47+01:00[0m [[38;5;117mRABBITMQ[0m] [33mWARN:[0m Node 1: Connection failed to node 1
+[36m2026-12-11T14:23:47+01:00[0m [[38;5;117mRABBITMQ[0m] [33mWARN:[0m Node 2: Connection failed to node 2
+[36m2026-12-11T14:23:47+01:00[0m [[38;5;117mRABBITMQ[0m] [33mWARN:[0m Node 3: Connection failed to node 3
+[36m2026-12-11T14:23:47+01:00[0m [[38;5;117mRABBITMQ[0m] [33mWARN:[0m Node 1: Failed: http://node1:15672
+[36m2026-12-11T14:23:47+01:00[0m [[38;5;117mRABBITMQ[0m] [33mWARN:[0m Node 2: Failed: http://node2:15672
+[36m2026-12-11T14:23:47+01:00[0m [[38;5;117mRABBITMQ[0m] [33mWARN:[0m Node 3: Failed: http://node3:15672
+[36m2026-12-11T14:23:47+01:00[0m [[38;5;117mRABBITMQ[0m] [33mWARN:[0m Node 4: Failed: http://node4:15672
+  ✔ checkSingleNode() throws error when node is unreachable (1.4872ms)
+✔ RabbitMQ Single Node (22527.7979ms)
+▶ RabbitMQ Multi-Node (Mocked)
+  ✔ check() succeeds when first node is healthy (0.2081ms)
+  ✔ check() succeeds when second node is healthy after first fails (0.287ms)
+  ✔ check() fails with consolidated error when all nodes are down (0.4118ms)
+  ✔ check() fails when no nodes are configured (0.124ms)
+  ✔ check() tries all nodes before failing (0.3769ms)
+✔ RabbitMQ Multi-Node (Mocked) (1.6548ms)
+▶ SFTP Monitor
+  ✔ check() sets status to UP with correct password (42.7446ms)
+  ✔ check() sets status to UP with correct SSH private key (18.7988ms)
+  ✔ check() sets status to UP when sftpPath exists on server (14.3784ms)
+  ✔ check() throws when connection is refused (server offline) (3.1994ms)
+Global close listener: close event raised
+  ✔ check() throws when password is wrong (11.3322ms)
+  ✔ check() throws when private key is missing for privateKey auth (2.433ms)
+Global end listener: end event raised
+Global close listener: close event raised
+  ✔ check() throws when sftpPath does not exist on server (11.3872ms)
+  ✔ check() throws when private key content is invalid (1.8222ms)
+✔ SFTP Monitor (109.6175ms)
+▶ SFTP Monitor (real OpenSSH server)
+  ✔ check() sets status to UP with correct password (366.357ms)
+  ✔ check() sets status to UP with correct RSA private key (416.2225ms)
+  ✔ check() sets status to UP with passphrase-protected private key (561.7269ms)
+  ✔ check() throws when passphrase is missing for an encrypted private key (0.6481ms)
+  ✔ check() throws when passphrase is wrong (141.4354ms)
+  ✔ check() records heartbeat.ping as the connection latency (362.5563ms)
+  ✔ check() sets status to UP when sftpPath exists on server (407.802ms)
+  ✔ check() throws when sftpPath does not exist on server (391.6439ms)
+  ✔ check() throws when password is wrong (213.2317ms)
+Global end listener: end event raised
+Global close listener: close event raised
+✔ SFTP Monitor (real OpenSSH server) (6417.4431ms)
+▶ Steam Monitor
+  ✔ resolveSteamHostname() returns IP addresses without DNS lookup (3.5083ms)
+  ✔ buildServerFilter() resolves hostnames before building the Steam API addr filter (1.8675ms)
+  ✔ resolveSteamHostname() prefers IPv4 addresses returned by DNS lookup (0.2341ms)
+  ✔ check() uses the resolved IP address in the Steam API filter (0.4277ms)
+  ✔ check() does not resolve hostnames when the Steam API key is missing (0.4465ms)
+✔ Steam Monitor (7.6452ms)
+▶ TCP Monitor
+  ✔ check() sets status to UP when TCP server is reachable (23.8398ms)
+  ✔ check() rejects with connection failed when TCP server is not running (3.497ms)
+  ✔ check() treats a legacy TLS port monitor as a plain TCP check (2.5241ms)
+✔ TCP Monitor (31.0682ms)
+▶ WebSocket Monitor
+  ✔ check() rejects with unexpected server response when connecting to non-WebSocket server (35.1909ms)
+  ✔ check() sets status to UP when connecting to WebSocket server (6.8694ms)
+  ✔ check() sets status to UP when connecting to insecure WebSocket server (3.5867ms)
+  ✔ check() rejects when status code does not match expected value (3.8297ms)
+  ✔ check() rejects when expected status code is empty (3.6036ms)
+  ✔ check() rejects when Sec-WebSocket-Accept header is invalid (3.8767ms)
+  ✔ check() sets status to UP when ignoring invalid Sec-WebSocket-Accept header (2.4969ms)
+  ✔ check() sets status to UP for compliant WebSocket server when ignoring Sec-WebSocket-Accept (2.8408ms)
+  ✔ check() rejects non-WebSocket server even when ignoring Sec-WebSocket-Accept (3.5013ms)
+  ✔ check() rejects when server does not support requested subprotocol (2.5115ms)
+  ✔ check() rejects when multiple subprotocols contain invalid characters (1.4469ms)
+  ✔ check() sets status to UP when subprotocol with multiple spaces is accepted (3.9757ms)
+  ✔ check() sets status to UP when server supports requested subprotocol (4.0826ms)
+  ✔ buildWsOptions() includes custom headers (0.2676ms)
+  ✔ buildWsOptions() ignores invalid custom headers JSON (0.1586ms)
+  ✔ buildWsOptions() authentication header overrides custom Authorization header (0.1729ms)
+✔ WebSocket Monitor (80.3962ms)
+✔ test\backend-test\notification-providers\mock-webhook.js (230.0544ms)
+▶ Apprise notification provider arguments
+  ✔ send() puts the URL after -- so it cannot be parsed as a CLI flag (2.0171ms)
+  ✔ send() keeps the URL as the only positional argument (0.2202ms)
+✔ Apprise notification provider arguments (3.4894ms)
+▶ Apprise notification provider
+  ✔ send() delivers the title and message to a Custom JSON endpoint (1144.3507ms)
+  ✔ send() rejects when the endpoint cannot be reached (2973.8332ms)
+  ✔ send() does not let a URL be executed as an apprise flag (470.9673ms)
+✔ Apprise notification provider (4590.4013ms)
+▶ NotificationProvider.throwGeneralAxiosError()
+  ✔ expands AggregateError causes (1.2785ms)
+  ✔ expands AggregateError wrapped in error.cause (0.4983ms)
+✔ NotificationProvider.throwGeneralAxiosError() (4.3886ms)
+▶ createPseudoRandomValue()
+  ✔ returns a hexadecimal string with the requested length (2.1076ms)
+  ✔ returns unique values across multiple calls with the same length (0.3467ms)
+✔ createPseudoRandomValue() (3.9426ms)
+▶ Certificate Hostname Validation
+  ✔ checkCertificateHostname() returns true when certificate matches hostname (0.8799ms)
+  ✔ checkCertificateHostname() returns false when certificate does not match hostname (0.3107ms)
+✔ Certificate Hostname Validation (2.04ms)
+▶ DockerHost.testDockerHost
+  ✔ should return the number of containers for a Docker socket (1.2478ms)
+  ✔ should return zero when the Docker host has no containers (0.2646ms)
+  ✔ should normalize a TCP Docker URL and return the container count (0.6359ms)
+  ✔ should reject an invalid Docker response (0.6844ms)
+  ✔ should reject response without ImageID (0.2525ms)
+  ✔ should convert connection timeouts into a descriptive error (0.2772ms)
+  ✔ should propagate other connection errors (0.2139ms)
+✔ DockerHost.testDockerHost (4.4123ms)
+▶ Server Utilities
+  ✔ SQL_DATETIME_FORMAT constant matches MariaDB/MySQL format (0.432ms)
+  ✔ SQL_DATETIME_FORMAT produces valid SQL datetime string (1.3705ms)
+✔ Server Utilities (2.4236ms)
+[WARN] It is better to reimplement the test to avoid relying on external services.
+[36m2026-12-11T14:23:28+01:00[0m [[35mRDAP[0m] [36mINFO:[0m Updating RDAP DNS data from IANA...
+[36m2026-12-11T14:23:28+01:00[0m [[35mRDAP[0m] [36mINFO:[0m RDAP DNS data updated successfully. Number of services: 594
+[WARN] External service test failed after 5 attempts: Expected values to be loosely deep-equal:
+
+2027-11-26T23:59:59.000Z
+
+should loosely deep-equal
+
+2026-11-26T23:59:59.000Z
+[WARN] It is better to reimplement the test to avoid relying on external services.
+[WARN] It is better to reimplement the test to avoid relying on external services.
+▶ Domain Expiry
+  ✔ getExpiryDate() returns correct expiry date for .wiki domain with no A record (8977.6885ms)
+  ▶ checkSupport()
+    ✔ allows and correctly parses http monitor with valid domain (0.5356ms)
+    ▶ Target Validation
+      ✔ throws error for empty string target (0.3636ms)
+      ✔ throws error for undefined target (0.0984ms)
+      ✔ throws error for null target (0.0985ms)
+    ✔ Target Validation (0.7045ms)
+    ▶ Domain Parsing
+      ✔ throws error for non-ICANN TLD (e.g. .local) (0.1411ms)
+    ✔ Domain Parsing (0.2069ms)
+    ▶ Edge Cases & RDAP Support
+      ✔ handles subdomain correctly (0.1897ms)
+      ✔ supports multi-level public suffix via RDAP fallback (e.g. com.br) (0.1987ms)
+      ✔ handles complex subdomain correctly (0.1703ms)
+      ✔ handles URL with port correctly (0.1014ms)
+      ✔ handles URL with query parameters correctly (0.0887ms)
+    ✔ Edge Cases & RDAP Support (1.2398ms)
+  ✔ checkSupport() (2.8928ms)
+[WARN] It is better to reimplement the test to avoid relying on external services.
+  ✔ findByDomainNameOrCreate() retrieves expiration date for .com domain from RDAP (86.4265ms)
+  ✔ checkExpiry() caches expiration date in database (90.226ms)
+[36m2026-12-11T14:23:37+01:00[0m [[38;5;208mDOMAIN_EXPIRY[0m] [33mWARN:[0m No valid expiry date passed to sendNotifications for test-null.com (expiry: null), skipping notification
+[36m2026-12-11T14:23:37+01:00[0m [[38;5;208mDOMAIN_EXPIRY[0m] [33mWARN:[0m No valid expiry date passed to sendNotifications for test-undefined.com (expiry: undefined), skipping notification
+  ✔ sendNotifications() triggers notification for expiring domain (24.3149ms)
+  ✔ sendNotifications() handles domain with null expiry without sending NaN (1.3378ms)
+  ✔ sendNotifications() handles domain with undefined expiry without sending NaN (0.8326ms)
+✔ Domain Expiry (13985.842ms)
+▶ GlobalpingMonitorType
+  ▶ ping
+    ✔ should handle successful ping (2.0317ms)
+    ✔ should handle failed ping with status failed (0.6921ms)
+    ✔ should handle API error on create measurement (0.3621ms)
+    ✔ should handle API error on await measurement (0.3241ms)
+    ✔ should retry create measurement on status 500 (0.3454ms)
+  ✔ ping (4.6527ms)
+  ▶ http
+    ✔ should handle successful HTTP request (1.1552ms)
+    ✔ should handle failed HTTP request (0.3683ms)
+    ✔ should handle API error on create measurement (0.2695ms)
+    ✔ should handle API error on await measurement (0.3221ms)
+    ✔ should handle invalid status code (0.3729ms)
+    ✔ should handle keyword check (keyword present) (0.2656ms)
+    ✔ should handle keyword check (keyword not present) (0.3741ms)
+    ✔ should handle inverted keyword check (0.1778ms)
+    ✔ should handle JSON query check (valid) (12.8431ms)
+    ✔ should handle JSON query check (invalid) (5.1781ms)
+    ✔ should retry create measurement on status 500 (0.4839ms)
+  ✔ http (22.4018ms)
+  ▶ dns
+    ✔ should handle successful dns (0.7962ms)
+    ✔ should handle failed dns with status failed (0.3087ms)
+    ✔ should handle API error on create measurement (0.4709ms)
+    ✔ should handle API error on await measurement (0.3609ms)
+    ✔ should handle regex matched (0.6412ms)
+    ✔ should handle regex not matched (0.3535ms)
+    ✔ should retry create measurement on status 500 (0.3318ms)
+  ✔ dns (3.6983ms)
+  ▶ helper methods
+    ✔ formatProbeLocation should format location correctly (0.3242ms)
+    ✔ formatProbeLocation should handle missing state (0.1098ms)
+    ✔ formatResponse should combine location and text (0.0857ms)
+    ✔ formatApiError should format error with params (0.11ms)
+    ✔ formatApiError should format error without params (0.2272ms)
+    ✔ formatTooManyRequestsError with API token (0.1953ms)
+    ✔ formatTooManyRequestsError without API token (0.4723ms)
+    ✔ getBasicAuthHeader should return empty for non-basic auth (0.1936ms)
+    ✔ getBasicAuthHeader should return Authorization header (0.1672ms)
+  ✔ helper methods (2.4636ms)
+✔ GlobalpingMonitorType (33.8133ms)
+▶ jsonataSandbox
+  ✔ evaluates data queries (14.4441ms)
+  ✔ keeps functions, lambdas and transforms (6.7631ms)
+  ✔ payloads escape in plain jsonata (8.1637ms)
+  ℹ payloads no longer escape on this jsonata version; the sandbox assertions still apply
+  ✔ blocks the escapes (13.1688ms)
+  ✔ stops runaway expressions (1002.5242ms)
+  ✔ evaluateJsonQuery uses the sandbox (5.7916ms)
+✔ jsonataSandbox (1052.2068ms)
+[36m2026-12-11T14:23:25+01:00[0m [[38;5;208mMARIADB[0m] [36mINFO:[0m Creating basic tables for MariaDB
+[36m2026-12-11T14:23:25+01:00[0m [[38;5;208mMARIADB[0m] [36mINFO:[0m Created basic tables for MariaDB
+▶ Database Migration
+  ✔ SQLite migrations run successfully from fresh database (1019.6417ms)
+[36m2026-12-11T14:23:42+01:00[0m [[38;5;208mMARIADB[0m] [36mINFO:[0m Creating basic tables for MariaDB
+[36m2026-12-11T14:23:48+01:00[0m [[38;5;208mMARIADB[0m] [36mINFO:[0m Created basic tables for MariaDB
+[33mTransaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)[39m
+  ✔ MariaDB migrations run successfully from fresh database (31749.1591ms)
+[36m2026-12-11T14:24:14+01:00[0m [[38;5;208mMARIADB[0m] [36mINFO:[0m Creating basic tables for MariaDB
+[36m2026-12-11T14:24:24+01:00[0m [[38;5;208mMARIADB[0m] [36mINFO:[0m Created basic tables for MariaDB
+[33mTransaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)[39m
+  ✔ MySQL migrations run successfully from fresh database (39223.8667ms)
+✔ Database Migration (71994.1731ms)
+▶ Monitor response saving
+  ✔ getSaveResponse and getSaveErrorResponse parse booleans (0.6433ms)
+  ✔ saveResponseData stores and truncates response (7.071ms)
+  ✔ saveResponseData stringifies objects (2.1554ms)
+✔ Monitor response saving (12.0778ms)
+▶ Monitor timeout fallback
+  ✔ treats the fallback timeout as seconds, not milliseconds (57.841ms)
+✔ Monitor timeout fallback (2936.3864ms)
+▶ NTPMonitorType
+  ✔ createNTPPacket() returns a 48-byte buffer with correct header (2.0301ms)
+  ✔ readNTPTimestamp() correctly converts NTP timestamp to milliseconds (0.2771ms)
+  ✔ parseNTPResponse() extracts correct fields from a valid packet (0.3791ms)
+  ✔ parseNTPResponse() parses ASCII refid for stratum 1 (0.2368ms)
+  ✔ parseNTPResponse() rejects packets shorter than 48 bytes (0.4451ms)
+  ✔ check() throws for stratum 16 (unsynchronized) (1.2049ms)
+  ✔ check() throws when stratum exceeds threshold (0.3043ms)
+  ✔ check() throws when offset exceeds threshold (0.2863ms)
+  ✔ check() throws when dispersion exceeds threshold (0.2902ms)
+  ✔ check() sets heartbeat UP when all thresholds pass (0.3372ms)
+  ✔ queryNTP() can reach a public NTP server (22.2409ms)
+✔ NTPMonitorType (29.7151ms)
+▶ PingChart pushDatapoint filtering
+  ✔ avgPing of 0 should be rendered, not filtered out (#7143) (2.8035ms)
+  ✔ avgPing of 1 should be rendered (0.2602ms)
+  ✔ avgPing of null should be filtered out (0.1574ms)
+  ✔ avgPing of undefined should be filtered out (0.1463ms)
+  ✔ datapoint with no up counts should be filtered out (0.9992ms)
+  ✔ normal ping value with up count should be rendered (0.1942ms)
+✔ PingChart pushDatapoint filtering (5.9717ms)
+▶ PM2MonitorType
+  ✔ check() returns UP for an online PM2 process (9.4709ms)
+  ✔ check() matches PM2 process by name when pm_id changes (5.2134ms)
+  ✔ check() returns DOWN for a stopped PM2 process (5.1677ms)
+✔ PM2MonitorType (21.1443ms)
+▶ Push monitor
+  ✔ stores the first DOWN heartbeat as PENDING with retries = 1 (41.1694ms)
+  ✔ stores the first UP heartbeat with retries = 0 (13.4145ms)
+  ✔ counts retries up to maxretries while the monitor times out (25.7398ms)
+  ✔ resets retries to 0 on an UP heartbeat after the monitor timed out (13.3503ms)
+  ✔ resets retries to 0 on an UP heartbeat after the monitor went DOWN (11.4467ms)
+  ✔ restarts the retry counter at 1 on the first failing push after UP (17.6723ms)
+  ✔ treats a DOWN push as UP on an upside-down monitor and resets retries (10.4633ms)
+  ✔ counts downCount and resends after resendInterval while DOWN (17.5718ms)
+  ✔ a monitor beat stored during the push request does not cancel the retry reset (5143.7672ms)
+✔ Push monitor (8207.3827ms)
+▶ RadiusMonitorType
+  ✔ radius() resolves with code Access-Challenge when server responds with Access-Challenge (26.8223ms)
+  ✔ radius() rejects when server responds with Access-Reject (5.6492ms)
+  ✔ radius() resolves with code Access-Accept when server responds with Access-Accept (2.9025ms)
+✔ RadiusMonitorType (36.8393ms)
+﹣ Reset password with Embedded MariaDB (0.368ms) # SKIP
+▶ Reset password
+  ✔ resets the password on SQLite (3894.7111ms)
+[36m2026-12-11T14:23:59+01:00[0m [[38;5;208mMARIADB[0m] [36mINFO:[0m Creating basic tables for MariaDB
+[36m2026-12-11T14:24:09+01:00[0m [[38;5;208mMARIADB[0m] [36mINFO:[0m Created basic tables for MariaDB
+[33mTransaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)[39m
+  ✔ resets the password on external MySQL (58655.0017ms)
+✔ Reset password (62550.8436ms)
+▶ Response cache
+  ✔ never reuses an entry stored under another Host (34.0199ms)
+  ✔ serves repeats from cache and always tells clients not to store (2.5718ms)
+  ✔ keys proxy headers by default, so a poached header cannot leak (1.9411ms)
+  ✔ keeps an explicit vary list apart (4.3972ms)
+  ✔ keys X-Forwarded-Proto as well (2.6692ms)
+  ✔ does not cache non-200 responses (3.6777ms)
+  ✔ expires an entry after its duration (1115.3011ms)
+  ✔ replies 304 for a matching If-None-Match (1.5901ms)
+✔ Response cache (1172.967ms)
+▶ SNMPMonitorType
+  ✔ check() sets heartbeat to UP when SNMP agent responds (3974.3856ms)
+  ✔ check() throws when SNMP agent does not respond (2021.7555ms)
+  ✔ check() uses SNMPv3 noAuthNoPriv session when version is 3 (0.8385ms)
+✔ SNMPMonitorType (5998.0162ms)
+▶ StatusPage
+  ▶ getStatusDescription()
+    ✔ returns 'No Services' when status is -1 (0.9197ms)
+    ✔ returns 'All Systems Operational' when all services are up (0.1874ms)
+    ✔ returns 'Partially Degraded Service' when some services are down (0.1422ms)
+    ✔ returns 'Degraded Service' when all services are down (0.1152ms)
+    ✔ returns 'Under maintenance' when status page is in maintenance (0.0911ms)
+    ✔ returns '?' for unknown status values (0.0777ms)
+  ✔ getStatusDescription() (2.4599ms)
+  ▶ renderRSS()
+    ✔ pubDate uses UTC timezone for heartbeat.time without timezone info (1.7663ms)
+  ✔ renderRSS() (1.9108ms)
+✔ StatusPage (4.8193ms)
+▶ SystemServiceMonitorType
+  ﹣ check() returns UP for a running service (0.9663ms) # SKIP
+  ✔ check() returns DOWN for a stopped service (395.9171ms)
+  ✔ check() fails gracefully with invalid characters (0.8069ms)
+  ✔ check() throws on unsupported platforms (0.6551ms)
+✔ SystemServiceMonitorType (399.8873ms)
+Memory usage before preparation {
+  rss: '72.31 MB -> Resident Set Size - total memory allocated for the process execution',
+  heapTotal: '29.54 MB -> total size of the allocated heap',
+  heapUsed: '18.8 MB -> actual memory used during the execution',
+  external: '2.82 MB -> V8 external memory'
+}
+Final Date:  2024-08-11 20:46:59
+Memory usage before preparation {
+  rss: '312.02 MB -> Resident Set Size - total memory allocated for the process execution',
+  heapTotal: '232.04 MB -> total size of the allocated heap',
+  heapUsed: '132.69 MB -> actual memory used during the execution',
+  external: '2.82 MB -> V8 external memory'
+}
+▶ Uptime Calculator
+  ✔ getCurrentDate() returns custom date when set (1.1439ms)
+  ✔ update() with UP status returns correct timestamp (0.8367ms)
+  ✔ update() with MAINTENANCE status returns correct timestamp (0.3549ms)
+  ✔ update() with DOWN status returns correct timestamp (0.2584ms)
+  ✔ update() with PENDING status returns correct timestamp (0.2481ms)
+  ✔ flatStatus() converts statuses correctly (0.1198ms)
+  ✔ getMinutelyKey() returns correct timestamp for start of minute (0.1403ms)
+  ✔ missing cleanup buckets are not created when createIfMissing is false (0.1606ms)
+  ✔ cleanup lookup should not create missing minutely/hourly buckets (34.5284ms)
+  ✔ getDailyKey() returns correct timestamp for start of day (1.7475ms)
+  ✔ lastDailyUptimeData tracks UP status correctly (0.3454ms)
+  ✔ get24Hour() calculates uptime and average ping correctly (3.3822ms)
+  ✔ get7Day() calculates 7-day uptime correctly (0.8097ms)
+  ✔ get30Day() calculates 30-day uptime correctly with 1 check per day (0.7995ms)
+  ✔ get1Year() calculates 1-year uptime correctly with 1 check per day (7.7943ms)
+  ▶ Worst case scenario
+    ▶ handles year-long simulation with various statuses
+      ✔ Prepare data (7690.8115ms)
+      ✔ get1YearUptime() (0.2275ms)
+    ✔ handles year-long simulation with various statuses (7691.9974ms)
+  ✔ Worst case scenario (7692.1315ms)
+✔ Uptime Calculator (7746.3121ms)
+▶ Server Utilities: pingAsync
+  ✔ should convert IDN domains to Punycode before pinging (885.9058ms)
+  ✔ should strip brackets from IPv6 addresses before pinging (27.6169ms)
+  ✔ should handle standard ASCII domains correctly (30.8853ms)
+✔ Server Utilities: pingAsync (945.7271ms)
+▶ Server Utilities
+  ✔ SQL_DATETIME_FORMAT constant matches MariaDB/MySQL format (0.851ms)
+  ✔ SQL_DATETIME_FORMAT produces valid SQL datetime string (1.6585ms)
+✔ Server Utilities (4.1726ms)
+ℹ tests 291
+ℹ suites 57
+ℹ pass 290
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 85347.0576

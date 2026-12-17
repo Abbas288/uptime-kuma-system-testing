@@ -1,0 +1,159 @@
+swat_@Mattias MSYS /f/courses/1dv609/laborations/A2/uptime-kuma ((2.5.13))
+$ sed -n '380,425p;490,515p' server/socket-handlers/status-page-socket-handler.js
+                    let relationBean = R.dispense("monitor_group");
+                    relationBean.weight = monitorOrder++;
+                    relationBean.group_id = groupBean.id;
+                    relationBean.monitor_id = monitor.id;
+
+                    if (monitor.sendUrl !== undefined) {
+                        relationBean.send_url = monitor.sendUrl;
+                    }
+
+                    if (monitor.url !== undefined) {
+                        relationBean.custom_url = monitor.url;
+                    }
+
+                    await R.store(relationBean);
+                }
+
+                groupIDList.push(groupBean.id);
+                group.id = groupBean.id;
+            }
+
+            // Delete groups that are not in the list
+            log.debug("socket", "Delete groups that are not in the list");
+            if (groupIDList.length === 0) {
+                await R.exec("DELETE FROM `group` WHERE status_page_id = ?", [statusPage.id]);
+            } else {
+                const slots = groupIDList.map(() => "?").join(",");
+
+                const data = [...groupIDList, statusPage.id];
+                await R.exec(`DELETE FROM \`group\` WHERE id NOT IN (${slots}) AND status_page_id = ?`, data);
+            }
+
+            const server = UptimeKumaServer.getInstance();
+
+            // Also change entry page to new slug if it is the default one, and slug is changed.
+            if (server.entryPage === "statusPage-" + slug && statusPage.slug !== slug) {
+                server.entryPage = "statusPage-" + statusPage.slug;
+                await Settings.set("entryPage", server.entryPage, "general");
+            }
+
+            apicache.clear();
+
+            callback({
+                ok: true,
+                publicGroupList,
+            });
+        } catch (error) {
+            if (statusPageID) {
+                // Reset entry page if it is the default one.
+                if (server.entryPage === "statusPage-" + slug) {
+                    server.entryPage = "dashboard";
+                    await Settings.set("entryPage", server.entryPage, "general");
+                }
+
+                // No need to delete records from `status_page_cname`, because it has cascade foreign key.
+                // But for incident & group, it is hard to add cascade foreign key during migration, so they have to be deleted manually.
+
+                // Delete incident
+                await R.exec("DELETE FROM incident WHERE status_page_id = ? ", [statusPageID]);
+
+                // Delete group
+                await R.exec("DELETE FROM `group` WHERE status_page_id = ? ", [statusPageID]);
+
+                // Delete status_page
+                await R.exec("DELETE FROM status_page WHERE id = ? ", [statusPageID]);
+
+                apicache.clear();
+            } else {
+                throw new Error("Status Page is not found");
+            }
+
+            callback({
+                ok: true,
+
+swat_@Mattias MSYS /f/courses/1dv609/laborations/A2/uptime-kuma ((2.5.13))
+$ sed -n '1,80p' server/utils/response-cache.js
+const CachePolicy = require("http-cache-semantics");
+const ms = require("ms");
+
+/** Proxy headers can reach a body when trustProxy is on, so they are keyed by default */
+const defaultVary = ["x-forwarded-host", "x-forwarded-proto"];
+
+/** Headers that must not be replayed from a stored response */
+const skippedHeaders = ["cache-control", "set-cookie", "connection", "transfer-encoding", "content-length"];
+
+/** Bounded store, oldest entry evicted first */
+const store = new Map();
+const maxEntries = 1000;
+
+/**
+ * Key: method + authority + path + whitelisted request headers
+ * @param {object} req Request
+ * @param {string[]} varyHeaders Lowercased header names
+ * @returns {string} Key
+ */
+function cacheKey(req, varyHeaders) {
+    let key = `${req.method} ${req.headers.host}${req.originalUrl || req.url}`;
+    for (const header of varyHeaders) {
+        key += `\n${header}: ${req.headers[header] ?? ""}`;
+    }
+    return key;
+}
+
+/**
+ * Normalised request view, so the policy sees the same URL whatever router mounted it
+ * @param {object} req Request
+ * @returns {object} Request-like object
+ */
+function toPolicyRequest(req) {
+    return {
+        url: req.originalUrl || req.url,
+        method: req.method,
+        headers: req.headers,
+    };
+}
+
+/**
+ * Store an entry, evicting the oldest when full
+ * @param {string} key Key
+ * @param {object} entry Entry
+ * @returns {void}
+ */
+function remember(key, entry) {
+    store.delete(key);
+    store.set(key, entry);
+    while (store.size > maxEntries) {
+        store.delete(store.keys().next().value);
+    }
+}
+
+/**
+ * Express / node:http middleware
+ * @param {string|number} duration Cache duration
+ * @param {object} options Options
+ * @param {string[]} options.vary Request headers that also shape the body
+ * @returns {Function} Middleware
+ * @throws {Error} If the duration cannot be parsed
+ */
+function middleware(duration, options = {}) {
+    const ttl = ms(duration);
+    if (!Number.isFinite(ttl) || ttl <= 0) {
+        throw new Error(`Invalid duration: ${duration}`);
+    }
+    const ttlSeconds = Math.max(1, Math.round(ttl / 1000));
+    const varyHeaders = (options.vary ?? defaultVary).map((header) => header.toLowerCase());
+
+    return (req, res, next) => {
+        if (req.method !== "GET") {
+            return next();
+        }
+
+        const key = cacheKey(req, varyHeaders);
+        const policyRequest = toPolicyRequest(req);
+        const entry = store.get(key);
+
+        if (entry && entry.policy.satisfiesWithoutRevalidation(policyRequest)) {
+
+swat_@Mattias MSYS /f/courses/1dv609/laborations/A2/uptime-kuma ((2.5.13))

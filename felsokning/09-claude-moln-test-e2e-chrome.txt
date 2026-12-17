@@ -1,0 +1,129 @@
+[WebServer] 2026-12-08T13:11:15+01:00 [SERVER] WARN: Node.js Inspector is enabled. You can connect to it via Chrome DevTools or VSCode.
+[WebServer] 2026-12-08T13:11:15+01:00 [SERVER] WARN: Node.js Inspector is listening on: undefined
+[WebServer] Debugger listening on ws://127.0.0.1:9229/39764c44-3958-4912-b7a3-e2e25c83ca0b
+For help, see: https://nodejs.org/learn/getting-started/debugging
+
+Running 25 tests using 1 worker
+
+  ✓  1 [run-once setup] › setup-process.once.js:15:9 › Uptime Kuma Setup › setup sqlite (3.0s)
+  ✓  2 [run-once setup] › setup-process.once.js:23:9 › Uptime Kuma Setup › setup admin (662ms)
+  ✓  3 [run-once setup] › setup-process.once.js:38:9 › Uptime Kuma Setup › login (603ms)
+  ✓  4 [run-once setup] › setup-process.once.js:43:9 › Uptime Kuma Setup › logout (937ms)
+  ✓  5 [run-once setup] › setup-process.once.js:50:9 › Uptime Kuma Setup › take sqlite snapshot (2.2s)
+  ✓  6 [specs] › domain-expiry-notification.spec.js:9:9 › Domain Expiry Notification › TLD enabled for new monitor (3.1s)
+  ✓  7 [specs] › example.spec.js:9:9 › Example Spec › dashboard (2.7s)
+[WebServer] 2026-12-08T13:11:34+01:00 [RDAP] WARN: Not able to get expiry date from RDAP
+[WebServer] 2026-12-08T13:11:34+01:00 [MONITOR] WARN: Monitor #1 'example.com': Failing: Request failed with status code 405 | Interval: 60 seconds | Type: http | Down Count: 0 | Resend Interval: 0
+  ✓  8 [specs] › example.spec.js:15:9 › Example Spec › set up monitor (3.3s)
+  ✓  9 [specs] › example.spec.js:30:9 › Example Spec › database is reset after previous test (2.7s)
+[WebServer] 2026-12-08T13:11:40+01:00 [RDAP] WARN: Not able to get expiry date from RDAP
+[WebServer] 2026-12-08T13:11:40+01:00 [MONITOR] WARN: Monitor #1 'example.com': Failing: queryA ENOTFOUND example.com | Interval: 60 seconds | Type: dns | Down Count: 0 | Resend Interval: 0
+  ✓  10 [specs] › fridendly-name.spec.js:9:9 › Friendly Name Tests › hostname (3.2s)
+[WebServer] 2026-12-08T13:11:43+01:00 [RDAP] WARN: Not able to get expiry date from RDAP
+[WebServer] 2026-12-08T13:11:43+01:00 [MONITOR] WARN: Monitor #1 'www.example.com': Failing: Request failed with status code 405 | Interval: 60 seconds | Type: http | Down Count: 0 | Resend Interval: 0
+  ✓  11 [specs] › fridendly-name.spec.js:26:9 › Friendly Name Tests › URL hostname (3.2s)
+[WebServer] 2026-12-08T13:11:47+01:00 [RDAP] WARN: Not able to get expiry date from RDAP
+[WebServer] 2026-12-08T13:11:47+01:00 [MONITOR] WARN: Monitor #1 'Example Monitor': Failing: Request failed with status code 405 | Interval: 60 seconds | Type: http | Down Count: 0 | Resend Interval: 0
+  ✓  12 [specs] › fridendly-name.spec.js:43:9 › Friendly Name Tests › custom friendly name (3.3s)
+[WebServer] 2026-12-08T13:11:50+01:00 [MONITOR] WARN: Monitor #1 'New Monitor': Pending: Group empty | Max retries: 0 | Retry: 0 | Retry Interval: 60 seconds | Type: group
+  ✓  13 [specs] › fridendly-name.spec.js:68:9 › Friendly Name Tests › default friendly name (3.2s)
+  ✓  14 [specs] › incident-history.spec.js:9:9 › Incident History › past incidents section is hidden when no incidents exist (3.7s)
+  ✓  15 [specs] › incident-history.spec.js:31:9 › Incident History › active pinned incidents are shown at top and not in past incidents (4.4s)
+  ✘  16 [specs] › incident-history.spec.js:63:9 › Incident History › resolved incidents appear in past incidents section (4.2s)
+  ✓  17 [specs] › incident-history.spec.js:107:9 › Incident History › incident history pagination loads more incidents (15.1s)
+[WebServer] 2026-12-08T13:12:21+01:00 [RDAP] WARN: Not able to get expiry date from RDAP
+[WebServer] 2026-12-08T13:12:21+01:00 [MONITOR] WARN: Monitor #1 'Maintenance Timezone Monitor': Failing: Request failed with status code 405 | Interval: 60 seconds | Type: http | Down Count: 0 | Resend Interval: 0
+  ✓  18 [specs] › maintenance-timezone.spec.js:47:9 › Maintenance timeslot timezone › recurring window is listed in the timezone of the maintenance (3.9s)
+[WebServer] 2026-12-08T13:12:25+01:00 [RDAP] WARN: Not able to get expiry date from RDAP
+[WebServer] 2026-12-08T13:12:25+01:00 [MONITOR] WARN: Monitor #1 'Maintenance Timezone Monitor': Failing: Request failed with status code 405 | Interval: 60 seconds | Type: http | Down Count: 0 | Resend Interval: 0
+  ✓  19 [specs] › maintenance-timezone.spec.js:68:9 › Maintenance timeslot timezone › single window keeps its configured wall time (3.8s)
+  ✓  20 [specs] › monitor-form.spec.js:24:9 › Monitor Form › condition ui (3.1s)
+[WebServer] 2026-12-08T13:12:33+01:00 [RDAP] WARN: Not able to get expiry date from RDAP
+[WebServer] 2026-12-08T13:12:33+01:00 [MONITOR] WARN: Monitor #1 'Example DNS NS': Failing: queryNs ENOTFOUND kuma.pet | Interval: 60 seconds | Type: dns | Down Count: 0 | Resend Interval: 0
+  ✘  21 [specs] › monitor-form.spec.js:48:9 › Monitor Form › successful condition (9.1s)
+[WebServer] 2026-12-08T13:12:42+01:00 [RDAP] WARN: Not able to get expiry date from RDAP
+[WebServer] 2026-12-08T13:12:42+01:00 [MONITOR] WARN: Monitor #1 'Example DNS NS': Failing: queryNs ENOTFOUND kuma.pet | Interval: 60 seconds | Type: dns | Down Count: 0 | Resend Interval: 0
+  ✓  22 [specs] › monitor-form.spec.js:81:9 › Monitor Form › failing condition (4.2s)
+[WebServer] 2026-12-08T13:12:46+01:00 [RDAP] WARN: Not able to get expiry date from RDAP
+[WebServer] 2026-12-08T13:12:46+01:00 [MONITOR] WARN: Monitor #1 'Example HTTP Save Response': Failing: Request failed with status code 405 | Interval: 60 seconds | Type: http | Down Count: 0 | Resend Interval: 0
+  ✓  23 [specs] › monitor-form.spec.js:109:9 › Monitor Form › save response settings persist (3.6s)
+[WebServer] 2026-12-08T13:12:51+01:00 [RDAP] WARN: Not able to get expiry date from RDAP
+[WebServer] 2026-12-08T13:12:51+01:00 [MONITOR] WARN: Monitor #1 'Monitor for Status Page': Failing: Request failed with status code 405 | Interval: 60 seconds | Type: http | Down Count: 0 | Resend Interval: 0
+  ✓  24 [specs] › status-page.spec.js:9:9 › Status Page › create and edit (11.5s)
+[WebServer] 2026-12-08T13:13:01+01:00 [RDAP] WARN: Not able to get expiry date from RDAP
+[WebServer] 2026-12-08T13:13:01+01:00 [MONITOR] WARN: Monitor #1 '<script>alert(1)</script>': Failing: Request failed with status code 405 | Interval: 60 seconds | Type: http | Down Count: 0 | Resend Interval: 0
+[WebServer] 2026-12-08T13:13:01+01:00 [MONITOR] WARN: Monitor #2 'x</title><script>alert(document.domain)</script><title>': Failing: Request failed with status code 405 | Interval: 60 seconds | Type: http | Down Count: 0 | Resend Interval: 0
+[WebServer] 2026-12-08T13:13:02+01:00 [MONITOR] WARN: Monitor #3 'Production API Server': Failing: Request failed with status code 405 | Interval: 60 seconds | Type: http | Down Count: 0 | Resend Interval: 0
+  ✓  25 [specs] › status-page.spec.js:216:9 › Status Page › RSS feed escapes malicious monitor names (6.5s)
+
+
+  1) [specs] › incident-history.spec.js:63:9 › Incident History › resolved incidents appear in past incidents section 
+
+    Error: page.goto: net::ERR_ABORTED at http://localhost:30001/status/resolve-test
+    =========================== logs ===========================
+    navigating to "http://localhost:30001/status/resolve-test", waiting until "load"
+    ============================================================
+
+      93 |         await expect(page.getByTestId("edit-sidebar")).toHaveCount(0);
+      94 |
+    > 95 |         await page.goto("./status/resolve-test");
+         |                    ^
+      96 |         await page.waitForLoadState("networkidle");
+      97 |
+      98 |         const pastIncidentsSection = page.locator(".past-incidents-section");
+
+        at /home/claude/e2e/uk/test/e2e/specs/incident-history.spec.js:95:20
+
+  2) [specs] › monitor-form.spec.js:48:9 › Monitor Form › successful condition ─────────────────────
+
+    Error: Timed out 5000ms waiting for expect(locator).toHaveText(expected)
+
+    Locator: getByTestId('monitor-status')
+    Expected string: "up"
+    Received string: "Down"
+    Call log:
+      - expect.toHaveText with timeout 5000ms
+      - waiting for getByTestId('monitor-status')
+      -   locator resolved to <span data-v-fe0f35a5="" data-testid="monitor-status" …>Unknown</span>
+      -   unexpected value "Unknown"
+      -   locator resolved to <span data-v-fe0f35a5="" data-testid="monitor-status" …>Down</span>
+      -   unexpected value "Down"
+      -   locator resolved to <span data-v-fe0f35a5="" data-testid="monitor-status" …>Down</span>
+      -   unexpected value "Down"
+      -   locator resolved to <span data-v-fe0f35a5="" data-testid="monitor-status" …>Down</span>
+      -   unexpected value "Down"
+      -   locator resolved to <span data-v-fe0f35a5="" data-testid="monitor-status" …>Down</span>
+      -   unexpected value "Down"
+      -   locator resolved to <span data-v-fe0f35a5="" data-testid="monitor-status" …>Down</span>
+      -   unexpected value "Down"
+      -   locator resolved to <span data-v-fe0f35a5="" data-testid="monitor-status" …>Down</span>
+      -   unexpected value "Down"
+      -   locator resolved to <span data-v-fe0f35a5="" data-testid="monitor-status" …>Down</span>
+      -   unexpected value "Down"
+      -   locator resolved to <span data-v-fe0f35a5="" data-testid="monitor-status" …>Down</span>
+      -   unexpected value "Down"
+
+
+      74 |         await page.waitForURL("/dashboard/*");
+      75 |
+    > 76 |         await expect(page.getByTestId("monitor-status")).toHaveText("up", { ignoreCase: true });
+         |                                                          ^
+      77 |
+      78 |         await screenshot(testInfo, page);
+      79 |     });
+
+        at /home/claude/e2e/uk/test/e2e/specs/monitor-form.spec.js:76:58
+
+  Slow test file: [specs] › incident-history.spec.js (27.4s)
+  Slow test file: [specs] › monitor-form.spec.js (20.1s)
+  Slow test file: [specs] › status-page.spec.js (18.1s)
+  Consider splitting slow test files to speed up parallel execution
+  2 failed
+    [specs] › incident-history.spec.js:63:9 › Incident History › resolved incidents appear in past incidents section 
+    [specs] › monitor-form.spec.js:48:9 › Monitor Form › successful condition ──────────────────────
+  23 passed (1.8m)
+
+To open last HTML report run:
+
+  npx playwright show-report private/playwright-report
+
